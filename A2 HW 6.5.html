@@ -1,0 +1,458 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A2 HW 6.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EEF2EF; --card:#FFFFFF; --ink:#17222C; --muted:#56646E; --line:#D3DCD7;
+  --grid:rgba(27,110,122,.07); --accent:#1B6E7A; --accent-ink:#FFFFFF; --accent-soft:#DDEEEF;
+  --hl:#B86A00; --hl-soft:#FFF1D9; --done:#2F7D4A;
+  --display:"Lexend",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+    --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+    --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+  --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+  --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3.5vw,1.8rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.chip{font-family:var(--display);font-weight:600;font-size:1rem;min-width:46px;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .tick{color:var(--done);font-size:.85rem}
+.chip[aria-current="true"] .tick{color:var(--accent-ink)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.phase{display:flex;flex-direction:column;gap:6px;font-size:.74rem;color:var(--muted);line-height:1.25}
+.phase .bar{height:6px;border-radius:3px;background:var(--line)}
+.phase.past .bar{background:var(--accent);opacity:.45}
+.phase.now .bar{background:var(--accent)}
+.phase.now{color:var(--ink);font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3vw,1.6rem);margin:0;text-wrap:balance}
+.note{margin:0;max-width:62ch}
+.note b{color:var(--hl)}
+.math{border-radius:12px;padding:22px 16px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow-x:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;font-size:1.25rem}
+.math mjx-container{margin:0!important}
+.math.big{font-size:1.7rem;min-height:150px}
+.ref{font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref .m{font-size:1rem;color:var(--ink)}
+.answer{border:2px solid var(--done);background:transparent}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:12px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:140px}
+.btn.primary:hover{filter:brightness(1.07)}
+.kbd{font-size:.8rem;color:var(--muted);text-align:center}
+.hlkey{display:inline-block;background:var(--hl-soft);color:var(--hl);border-radius:6px;padding:0 6px;font-weight:700}
+@media (max-width:560px){
+  .phases{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .math{font-size:1.05rem}
+  .math.big{font-size:1.4rem}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card.enter{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+}
+.picker{display:flex;flex-direction:column;align-items:stretch!important;gap:10px}
+.group{display:grid;grid-template-columns:16rem 1fr;align-items:center;gap:6px 12px}
+.glbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.grng{color:var(--ink);font-weight:700;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.phases{grid-template-columns:repeat(var(--cols,6),1fr)!important}
+@media (max-width:560px){.group{grid-template-columns:1fr}.phases{grid-template-columns:repeat(3,1fr)!important}}
+</style>
+<style>
+.stack{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.calc{font-size:1.1rem}
+.ld{border-collapse:collapse;font-size:1.05rem}
+.ld td{padding:3px 7px;text-align:right;white-space:nowrap;vertical-align:bottom}
+.ld td.dv{padding-right:10px}
+.ld td.top{border-top:2px solid var(--ink)}
+.ld td.lb{border-left:2px solid var(--ink);border-top-left-radius:12px}
+.ld td.ul{border-bottom:1.5px solid var(--ink)}
+.ld .new{color:var(--hl);font-weight:700}
+.ld tr.qrow td{padding-bottom:6px}
+.sd{border-collapse:collapse;font-size:1.15rem}
+.sd td{padding:6px 14px;text-align:center;white-space:nowrap;min-width:3.2em;height:2.4em}
+.sd td.c{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding-right:12px}
+.sd tr.bot td{border-top:2px solid var(--ink)}
+.sd tr.bot td.blank{border-top:none}
+.sd .new{color:var(--hl);font-weight:700}
+.sd td.remb{outline:2px solid var(--done);outline-offset:-4px;border-radius:8px}
+.sd td.qb{background:var(--accent-soft);border-radius:8px}
+@media (max-width:560px){.ld{font-size:.9rem}.ld td{padding:2px 4px}.sd{font-size:1rem}.sd td{padding:4px 8px;min-width:2.4em}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>A2 HW 6.5</h1>
+      <p class="sub">Dividing Polynomials · Problems 1–10</p>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a problem"></div>
+  </header>
+
+  <div class="phases" id="phases" aria-hidden="true"></div>
+
+  <main class="card" id="card" aria-live="polite">
+    <div class="eyebrow"><span id="eyebrowL"></span><span id="eyebrowR"></span></div>
+    <h2 id="title"></h2>
+    <p class="note" id="note"></p>
+    <div class="math" id="math"></div>
+    <div class="ref" id="ref"></div>
+  </main>
+
+  <div class="nav">
+    <button class="btn" id="back" type="button">← Back</button>
+    <button class="btn primary" id="next" type="button">Next →</button>
+  </div>
+  <p class="kbd">Tip: you can also use the ← and → arrow keys. <span class="hlkey">Orange</span> marks what is new in each step.</p>
+</div>
+
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/color'] },
+  tex: { packages: {'[+]': ['color']} },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+// Coefficients from highest degree down to the constant.
+const SRC = {
+  1:{k:"syn",  v:"x", p:[3,-4,1,2],        d:[1,-1]},
+  2:{k:"syn",  v:"y", p:[1,-2,-2,-3],      d:[1,2]},
+  3:{k:"syn",  v:"a", p:[2,-5,1,-9,6],     d:[1,-3]},
+  4:{k:"syn",  v:"x", p:[2,11,10,-8],      d:[1,4]},
+  5:{k:"syn",  v:"x", p:[1,3,3,2],         d:[1,-1]},
+  6:{k:"syn",  v:"x", p:[1,4,0,16,-35],    d:[1,5]},
+  7:{k:"syn",  v:"x", p:[2,-3,-12,9],      d:[1,-3]},
+  8:{k:"long", v:"t", p:[6,-7,14,-6],      d:[2,-1],    f:"frac"},
+  9:{k:"long", v:"v", p:[4,0,-2,24],       d:[2,3],     f:"frac"},
+ 10:{k:"long", v:"x", p:[4,0,-17,9,-18],   d:[2,0,-2],  f:"div"}
+};
+
+/* ---------- fractions ---------- */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;};
+function F(n,d=1){ if(d<0){n=-n;d=-d;} const g=gcd(n,d)||1; return {n:n/g,d:d/g}; }
+const fadd=(a,b)=>F(a.n*b.d+b.n*a.d,a.d*b.d), fsub=(a,b)=>F(a.n*b.d-b.n*a.d,a.d*b.d),
+      fmul=(a,b)=>F(a.n*b.n,a.d*b.d), fdiv=(a,b)=>F(a.n*b.d,a.d*b.n);
+const isZ=a=>a.n===0, neg=a=>a.n<0, fabs=a=>F(Math.abs(a.n),a.d);
+const fnum=a=> a.d===1 ? String(a.n) : (a.n<0?"-":"")+`\\frac{${Math.abs(a.n)}}{${a.d}}`;
+
+/* ---------- formatting helpers ---------- */
+function mono(c,k,v){ // unsigned monomial |c| v^k
+  const a=fabs(c);
+  if(k===0) return fnum(a);
+  const vp = k===1 ? v : v+"^{"+k+"}";
+  return (a.n===1&&a.d===1 ? "" : fnum(a)) + vp;
+}
+function term(c,k,v,first){ return (neg(c)?"-":(first?"":"+")) + mono(c,k,v); }
+function polyDeg(co,hi,v,keepZeros){ // co: fractions starting at degree hi
+  let s="",first=true;
+  co.forEach((c,i)=>{ if(isZ(c) && !keepZeros) return; s+=term(c,hi-i,v,first); first=false; });
+  return first?"0":s;
+}
+const T = s => "\\("+s+"\\)";
+const N = x => String(x).replace("-","−");      // plain number for text
+
+// answer: p/d = q + r/d
+function answerTex(pTex,dTex,qTex,rCo,rHi,v,form){
+  const lhs = form==="div" ? `(${pTex}) \\div (${dTex})` : `\\frac{${pTex}}{${dTex}}`;
+  const nz=rCo.filter(c=>!isZ(c));
+  if(nz.length===0) return lhs+" = "+qTex;
+  const L=rCo.reduce((m,c)=>m*c.d/gcd(m,c.d),1);       // clear fractions in remainder
+  const rr=rCo.map(c=>fmul(c,F(L)));
+  const den = L===1 ? dTex : `${L}(${dTex})`;
+  if(nz.length===1 && rHi-rCo.findIndex(c=>!isZ(c))===0 && neg(nz[0]))
+    return `${lhs} = ${qTex} - \\frac{${polyDeg(rr.map(fabs),rHi,v)}}{${den}}`;
+  return `${lhs} = ${qTex} + \\frac{${polyDeg(rr,rHi,v)}}{${den}}`;
+}
+
+/* ---------- synthetic division ---------- */
+function buildSyn(id){
+  const S=SRC[id], v=S.v, n=S.p.length-1, c=-S.d[1];
+  const pF=S.p.map(x=>F(x)), dF=S.d.map(x=>F(x));
+  const pTex=polyDeg(pF,n,v), dTex=polyDeg(dF,1,v);
+  const eq=`\\frac{${pTex}}{${dTex}}`;
+  const mid=[], bot=[]; const steps=[];
+  const snap=hl=>({mid:mid.slice(),bot:bot.slice(),hl});
+  const hasZero=S.p.some(x=>x===0);
+  steps.push([0,"Set up the synthetic division",
+    `The divisor is ${T(dTex)}. The value to use is the solution of ${T(dTex+"=0")}, which is ${T(v+"="+c)}. Write <b>${N(c)}</b> in the box. Then write only the coefficients. `+
+    (hasZero
+      ? S.p.map((x,i)=>x===0?`The ${T(mono(F(1),n-i,v))} term is missing, so write <b>0</b> as a placeholder for it.`:"").join(" ")
+      : `There is no missing term from degree ${n} to degree 0, so no placeholder is needed.`),
+    `${dTex}=0 \\;\\Rightarrow\\; ${v} = \\color{#D98A14}{${c}}`, snap(null)]);
+  bot.push(S.p[0]);
+  steps.push([1,"Bring down the first coefficient",
+    `Bring the first coefficient, <b>${N(S.p[0])}</b>, straight down below the line.`, null, snap("b0")]);
+  for(let j=1;j<=n;j++){
+    const prod=c*bot[j-1];
+    mid.push(prod);
+    steps.push([2,"Multiply",
+      `Multiply the number in the box by the last number below the line: ${T(`${c}\\cdot${paren(bot[j-1])} = ${prod}`)}. Write <b>${N(prod)}</b> under the next coefficient.`,
+      `${c}\\cdot${paren(bot[j-1])} = \\color{#D98A14}{${prod}}`, snap("m"+j)]);
+    const sum=S.p[j]+prod; bot.push(sum);
+    const lastCol = j===n;
+    const qCo=bot.slice(0,n).map(x=>F(x)), qTex=polyDeg(qCo,n-1,v);
+    steps.push([3,"Add",
+      `Add the column: ${T(`${S.p[j]} + ${paren(prod)} = ${sum}`)}.`+
+      (lastCol ? ` This is the last column, so we stop. The last number, <b>${N(sum)}</b>, is the <b>remainder</b>. The other numbers are the coefficients of the <b>quotient</b>. The quotient has a degree equal to ${T(`${n}-1=${n-1}`)}, therefore the first term is ${T(term(F(bot[0]),n-1,v,true))}. So the quotient is ${T(qTex)}.`
+               : ` Write <b>${N(sum)}</b> below the line.`),
+      `${S.p[j]} + ${paren(prod)} = \\color{#D98A14}{${sum}}`, snap(lastCol?"end":"a"+j)]);
+  }
+  const qCo=bot.slice(0,n).map(x=>F(x)), qTex=polyDeg(qCo,n-1,v), r=bot[n];
+  return {k:"syn",S,v,n,c,eq,steps,rZero:r===0,
+          ans:answerTex(pTex,dTex,qTex,[F(r)],0,v,"frac")};
+}
+const paren=x=>x<0?`(${x})`:String(x);
+
+function drawSyn(pr,sn){
+  const {S,n,c}=pr, hl=sn.hl||"";
+  let h='<table class="sd">';
+  h+=`<tr><td class="c" rowspan="2">${T(String(c))}</td>`+S.p.map(x=>`<td>${T(String(x))}</td>`).join("")+'</tr>';
+  h+='<tr><td></td>';
+  for(let j=1;j<=n;j++){
+    const x=sn.mid[j-1];
+    h+=`<td>${x===undefined?"":`<span class="${hl==="m"+j?'new':''}">${T(String(x))}</span>`}</td>`;
+  }
+  h+='</tr><tr class="bot"><td class="blank"></td>';
+  for(let j=0;j<=n;j++){
+    const x=sn.bot[j], end=hl==="end";
+    const isNew = (hl==="b0"&&j===0)||(hl==="a"+j)||(end&&j===n);
+    const cls = end ? (j===n?"remb":"qb") : "";
+    h+=`<td class="${cls}">${x===undefined?"":`<span class="${isNew?'new':''}">${T(String(x))}</span>`}</td>`;
+  }
+  return h+'</tr></table>';
+}
+
+/* ---------- long division (same as HW 6.4) ---------- */
+function buildLong(id){
+  const S=SRC[id], v=S.v, n=S.p.length-1, m=S.d.length-1;
+  const P0=S.p.map(x=>F(x)), D=S.d.map(x=>F(x)), R=P0.slice();
+  const quo=[], rows=[];
+  const dLead=D[0], dTex=polyDeg(D,m,v), pTex=polyDeg(P0,n,v);
+  const eq = S.f==="div" ? `(${pTex}) \\div (${dTex})` : `\\frac{${pTex}}{${dTex}}`;
+  const steps=[];
+  const hasZero=S.p.some(c=>c===0);
+  const snap=hl=>({quo:quo.map(q=>({...q})), rows:rows.map(r=>({...r})), hl});
+  const qArr=()=>{ const hi=quo[0].deg, a=Array(hi+1).fill(F(0)); quo.forEach(o=>a[hi-o.deg]=o.c); return [a,hi]; };
+
+  steps.push([0,"Set up the long division",
+    hasZero
+      ? `Write the dividend in descending order. Put a <b>0</b> for each missing term so the columns line up. The divisor ${T(dTex)} goes on the left.`
+      : `The dividend is already in descending order with no missing terms. The divisor ${T(dTex)} goes on the left.`,
+    null, snap(null)]);
+
+  // degrees where a cycle actually happens (non-zero leading term)
+  for(let k=n;k>=m;k--){
+    const lead=R[n-k];
+    if(isZ(lead)) continue;
+    const qc=fdiv(lead,dLead), qd=k-m;
+    quo.push({deg:qd,c:qc});
+    const leadT=term(lead,k,v,true), dLeadT=term(dLead,m,v,true), qT=term(qc,qd,v,true);
+    steps.push([1,"Divide the leading terms",
+      `Divide the first term ${T(leadT)} by the first term of the divisor ${T(dLeadT)}. Write <b>${T(qT)}</b> on top.`,
+      `\\frac{${leadT}}{${dLeadT}} = \\color{#D98A14}{${qT}}`, snap("q")]);
+
+    const prod=D.map(c=>fmul(c,qc));
+    rows.push({type:"prod", hi:k, co:prod});
+    const qPar = neg(qc) ? "("+qT+")" : qT;
+    steps.push([2,"Multiply",
+      `Multiply the whole divisor by ${T(qT)}. Write the answer under the matching terms, inside <b>−( )</b>.`,
+      `${qPar}\\left(${dTex}\\right) = \\color{#D98A14}{${polyDeg(prod,k,v)}}`, snap("p")]);
+
+    for(let j=0;j<=m;j++) R[n-k+j]=fsub(R[n-k+j],prod[j]);
+    // is there another cycle left?
+    let more=false; for(let kk=k-1;kk>=m;kk--) if(!isZ(R[n-kk])){ more=true; break; }
+    let remCo, remHi;
+    if(more){ remHi=k-1; remCo=R.slice(n-k+1); }
+    else { remHi=m-1; remCo=R.slice(n-m+1); }
+    while(remCo.length>1 && isZ(remCo[0])){ remCo.shift(); remHi--; }
+    rows.push({type:"rem", hi:remHi, co:remCo});
+    const [qa,qh]=qArr();
+    steps.push([3,"Subtract",
+      !more
+        ? `Subtract the quantity inside parentheses. The first terms cancel. What is left has a smaller degree than the divisor, so we stop. The <b>quotient</b> is ${T(polyDeg(qa,qh,v))} (on top) and the <b>remainder</b> is ${T(polyDeg(remCo,remHi,v))}.`
+        : `Subtract the quantity inside parentheses. The first terms cancel. Bring down the rest of the terms: ${T(polyDeg(remCo,remHi,v,true))}. Now repeat.`,
+      null, snap("r")]);
+    if(!more) break;
+  }
+  const [qa,qh]=qArr(), r=rows[rows.length-1];
+  return {k:"long",v,n,m,S,P0,eq,steps,dTex,rZero:r.co.every(isZ),quoFinal:quo,remRow:r,
+          ans:answerTex(pTex,dTex,polyDeg(qa,qh,v),r.co,r.hi,v,S.f)};
+}
+
+function drawLong(pr, sn){
+  const {n,m,v,P0}=pr, cols=n+1, col=deg=>n-deg;
+  let h='<table class="ld">';
+  const qCells=Array(cols).fill("");
+  sn.quo.forEach((o,i)=>{
+    const isNew = sn.hl==="q" && i===sn.quo.length-1;
+    qCells[col(o.deg+m)] = `<span class="${isNew?'new':''}">${T(term(o.c,o.deg,v,i===0))}</span>`;
+  });
+  h+='<tr class="qrow"><td></td>'+qCells.map(c=>`<td>${c}</td>`).join("")+'</tr>';
+  h+=`<tr><td class="dv">${T(pr.dTex)}</td>`;
+  P0.forEach((c,i)=>{ h+=`<td class="top${i===0?' lb':''}">${T(term(c,n-i,v,i===0))}</td>`; });
+  h+='</tr>';
+  sn.rows.forEach((r,ri)=>{
+    const isLast = ri===sn.rows.length-1;
+    const isNew = isLast && ((sn.hl==="p"&&r.type==="prod")||(sn.hl==="r"&&r.type==="rem"));
+    const cells=Array(cols).fill(null);
+    if(r.type==="prod"){
+      const idx=[]; r.co.forEach((c,j)=>{ if(!isZ(c)) idx.push(j); });
+      r.co.forEach((c,j)=>{
+        let s="";
+        if(!isZ(c)){
+          s=term(c,r.hi-j,v, j===idx[0]);
+          if(j===idx[0]) s="-("+s;
+          if(j===idx[idx.length-1]) s=s+")";
+        }
+        cells[col(r.hi-j)]={s,ul:true};
+      });
+    } else {
+      r.co.forEach((c,j)=>{ cells[col(r.hi-j)]={s:term(c,r.hi-j,v,j===0),ul:false}; });
+    }
+    h+='<tr><td></td>'+cells.map(c=>{
+      if(!c) return '<td></td>';
+      return `<td class="${c.ul?'ul':''}">${c.s?`<span class="${isNew?'new':''}">${T(c.s)}</span>`:''}</td>`;
+    }).join("")+'</tr>';
+  });
+  return h+'</table>';
+}
+
+/* ---------- app (same flow as HW 5.6 / 6.4) ---------- */
+const KINDS={
+  syn:{label:"Synthetic division", range:"1–7", intro:"Divide using synthetic division",
+       phases:["Set up","Bring down","Multiply","Add","Answer"], draw:drawSyn},
+  long:{label:"Long division", range:"8–10", intro:"Divide using long division",
+       phases:["Set up","Divide","Multiply","Subtract","Answer"], draw:drawLong}
+};
+const P={}; Object.keys(SRC).forEach(k=>P[k]= SRC[k].k==="syn" ? buildSyn(+k) : buildLong(+k));
+const IDS=Object.keys(P).map(Number).sort((a,b)=>a-b);
+
+let cur=IDS[0], step=0;
+let done=new Set();
+try{ JSON.parse(localStorage.getItem("hw65-done")||"[]").forEach(n=>done.add(n)); }catch(e){}
+function saveDone(){ try{ localStorage.setItem("hw65-done",JSON.stringify([...done])); }catch(e){} }
+
+const $=id=>document.getElementById(id);
+const picker=$("picker"), phasesEl=$("phases");
+Object.entries(KINDS).forEach(([k,info])=>{
+  const g=document.createElement("div"); g.className="group";
+  g.innerHTML=`<span class="glbl">${info.label} <span class="grng">${info.range}</span></span>`;
+  const row=document.createElement("div"); row.className="chips";
+  IDS.filter(n=>P[n].k===k).forEach(n=>{
+    const b=document.createElement("button"); b.className="chip"; b.type="button"; b.id="chip-"+n;
+    b.addEventListener("click",()=>go(n,0)); row.appendChild(b);
+  });
+  g.appendChild(row); picker.appendChild(g);
+});
+let shownPh=null;
+function buildPhases(ph){
+  if(shownPh===ph) return; shownPh=ph;
+  phasesEl.innerHTML=""; phasesEl.style.setProperty("--cols",ph.length);
+  ph.forEach((p,i)=>{ const d=document.createElement("div"); d.className="phase"; d.id="ph"+i;
+    d.innerHTML=`<div class="bar"></div><span>${p}</span>`; phasesEl.appendChild(d); });
+}
+function typeset(els){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.startup.promise.then(()=>{ MathJax.typesetClear(els); return MathJax.typesetPromise(els); }).catch(()=>{});
+  }
+}
+
+function render(){
+  const pr=P[cur], n=pr.steps.length, K=KINDS[pr.k], PH=K.phases;
+  buildPhases(PH);
+  IDS.forEach(k=>{ const b=$("chip-"+k);
+    b.setAttribute("aria-current",k===cur?"true":"false");
+    b.innerHTML=k+(done.has(k)?'<span class="tick" aria-label="done">✓</span>':''); });
+  const card=$("card"); card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+  const math=$("math"), ref=$("ref"); math.className="math";
+  let phase=-1;
+  const refHTML=`Original problem: <span class="m">\\(${pr.eq}\\)</span>`;
+
+  if(step===0){
+    $("eyebrowL").textContent=`Problem ${cur}`;
+    $("eyebrowR").textContent=`${n} steps`;
+    $("title").textContent=K.intro;
+    $("note").innerHTML=`Try the first step on paper, then press <b style="color:var(--accent)">Next</b> to check it.`;
+    math.classList.add("big");
+    math.innerHTML=`\\[${pr.eq}\\]`;
+    ref.innerHTML="";
+  } else if(step<=n){
+    const [ph,t,note,calc,sn]=pr.steps[step-1]; phase=ph;
+    $("eyebrowL").textContent=`Problem ${cur} · ${PH[ph]}`;
+    $("eyebrowR").textContent=`Step ${step} of ${n}`;
+    $("title").textContent=t;
+    $("note").innerHTML=note;
+    let inner='<div class="stack">';
+    if(calc) inner+=`<div class="calc">\\(${calc}\\)</div>`;
+    inner+=K.draw(pr,sn)+'</div>';
+    math.innerHTML=inner;
+    ref.innerHTML=refHTML;
+  } else {
+    phase=PH.length-1;
+    $("eyebrowL").textContent=`Problem ${cur} · Done`;
+    $("eyebrowR").textContent="Done";
+    $("title").textContent="Answer";
+    const nextId=IDS[IDS.indexOf(cur)+1];
+    const form=pr.rZero?"The remainder is 0, so the answer is just the quotient. ":"Answer = <b>quotient + remainder ÷ divisor</b>. ";
+    $("note").innerHTML=form+(nextId?`Press <b style="color:var(--accent)">Next problem</b> to go on to problem ${nextId}, or pick any problem above.`:`That was the last problem. Pick any problem above to review it.`);
+    math.classList.add("big","answer");
+    math.innerHTML=`\\[${pr.ans}\\]`;
+    ref.innerHTML=refHTML;
+    done.add(cur); saveDone();
+    $("chip-"+cur).innerHTML=cur+'<span class="tick" aria-label="done">✓</span>';
+  }
+  PH.forEach((_,i)=>{ const el=$("ph"+i); el.classList.toggle("now",i===phase); el.classList.toggle("past",phase>=0&&i<phase); });
+  $("back").disabled=(step===0&&cur===IDS[0]);
+  const nb=$("next");
+  if(step<n) nb.textContent="Next →";
+  else if(step===n) nb.textContent="Show answer →";
+  else nb.textContent=IDS[IDS.indexOf(cur)+1]?"Next problem →":"Start over";
+  typeset([$("note"),math,ref]);
+  try{ history.replaceState(null,"","#p"+cur); }catch(e){}
+}
+function go(n,s){ cur=n; step=s; render(); }
+function next(){ const n=P[cur].steps.length; if(step<=n){ step++; render(); return; }
+  const i=IDS.indexOf(cur); go(IDS[i+1]??IDS[0],0); }
+function back(){ if(step>0){ step--; render(); return; }
+  const i=IDS.indexOf(cur); if(i>0){ const p=IDS[i-1]; go(p,P[p].steps.length+1); } }
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",back);
+document.addEventListener("keydown",e=>{ if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") back(); });
+const mm=/^#p(\d+)$/.exec(location.hash); if(mm&&P[+mm[1]]) cur=+mm[1];
+render();
+if(window.MathJax&&MathJax.startup&&MathJax.startup.promise) MathJax.startup.promise.then(()=>typeset([$("note"),$("math"),$("ref")]));
+</script>
+<!-- Visit counter (GoatCounter). Replace YOURCODE with the code you picked when you signed up. -->
+<script data-goatcounter="https://fostermath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
