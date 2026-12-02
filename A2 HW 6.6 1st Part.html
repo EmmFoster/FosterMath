@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A2 HW 6.6 1st Part</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EEF2EF; --card:#FFFFFF; --ink:#17222C; --muted:#56646E; --line:#D3DCD7;
+  --grid:rgba(27,110,122,.07); --accent:#1B6E7A; --accent-ink:#FFFFFF; --accent-soft:#DDEEEF;
+  --hl:#B86A00; --hl-soft:#FFF1D9; --done:#2F7D4A;
+  --display:"Lexend",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+    --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+    --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3.5vw,1.8rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.chip{font-family:var(--display);font-weight:600;font-size:1rem;min-width:46px;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .tick{color:var(--done);font-size:.85rem}
+.chip[aria-current="true"] .tick{color:var(--accent-ink)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.phases{display:grid;grid-template-columns:repeat(var(--cols,6),1fr);gap:6px}
+.phase{display:flex;flex-direction:column;gap:6px;font-size:.74rem;color:var(--muted);line-height:1.25}
+.phase .bar{height:6px;border-radius:3px;background:var(--line)}
+.phase.past .bar{background:var(--accent);opacity:.45}
+.phase.now .bar{background:var(--accent)}
+.phase.now{color:var(--ink);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3vw,1.6rem);margin:0;text-wrap:balance}
+.note{margin:0;max-width:62ch}
+.note b{color:inherit}
+.note .k{color:var(--hl);font-weight:700}
+.math{border-radius:12px;padding:22px 16px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow-x:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;font-size:1.25rem}
+.math mjx-container{margin:0!important}
+.math.big{font-size:1.7rem;min-height:150px}
+.ref{font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref .m{font-size:1rem;color:var(--ink)}
+.answer{border:2px solid var(--done);background:transparent}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:12px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:140px}
+.btn.primary:hover{filter:brightness(1.07)}
+.kbd{font-size:.8rem;color:var(--muted);text-align:center}
+.hlkey{display:inline-block;background:var(--hl-soft);color:var(--hl);border-radius:6px;padding:0 6px;font-weight:700}
+.picker{display:flex;flex-direction:column;gap:10px}
+.group{display:grid;grid-template-columns:16rem 1fr;align-items:center;gap:6px 12px}
+.glbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.grng{color:var(--ink);font-weight:700;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:560px){
+  .group{grid-template-columns:1fr}
+  .phases{grid-template-columns:repeat(3,1fr)!important;row-gap:10px}
+  .math{font-size:1.05rem}
+  .math.big{font-size:1.4rem}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card.enter{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+}
+</style></head><body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>A2 HW 6.6 1st Part</h1>
+      <p class="sub">Problems 1–20 · Factor each completely</p>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a problem"></div>
+  </header>
+  <div class="phases" id="phases" aria-hidden="true"></div>
+  <main class="card" id="card" aria-live="polite">
+    <div class="eyebrow"><span id="eyebrowL"></span><span id="eyebrowR"></span></div>
+    <h2 id="title"></h2>
+    <p class="note" id="note"></p>
+    <div class="math" id="math"></div>
+    <div class="ref" id="ref"></div>
+  </main>
+  <div class="nav">
+    <button class="btn" id="back" type="button">← Back</button>
+    <button class="btn primary" id="next" type="button">Next →</button>
+  </div>
+  <p class="kbd">Tip: you can also use the ← and → arrow keys. <span class="hlkey">Orange</span> marks the key numbers in each step.</p>
+</div>
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/color'] },
+  tex: { packages: {'[+]': ['color']} },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+const P = {
+ "1": {
+  "k": "tri",
+  "eq": "3n^3 + 14n^2 + 15n",
+  "v": "n",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Look at the coefficients 3, 14 and 15. Their only common factor is 1. But every term has an <span class=\"k\">n</span> (lowest power n¹). So the GCF is <span class=\"k\">n</span>.",
+    "\\text{GCF}(3n^3,\\,14n^2,\\,15n) = \\textcolor{#D98A14}{n}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide every term by n: 3n³ ÷ n = 3n², 14n² ÷ n = 14n, 15n ÷ n = 15.",
+    "\\textcolor{#D98A14}{n}\\left(3n^2 + 14n + 15\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left inside the parentheses has <b>3 terms</b>, so it is a <b>trinomial</b>. It is a quadratic trinomial (an expression of the form ax² + bx + c), so factor it using the <b>AC method</b>.",
+    "n\\left(\\textcolor{#D98A14}{3n^2 + 14n + 15}\\right)"
+   ],
+   [
+    1,
+    "Identify a, b and c, then multiply a · c",
+    "Read a, b and c from the trinomial inside the parentheses.",
+    "a = 3,\\; b = 14,\\; c = 15 \\qquad a \\cdot c = 3 \\cdot 15 = 45"
+   ],
+   [
+    1,
+    "Find two numbers",
+    "Find two numbers that <b>multiply to 45</b> and <b>add to 14</b>. Both are positive. Factor pairs of 45: 1 · 45, 3 · 15, 5 · 9. The pair 5 and 9 works.",
+    "(\\textcolor{#D98A14}{5})(\\textcolor{#D98A14}{9}) = 45 \\qquad \\textcolor{#D98A14}{5} + \\textcolor{#D98A14}{9} = 14"
+   ],
+   [
+    1,
+    "Split the middle term",
+    "Rewrite 14n as 5n + 9n.",
+    "n\\left(3n^2 \\textcolor{#D98A14}{+ 5n + 9n} + 15\\right)"
+   ],
+   [
+    1,
+    "Factor the first two terms and the last two terms",
+    "From the first two terms, 3n² + 5n, factor out <span class=\"k\">n</span>. From the last two terms, 9n + 15, factor out <span class=\"k\">3</span>.",
+    "n\\left[n(3n + 5) + 3(3n + 5)\\right]"
+   ],
+   [
+    1,
+    "Spot the common factor",
+    "Look inside the parentheses. Both terms have the same binomial, <span class=\"k\">(3n + 5)</span>. Because what is inside the parentheses is the same in both terms, <b>(3n + 5) is a common factor</b> of the whole expression.",
+    "n\\left[n(\\textcolor{#D98A14}{3n + 5}) + 3(\\textcolor{#D98A14}{3n + 5})\\right]"
+   ],
+   [
+    1,
+    "Factor out the common binomial",
+    "Factor (3n + 5) out of both terms. Keep the n in front. Both binomials have degree 1, so they cannot be factored more. It is factored completely.",
+    "n(3n + 5)(n + 3)"
+   ]
+  ],
+  "ans": "3n^3 + 14n^2 + 15n = n(3n + 5)(n + 3)"
+ },
+ "2": {
+  "k": "tri",
+  "eq": "5p^3 - 12p^2 + 7p",
+  "v": "p",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Look at the coefficients 5, −12 and 7. Their only common factor is 1. But every term has a <span class=\"k\">p</span> (lowest power p¹). So the GCF is <span class=\"k\">p</span>.",
+    "\\text{GCF}(5p^3,\\,12p^2,\\,7p) = \\textcolor{#D98A14}{p}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide every term by p: 5p³ ÷ p = 5p², −12p² ÷ p = −12p, 7p ÷ p = 7.",
+    "\\textcolor{#D98A14}{p}\\left(5p^2 - 12p + 7\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left inside the parentheses has <b>3 terms</b>, so it is a <b>trinomial</b>. It is a quadratic trinomial (an expression of the form ax² + bx + c), so factor it using the <b>AC method</b>.",
+    "p\\left(\\textcolor{#D98A14}{5p^2 - 12p + 7}\\right)"
+   ],
+   [
+    1,
+    "Identify a, b and c, then multiply a · c",
+    "Read a, b and c from the trinomial inside the parentheses.",
+    "a = 5,\\; b = -12,\\; c = 7 \\qquad a \\cdot c = 5 \\cdot 7 = 35"
+   ],
+   [
+    1,
+    "Find two numbers",
+    "Find two numbers that <b>multiply to 35</b> and <b>add to −12</b>. The product is positive and the sum is negative, so both numbers are negative. Factor pairs of 35: 1 · 35, 5 · 7. The pair −5 and −7 works.",
+    "(\\textcolor{#D98A14}{-5})(\\textcolor{#D98A14}{-7}) = 35 \\qquad \\textcolor{#D98A14}{-5} + (\\textcolor{#D98A14}{-7}) = -12"
+   ],
+   [
+    1,
+    "Split the middle term",
+    "Rewrite −12p as −7p − 5p.",
+    "p\\left(5p^2 \\textcolor{#D98A14}{- 7p - 5p} + 7\\right)"
+   ],
+   [
+    1,
+    "Factor the first two terms and the last two terms",
+    "From the first two terms, 5p² − 7p, factor out <span class=\"k\">p</span>. From the last two terms, −5p + 7, factor out <span class=\"k\">−1</span>. We factor out <span class=\"k\">−1</span> (with its negative sign) so the second parentheses match the first.",
+    "p\\left[p(5p - 7) - 1(5p - 7)\\right]"
+   ],
+   [
+    1,
+    "Spot the common factor",
+    "Look inside the parentheses. Both terms have the same binomial, <span class=\"k\">(5p − 7)</span>. Because what is inside the parentheses is the same in both terms, <b>(5p − 7) is a common factor</b> of the whole expression.",
+    "p\\left[p(\\textcolor{#D98A14}{5p - 7}) - 1(\\textcolor{#D98A14}{5p - 7})\\right]"
+   ],
+   [
+    1,
+    "Factor out the common binomial",
+    "Factor (5p − 7) out of both terms. Keep the p in front. Both binomials have degree 1, so they cannot be factored more. It is factored completely.",
+    "p(5p - 7)(p - 1)"
+   ]
+  ],
+  "ans": "5p^3 - 12p^2 + 7p = p(5p - 7)(p - 1)"
+ },
+ "3": {
+  "k": "sq",
+  "eq": "25 - 4x^2",
+  "v": "x",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 25 and 4 have no common factor except 1, and only one term has <i>x</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "25 - 4x^2"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "25 - 4x^2"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "25 = 5² and 4x² = (2x)². Name a and b.",
+    "\\textcolor{#D98A14}{5}^2 - (\\textcolor{#D98A14}{2x})^2 \\qquad a = 5,\\; b = 2x"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 5 and b = 2x into the pattern.",
+    "(\\textcolor{#D98A14}{5} + \\textcolor{#D98A14}{2x})(\\textcolor{#D98A14}{5} - \\textcolor{#D98A14}{2x})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more.",
+    "(5 + 2x)(5 - 2x)"
+   ]
+  ],
+  "ans": "25 - 4x^2 = (5 + 2x)(5 - 2x)"
+ },
+ "4": {
+  "k": "cu",
+  "eq": "1 - 8x^3",
+  "v": "x",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 1 and 8 have no common factor except 1, and only one term has <i>x</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "1 - 8x^3"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 3, so check the cube patterns.",
+    "1 - 8x^3"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "1 = 1³ and 8x³ = (2x)³. Name a and b.",
+    "\\textcolor{#D98A14}{1}^3 - (\\textcolor{#D98A14}{2x})^3 \\qquad a = 1,\\; b = 2x"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 1 and b = 2x into the pattern.",
+    "(\\textcolor{#D98A14}{1} - \\textcolor{#D98A14}{2x})\\left(\\textcolor{#D98A14}{1}^2 + \\textcolor{#D98A14}{1}\\cdot \\textcolor{#D98A14}{2x} + (\\textcolor{#D98A14}{2x})^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (1)² = 1, &nbsp;1 · 2x = 2x, &nbsp;(2x)² = 4x².",
+    "(1 - 2x)(1 + 2x + 4x^2)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely.",
+    "(1 - 2x)(1 + 2x + 4x^2)"
+   ]
+  ],
+  "ans": "1 - 8x^3 = (1 - 2x)(1 + 2x + 4x^2)"
+ },
+ "5": {
+  "k": "sq",
+  "eq": "16 - k^2",
+  "v": "k",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 16 and 1 have no common factor except 1, and only one term has <i>k</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "16 - k^2"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "16 - k^2"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "16 = 4² and k² = (k)². Name a and b.",
+    "\\textcolor{#D98A14}{4}^2 - \\textcolor{#D98A14}{k}^2 \\qquad a = 4,\\; b = k"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 4 and b = k into the pattern.",
+    "(\\textcolor{#D98A14}{4} + \\textcolor{#D98A14}{k})(\\textcolor{#D98A14}{4} - \\textcolor{#D98A14}{k})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more.",
+    "(4 + k)(4 - k)"
+   ]
+  ],
+  "ans": "16 - k^2 = (4 + k)(4 - k)"
+ },
+ "6": {
+  "k": "cu",
+  "eq": "2 - 2m^3",
+  "v": "m",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 2 divides 2 and 2. Only one term has <i>m</i>. So the GCF is <span class=\"k\">2</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{2}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">2</span>. Write the GCF in front of the parentheses.",
+    "2 - 2m^3 = \\textcolor{#D98A14}{2}\\left(1 - m^3\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 3, so check the cube patterns.",
+    "2\\left(1 - m^3\\right)"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "1 = 1³ and m³ = (m)³. Name a and b.",
+    "2\\left(\\textcolor{#D98A14}{1}^3 - \\textcolor{#D98A14}{m}^3\\right) \\qquad a = 1,\\; b = m"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 1 and b = m into the pattern.",
+    "2(\\textcolor{#D98A14}{1} - \\textcolor{#D98A14}{m})\\left(\\textcolor{#D98A14}{1}^2 + \\textcolor{#D98A14}{1}\\cdot \\textcolor{#D98A14}{m} + \\textcolor{#D98A14}{m}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (1)² = 1, &nbsp;1 · m = m, &nbsp;(m)² = m².",
+    "2(1 - m)(1 + m + m^2)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF <span class=\"k\">2</span> in front.",
+    "2(1 - m)(1 + m + m^2)"
+   ]
+  ],
+  "ans": "2 - 2m^3 = 2(1 - m)(1 + m + m^2)"
+ },
+ "7": {
+  "k": "sq",
+  "eq": "27k^2 - 3",
+  "v": "k",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 3 divides 27 and 3. Only one term has <i>k</i>. So the GCF is <span class=\"k\">3</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{3}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">3</span>. Write the GCF in front of the parentheses.",
+    "27k^2 - 3 = \\textcolor{#D98A14}{3}\\left(9k^2 - 1\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "3\\left(9k^2 - 1\\right)"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "9k² = (3k)² and 1 = 1². Name a and b.",
+    "3\\left((\\textcolor{#D98A14}{3k})^2 - \\textcolor{#D98A14}{1}^2\\right) \\qquad a = 3k,\\; b = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 3k and b = 1 into the pattern.",
+    "3(\\textcolor{#D98A14}{3k} + \\textcolor{#D98A14}{1})(\\textcolor{#D98A14}{3k} - \\textcolor{#D98A14}{1})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more. Keep the GCF <span class=\"k\">3</span> in front.",
+    "3(3k + 1)(3k - 1)"
+   ]
+  ],
+  "ans": "27k^2 - 3 = 3(3k + 1)(3k - 1)"
+ },
+ "8": {
+  "k": "sq",
+  "eq": "9n^2 - 25",
+  "v": "n",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 9 and 25 have no common factor except 1, and only one term has <i>n</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "9n^2 - 25"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "9n^2 - 25"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "9n² = (3n)² and 25 = 5². Name a and b.",
+    "(\\textcolor{#D98A14}{3n})^2 - \\textcolor{#D98A14}{5}^2 \\qquad a = 3n,\\; b = 5"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 3n and b = 5 into the pattern.",
+    "(\\textcolor{#D98A14}{3n} + \\textcolor{#D98A14}{5})(\\textcolor{#D98A14}{3n} - \\textcolor{#D98A14}{5})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more.",
+    "(3n + 5)(3n - 5)"
+   ]
+  ],
+  "ans": "9n^2 - 25 = (3n + 5)(3n - 5)"
+ },
+ "9": {
+  "k": "sq",
+  "eq": "25n^2 - 16",
+  "v": "n",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 25 and 16 have no common factor except 1, and only one term has <i>n</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "25n^2 - 16"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "25n^2 - 16"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "25n² = (5n)² and 16 = 4². Name a and b.",
+    "(\\textcolor{#D98A14}{5n})^2 - \\textcolor{#D98A14}{4}^2 \\qquad a = 5n,\\; b = 4"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 5n and b = 4 into the pattern.",
+    "(\\textcolor{#D98A14}{5n} + \\textcolor{#D98A14}{4})(\\textcolor{#D98A14}{5n} - \\textcolor{#D98A14}{4})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more.",
+    "(5n + 4)(5n - 4)"
+   ]
+  ],
+  "ans": "25n^2 - 16 = (5n + 4)(5n - 4)"
+ },
+ "10": {
+  "k": "cu",
+  "eq": "27x^3 - 1",
+  "v": "x",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 27 and 1 have no common factor except 1, and only one term has <i>x</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "27x^3 - 1"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 3, so check the cube patterns.",
+    "27x^3 - 1"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "27x³ = (3x)³ and 1 = 1³. Name a and b.",
+    "(\\textcolor{#D98A14}{3x})^3 - \\textcolor{#D98A14}{1}^3 \\qquad a = 3x,\\; b = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 3x and b = 1 into the pattern.",
+    "(\\textcolor{#D98A14}{3x} - \\textcolor{#D98A14}{1})\\left((\\textcolor{#D98A14}{3x})^2 + \\textcolor{#D98A14}{3x}\\cdot \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{1}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (3x)² = 9x², &nbsp;3x · 1 = 3x, &nbsp;(1)² = 1.",
+    "(3x - 1)(9x^2 + 3x + 1)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely.",
+    "(3x - 1)(9x^2 + 3x + 1)"
+   ]
+  ],
+  "ans": "27x^3 - 1 = (3x - 1)(9x^2 + 3x + 1)"
+ },
+ "11": {
+  "k": "sq",
+  "eq": "36n^2 - 16",
+  "v": "n",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 4 divides 36 and 16. Only one term has <i>n</i>. So the GCF is <span class=\"k\">4</span>. (If you skip this, you get (6n + 4)(6n − 4). That is not factored completely, because 2 is still a common factor in each.)",
+    "\\text{GCF} = \\textcolor{#D98A14}{4}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">4</span>. Write the GCF in front of the parentheses.",
+    "36n^2 - 16 = \\textcolor{#D98A14}{4}\\left(9n^2 - 4\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "4\\left(9n^2 - 4\\right)"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "9n² = (3n)² and 4 = 2². Name a and b.",
+    "4\\left((\\textcolor{#D98A14}{3n})^2 - \\textcolor{#D98A14}{2}^2\\right) \\qquad a = 3n,\\; b = 2"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 3n and b = 2 into the pattern.",
+    "4(\\textcolor{#D98A14}{3n} + \\textcolor{#D98A14}{2})(\\textcolor{#D98A14}{3n} - \\textcolor{#D98A14}{2})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more. Keep the GCF <span class=\"k\">4</span> in front.",
+    "4(3n + 2)(3n - 2)"
+   ]
+  ],
+  "ans": "36n^2 - 16 = 4(3n + 2)(3n - 2)"
+ },
+ "12": {
+  "k": "cu",
+  "eq": "8m^3 + 27",
+  "v": "m",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 8 and 27 have no common factor except 1, and only one term has <i>m</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "8m^3 + 27"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>plus</b> sign between them, so it is a <b>sum</b>. The degree is 3, so check the cube patterns.",
+    "8m^3 + 27"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "8m³ = (2m)³ and 27 = 3³. Name a and b.",
+    "(\\textcolor{#D98A14}{2m})^3 + \\textcolor{#D98A14}{3}^3 \\qquad a = 2m,\\; b = 3"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Sum of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 + b^3 = (a + b)(a^2 - ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 2m and b = 3 into the pattern.",
+    "(\\textcolor{#D98A14}{2m} + \\textcolor{#D98A14}{3})\\left((\\textcolor{#D98A14}{2m})^2 - \\textcolor{#D98A14}{2m}\\cdot \\textcolor{#D98A14}{3} + \\textcolor{#D98A14}{3}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (2m)² = 4m², &nbsp;2m · 3 = 6m, &nbsp;(3)² = 9.",
+    "(2m + 3)(4m^2 - 6m + 9)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely.",
+    "(2m + 3)(4m^2 - 6m + 9)"
+   ]
+  ],
+  "ans": "8m^3 + 27 = (2m + 3)(4m^2 - 6m + 9)"
+ },
+ "13": {
+  "k": "cu",
+  "eq": "2x^4 + 2x",
+  "v": "x",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 2 divides 2 and 2, and both terms have <i>x</i>. So the GCF is <span class=\"k\">2x</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{2x}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">2x</span>. Write the GCF in front of the parentheses.",
+    "2x^4 + 2x = \\textcolor{#D98A14}{2x}\\left(x^3 + 1\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>plus</b> sign between them, so it is a <b>sum</b>. The degree is 3, so check the cube patterns.",
+    "2x\\left(x^3 + 1\\right)"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "x³ = (x)³ and 1 = 1³. Name a and b.",
+    "2x\\left(\\textcolor{#D98A14}{x}^3 + \\textcolor{#D98A14}{1}^3\\right) \\qquad a = x,\\; b = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Sum of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 + b^3 = (a + b)(a^2 - ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = x and b = 1 into the pattern.",
+    "2x(\\textcolor{#D98A14}{x} + \\textcolor{#D98A14}{1})\\left(\\textcolor{#D98A14}{x}^2 - \\textcolor{#D98A14}{x}\\cdot \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{1}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (x)² = x², &nbsp;x · 1 = x, &nbsp;(1)² = 1.",
+    "2x(x + 1)(x^2 - x + 1)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF <span class=\"k\">2x</span> in front.",
+    "2x(x + 1)(x^2 - x + 1)"
+   ]
+  ],
+  "ans": "2x^4 + 2x = 2x(x + 1)(x^2 - x + 1)"
+ },
+ "14": {
+  "k": "cu",
+  "eq": "8m^4 + m",
+  "v": "m",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. Both terms have <i>m</i>. The numbers 8 and 1 have no common factor except 1. So the GCF is <span class=\"k\">m</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{m}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">m</span>. Write the GCF in front of the parentheses.",
+    "8m^4 + m = \\textcolor{#D98A14}{m}\\left(8m^3 + 1\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>plus</b> sign between them, so it is a <b>sum</b>. The degree is 3, so check the cube patterns.",
+    "m\\left(8m^3 + 1\\right)"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "8m³ = (2m)³ and 1 = 1³. Name a and b.",
+    "m\\left((\\textcolor{#D98A14}{2m})^3 + \\textcolor{#D98A14}{1}^3\\right) \\qquad a = 2m,\\; b = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Sum of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 + b^3 = (a + b)(a^2 - ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 2m and b = 1 into the pattern.",
+    "m(\\textcolor{#D98A14}{2m} + \\textcolor{#D98A14}{1})\\left((\\textcolor{#D98A14}{2m})^2 - \\textcolor{#D98A14}{2m}\\cdot \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{1}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (2m)² = 4m², &nbsp;2m · 1 = 2m, &nbsp;(1)² = 1.",
+    "m(2m + 1)(4m^2 - 2m + 1)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF <span class=\"k\">m</span> in front.",
+    "m(2m + 1)(4m^2 - 2m + 1)"
+   ]
+  ],
+  "ans": "8m^4 + m = m(2m + 1)(4m^2 - 2m + 1)"
+ },
+ "15": {
+  "k": "cu",
+  "eq": "27m^3 - 1",
+  "v": "m",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 27 and 1 have no common factor except 1, and only one term has <i>m</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "27m^3 - 1"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 3, so check the cube patterns.",
+    "27m^3 - 1"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "27m³ = (3m)³ and 1 = 1³. Name a and b.",
+    "(\\textcolor{#D98A14}{3m})^3 - \\textcolor{#D98A14}{1}^3 \\qquad a = 3m,\\; b = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 3m and b = 1 into the pattern.",
+    "(\\textcolor{#D98A14}{3m} - \\textcolor{#D98A14}{1})\\left((\\textcolor{#D98A14}{3m})^2 + \\textcolor{#D98A14}{3m}\\cdot \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{1}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (3m)² = 9m², &nbsp;3m · 1 = 3m, &nbsp;(1)² = 1.",
+    "(3m - 1)(9m^2 + 3m + 1)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely.",
+    "(3m - 1)(9m^2 + 3m + 1)"
+   ]
+  ],
+  "ans": "27m^3 - 1 = (3m - 1)(9m^2 + 3m + 1)"
+ },
+ "16": {
+  "k": "sq",
+  "eq": "4p^2 - 4",
+  "v": "p",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 4 divides 4 and 4. Only one term has <i>p</i>. So the GCF is <span class=\"k\">4</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{4}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">4</span>. Write the GCF in front of the parentheses.",
+    "4p^2 - 4 = \\textcolor{#D98A14}{4}\\left(p^2 - 1\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 2, so check the pattern a² − b².",
+    "4\\left(p^2 - 1\\right)"
+   ],
+   [
+    1,
+    "Write each term as a square",
+    "p² = (p)² and 1 = 1². Name a and b.",
+    "4\\left(\\textcolor{#D98A14}{p}^2 - \\textcolor{#D98A14}{1}^2\\right) \\qquad a = p,\\; b = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two squares:",
+    "a^2 - b^2 = (a + b)(a - b)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = p and b = 1 into the pattern.",
+    "4(\\textcolor{#D98A14}{p} + \\textcolor{#D98A14}{1})(\\textcolor{#D98A14}{p} - \\textcolor{#D98A14}{1})"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "Both factors have degree 1, so they cannot be factored more. Keep the GCF <span class=\"k\">4</span> in front.",
+    "4(p + 1)(p - 1)"
+   ]
+  ],
+  "ans": "4p^2 - 4 = 4(p + 1)(p - 1)"
+ },
+ "17": {
+  "k": "cu",
+  "eq": "8a^4 - 27a",
+  "v": "a",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. Both terms have <i>a</i>. The numbers 8 and 27 have no common factor except 1. So the GCF is <span class=\"k\">a</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{a}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">a</span>. Write the GCF in front of the parentheses.",
+    "8a^4 - 27a = \\textcolor{#D98A14}{a}\\left(8a^3 - 27\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 3, so check the cube patterns.",
+    "a\\left(8a^3 - 27\\right)"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "8a³ = (2a)³ and 27 = 3³. Name A and B. We use capital A and B for the pattern, because the variable in this problem is already called <i>a</i>.",
+    "a\\left((\\textcolor{#D98A14}{2a})^3 - \\textcolor{#D98A14}{3}^3\\right) \\qquad A = 2a,\\; B = 3"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "A^3 - B^3 = (A - B)(A^2 + AB + B^2)"
+   ],
+   [
+    1,
+    "Fill in A and B",
+    "Put A = 2a and B = 3 into the pattern.",
+    "a(\\textcolor{#D98A14}{2a} - \\textcolor{#D98A14}{3})\\left((\\textcolor{#D98A14}{2a})^2 + \\textcolor{#D98A14}{2a}\\cdot \\textcolor{#D98A14}{3} + \\textcolor{#D98A14}{3}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (2a)² = 4a², &nbsp;2a · 3 = 6a, &nbsp;(3)² = 9.",
+    "a(2a - 3)(4a^2 + 6a + 9)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF <span class=\"k\">a</span> in front.",
+    "a(2a - 3)(4a^2 + 6a + 9)"
+   ]
+  ],
+  "ans": "8a^4 - 27a = a(2a - 3)(4a^2 + 6a + 9)"
+ },
+ "18": {
+  "k": "cu",
+  "eq": "x^4 + 27x",
+  "v": "x",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. Both terms have <i>x</i>. The numbers 1 and 27 have no common factor except 1. So the GCF is <span class=\"k\">x</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{x}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">x</span>. Write the GCF in front of the parentheses.",
+    "x^4 + 27x = \\textcolor{#D98A14}{x}\\left(x^3 + 27\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>plus</b> sign between them, so it is a <b>sum</b>. The degree is 3, so check the cube patterns.",
+    "x\\left(x^3 + 27\\right)"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "x³ = (x)³ and 27 = 3³. Name a and b.",
+    "x\\left(\\textcolor{#D98A14}{x}^3 + \\textcolor{#D98A14}{3}^3\\right) \\qquad a = x,\\; b = 3"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Sum of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 + b^3 = (a + b)(a^2 - ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = x and b = 3 into the pattern.",
+    "x(\\textcolor{#D98A14}{x} + \\textcolor{#D98A14}{3})\\left(\\textcolor{#D98A14}{x}^2 - \\textcolor{#D98A14}{x}\\cdot \\textcolor{#D98A14}{3} + \\textcolor{#D98A14}{3}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (x)² = x², &nbsp;x · 3 = 3x, &nbsp;(3)² = 9.",
+    "x(x + 3)(x^2 - 3x + 9)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF <span class=\"k\">x</span> in front.",
+    "x(x + 3)(x^2 - 3x + 9)"
+   ]
+  ],
+  "ans": "x^4 + 27x = x(x + 3)(x^2 - 3x + 9)"
+ },
+ "19": {
+  "k": "cu",
+  "eq": "a^4 + a",
+  "v": "a",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. Both terms have <i>a</i>. So the GCF is <span class=\"k\">a</span>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{a}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "Divide each term by <span class=\"k\">a</span>. Write the GCF in front of the parentheses.",
+    "a^4 + a = \\textcolor{#D98A14}{a}\\left(a^3 + 1\\right)"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>plus</b> sign between them, so it is a <b>sum</b>. The degree is 3, so check the cube patterns.",
+    "a\\left(a^3 + 1\\right)"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "a³ = (a)³ and 1 = 1³. Name A and B. We use capital A and B for the pattern, because the variable in this problem is already called <i>a</i>.",
+    "a\\left(\\textcolor{#D98A14}{a}^3 + \\textcolor{#D98A14}{1}^3\\right) \\qquad A = a,\\; B = 1"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Sum of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "A^3 + B^3 = (A + B)(A^2 - AB + B^2)"
+   ],
+   [
+    1,
+    "Fill in A and B",
+    "Put A = a and B = 1 into the pattern.",
+    "a(\\textcolor{#D98A14}{a} + \\textcolor{#D98A14}{1})\\left(\\textcolor{#D98A14}{a}^2 - \\textcolor{#D98A14}{a}\\cdot \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{1}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (a)² = a², &nbsp;a · 1 = a, &nbsp;(1)² = 1.",
+    "a(a + 1)(a^2 - a + 1)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF <span class=\"k\">a</span> in front.",
+    "a(a + 1)(a^2 - a + 1)"
+   ]
+  ],
+  "ans": "a^4 + a = a(a + 1)(a^2 - a + 1)"
+ },
+ "20": {
+  "k": "cu",
+  "eq": "8x^3 - 27",
+  "v": "x",
+  "steps": [
+   [
+    0,
+    "First, check for a GCF",
+    "Always check for a greatest common factor first. 8 and 27 have no common factor except 1, and only one term has <i>x</i>.",
+    "\\text{GCF} = \\textcolor{#D98A14}{1}"
+   ],
+   [
+    0,
+    "Factor out the GCF",
+    "The GCF is 1, so there is nothing to take out. Move on.",
+    "8x^3 - 27"
+   ],
+   [
+    1,
+    "Trinomial or binomial?",
+    "What is left has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. The degree is 3, so check the cube patterns.",
+    "8x^3 - 27"
+   ],
+   [
+    1,
+    "Write each term as a cube",
+    "8x³ = (2x)³ and 27 = 3³. Name a and b.",
+    "(\\textcolor{#D98A14}{2x})^3 - \\textcolor{#D98A14}{3}^3 \\qquad a = 2x,\\; b = 3"
+   ],
+   [
+    1,
+    "Write the pattern",
+    "Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.",
+    "a^3 - b^3 = (a - b)(a^2 + ab + b^2)"
+   ],
+   [
+    1,
+    "Fill in a and b",
+    "Put a = 2x and b = 3 into the pattern.",
+    "(\\textcolor{#D98A14}{2x} - \\textcolor{#D98A14}{3})\\left((\\textcolor{#D98A14}{2x})^2 + \\textcolor{#D98A14}{2x}\\cdot \\textcolor{#D98A14}{3} + \\textcolor{#D98A14}{3}^2\\right)"
+   ],
+   [
+    1,
+    "Simplify",
+    "Square and multiply: (2x)² = 4x², &nbsp;2x · 3 = 6x, &nbsp;(3)² = 9.",
+    "(2x - 3)(4x^2 + 6x + 9)"
+   ],
+   [
+    1,
+    "Check: factored completely?",
+    "The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely.",
+    "(2x - 3)(4x^2 + 6x + 9)"
+   ]
+  ],
+  "ans": "8x^3 - 27 = (2x - 3)(4x^2 + 6x + 9)"
+ }
+};
+const IDS = Object.keys(P).map(Number).sort((a,b)=>a-b);
+const KINDS = {
+  tri:{label:"GCF, then a trinomial", range:"1–2", intro:"Factor completely", phases:["First, check for a GCF","Trinomial or binomial?"], ansTitle:"Factored completely", ref:"Original expression"},
+  sq:{label:"Difference of two squares", range:"3, 5, 7–9, 11, 16", intro:"Factor completely", phases:["First, check for a GCF","Trinomial or binomial?"], ansTitle:"Answer", ref:"Original expression"},
+  cu:{label:"Sum or difference of cubes", range:"4, 6, 10, 12–15, 17–20", intro:"Factor completely", phases:["First, check for a GCF","Trinomial or binomial?"], ansTitle:"Answer", ref:"Original expression"}
+};
+const KEY = "hw66a-done";
+let cur = IDS[0], step = 0;
+let done = new Set();
+try{ JSON.parse(localStorage.getItem(KEY)||"[]").forEach(n=>done.add(n)); }catch(e){}
+function saveDone(){ try{ localStorage.setItem(KEY, JSON.stringify([...done])); }catch(e){} }
+const $ = id => document.getElementById(id);
+const picker = $("picker"), phasesEl = $("phases");
+{
+  const row=document.createElement("div"); row.className="chips";
+  IDS.forEach(n=>{
+    const b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.id="chip-"+n;
+    b.addEventListener("click",()=>go(n,0));
+    row.appendChild(b);
+  });
+  picker.appendChild(row);
+}
+let shownPh=null;
+function buildPhases(ph){
+  if(shownPh===ph) return; shownPh=ph;
+  phasesEl.innerHTML=""; phasesEl.style.setProperty("--cols", ph.length);
+  ph.forEach((p,i)=>{
+    const d=document.createElement("div"); d.className="phase"; d.id="ph"+i;
+    d.innerHTML=`<div class="bar"></div><span>${p}</span>`; phasesEl.appendChild(d);
+  });
+}
+function typeset(els){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.startup.promise.then(()=>{ MathJax.typesetClear(els); return MathJax.typesetPromise(els); }).catch(()=>{});
+  }
+}
+function render(){
+  const pr=P[cur], n=pr.steps.length, K=KINDS[pr.k], PH=K.phases;
+  buildPhases(PH);
+  IDS.forEach(k=>{
+    const b=$("chip-"+k);
+    b.setAttribute("aria-current", k===cur ? "true":"false");
+    b.innerHTML = k + (done.has(k) ? '<span class="tick" aria-label="done">✓</span>' : '');
+  });
+  const card=$("card"); card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+  const math=$("math"), ref=$("ref");
+  math.className="math";
+  let phase=-1;
+  if(step===0){
+    $("eyebrowL").textContent=`Problem ${cur}`;
+    $("eyebrowR").textContent=`${n} steps`;
+    $("title").textContent=K.intro;
+    $("note").innerHTML=`Try the first step on paper, then press <b style="color:var(--accent)">Next</b> to check it.`;
+    math.classList.add("big");
+    math.innerHTML=`\\[${pr.eq}\\]`;
+    ref.innerHTML="";
+  } else if(step<=n){
+    const [ph,t,note,tex]=pr.steps[step-1]; phase=ph;
+    $("eyebrowL").textContent=`Problem ${cur} · ${PH[ph]}`;
+    $("eyebrowR").textContent=`Step ${step} of ${n}`;
+    $("title").textContent=t;
+    $("note").innerHTML=note;
+    math.innerHTML=`\\[${tex}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.eq}\\)</span>`;
+  } else {
+    phase=PH.length;
+    $("eyebrowL").textContent=`Problem ${cur} · Done`;
+    $("eyebrowR").textContent=`Done`;
+    $("title").textContent=K.ansTitle;
+    const nextId=IDS[IDS.indexOf(cur)+1];
+    $("note").innerHTML = nextId ? `Nice work. Press <b style="color:var(--accent)">Next problem</b> to go on to problem ${nextId}, or pick any problem above.` : `That was the last problem. Pick any problem above to review it.`;
+    math.classList.add("big","answer");
+    math.innerHTML=`\\[${pr.ans}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.eq}\\)</span>`;
+    done.add(cur); saveDone();
+    $("chip-"+cur).innerHTML = cur + '<span class="tick" aria-label="done">✓</span>';
+  }
+  PH.forEach((_,i)=>{
+    const el=$("ph"+i); el.classList.toggle("now",i===phase); el.classList.toggle("past", phase>=0 && i<phase);
+  });
+  $("back").disabled = (step===0 && cur===IDS[0]);
+  const nb=$("next");
+  if(step<n) nb.textContent="Next →";
+  else if(step===n) nb.textContent="Show answer →";
+  else nb.textContent = IDS[IDS.indexOf(cur)+1] ? "Next problem →" : "Start over";
+  typeset([math,ref]);
+  try{ history.replaceState(null,"","#p"+cur); }catch(e){}
+}
+function go(n,s){ cur=n; step=s; render(); }
+function next(){
+  const n=P[cur].steps.length;
+  if(step<=n){ step++; render(); return; }
+  const i=IDS.indexOf(cur);
+  go(IDS[i+1] ?? IDS[0], 0);
+}
+function back(){
+  if(step>0){ step--; render(); return; }
+  const i=IDS.indexOf(cur);
+  if(i>0){ const p=IDS[i-1]; go(p, P[p].steps.length+1); }
+}
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",back);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){ next(); } else if(e.key==="ArrowLeft"){ back(); }
+});
+const m=/^#p(\d+)$/.exec(location.hash);
+if(m && P[+m[1]]) cur=+m[1];
+render();
+if(window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(()=>typeset([$("math"),$("ref")]));
+</script>
+</body></html>
