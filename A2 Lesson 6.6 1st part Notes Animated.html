@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2 Lesson 6.6 Notes – Animated</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1f2430; --pen:#1d4fbf; --red:#d23a3a; --green:#1f8a4c; --violet:#7a3bc4;
+    --paper:#fffdf6; --line:#dfe7f3; --margin:#f2b8b8; --hl:#ffe36b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e9edf3;color:var(--ink);font-family:"Source Serif 4",Cambria,Georgia,serif;}
+  header{max-width:960px;margin:18px auto 8px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:1.05rem;margin:0;font-weight:600}
+  header .tag{font-size:.85rem;color:#5b6475}
+  .paper{max-width:960px;margin:0 auto;background:var(--paper);border-radius:10px;box-shadow:0 6px 24px rgba(20,30,60,.12);
+    background-image:linear-gradient(90deg,transparent 54px,var(--margin) 54px,var(--margin) 56px,transparent 56px),
+      repeating-linear-gradient(var(--paper) 0 35px,var(--line) 35px 36px);
+    min-height:540px;padding:28px 36px 28px 80px;position:relative;overflow:hidden}
+  .scene{display:none}
+  .scene.active{display:block;animation:fadeIn .4s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2{font-size:1.35rem;margin:0 0 14px}
+  .box{border:2px solid #333;padding:14px 18px;margin:8px 0 14px;background:rgba(255,255,255,.7)}
+  .print{font-size:1.15rem;line-height:1.75}
+  .m{font-family:"Cambria Math",Cambria,"Source Serif 4",serif;font-size:1.3rem}
+  .m i{font-style:italic}
+  sup{font-size:.68em;line-height:0}
+  .big{font-size:1.55rem}
+  .prob{font-size:1.35rem;margin:6px 0 10px}
+  .prob b{font-family:"Source Serif 4",serif;margin-right:.4em}
+
+  /* handwriting */
+  .hand{font-family:"Caveat","Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:var(--pen);font-size:2rem;line-height:1.25}
+  .hand .m, .hand.m{font-family:"Caveat","Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+  .hand i{font-style:normal}
+  .note{font-size:1.65rem;color:var(--red)}
+
+  /* write-on animation */
+  .w{display:block;width:fit-content;visibility:hidden}
+  .w.inl{display:inline-block}
+  .w.on{visibility:visible;animation:write 1.3s steps(28,end) both}
+  .w.on.fast{animation-duration:.7s}
+  @keyframes write{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -2% -20% 0)}}
+  .instant .w.on, .instant .w.on.fast{animation:none}
+
+  /* fade */
+  .fd{opacity:0;transition:opacity .6s}
+  .fd.on{opacity:1}
+  .instant .fd{transition:none}
+
+  /* circles around signs */
+  .sign{position:relative;display:inline-block;padding:0 .18em}
+  .sign::after{content:"";position:absolute;left:-.05em;right:-.05em;top:.05em;bottom:.05em;border:2.5px solid var(--red);border-radius:50%;transform:scale(0) rotate(-20deg);opacity:0}
+  .circles.on .sign::after{animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i,0)*.3s)}
+  .instant .circles.on .sign::after{animation:none;transform:none;opacity:1}
+  @keyframes pop{to{transform:scale(1) rotate(-8deg);opacity:1}}
+
+  /* highlighter */
+  .hl{background:linear-gradient(transparent 50%,var(--hl) 50%) no-repeat;background-size:0% 100%;transition:background-size .7s ease;border-radius:3px}
+  .hl.on{background-size:100% 100%}
+  .instant .hl{transition:none}
+  .hlg{--hl:#bfeccf}
+  .hlb{--hl:#cfe0ff}
+
+  /* SOAP colors */
+  .same{color:var(--green);font-weight:700}
+  .opp{color:var(--red);font-weight:700}
+  .pos{color:var(--violet);font-weight:700}
+
+  .blank{display:inline-block;min-width:170px;border-bottom:1.5px solid #333;vertical-align:bottom;position:relative}
+  .tagbox{display:inline-block;font-family:"Source Serif 4",serif;font-size:.8rem;background:#eef3ff;color:#2a4a9a;border:1px solid #c7d6fb;border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+  .formula{font-size:1.35rem;margin:6px 0}
+  table.soap{border-collapse:collapse;margin-top:12px;font-size:1.05rem}
+  table.soap td{padding:4px 12px;border:1px solid #ccd}
+  .pointer{width:auto;position:relative;padding-top:2.1rem}
+  .pointer .arrow{position:absolute;top:-.7rem;left:0;font-size:2.8rem;font-weight:700}
+  .pointer > div{padding-left:1.5em}
+  .grp{display:inline-block;border-bottom:2.5px solid var(--pen);border-radius:0 0 50% 50%/0 0 14px 14px;padding:0 .15em .15em;margin-right:.2em}
+  .patterns{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin:10px 0 4px}
+  .pat{font-size:1.1rem}
+  @media(max-width:700px){.patterns{grid-template-columns:1fr}}
+  .nextbox{margin-top:18px;background:#eef3ff;border:1px solid #c7d6fb;border-radius:8px;padding:10px 14px;width:fit-content}
+  .arrow{font-size:2.2rem;color:var(--red);line-height:.9}
+  .indent{margin-left:1.5em}
+  .center{text-align:center}
+
+  /* controls */
+  .bar{max-width:960px;margin:12px auto 30px;padding:0 16px}
+  .say{background:#fff;border-left:5px solid var(--pen);border-radius:8px;padding:12px 16px;font-size:1.08rem;min-height:52px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .controls{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  button{font:inherit;font-size:1rem;border:1px solid #b9c3d6;background:#fff;border-radius:8px;padding:8px 16px;cursor:pointer}
+  button:hover{background:#f1f5fd}
+  button.primary{background:var(--pen);color:#fff;border-color:var(--pen)}
+  button.primary:hover{background:#173f99}
+  button:disabled{opacity:.4;cursor:default}
+  .prog{flex:1;min-width:120px;height:8px;background:#d6dce8;border-radius:5px;overflow:hidden}
+  .prog div{height:100%;background:var(--pen);width:0;transition:width .3s}
+  .vlab{font-size:.95rem;display:flex;align-items:center;gap:6px}
+  #voice{max-width:260px}
+  .count{font-size:.9rem;color:#5b6475;min-width:90px;text-align:right}
+  select{font:inherit;padding:7px;border-radius:8px;border:1px solid #b9c3d6}
+  @media(max-width:700px){.paper{padding:20px 16px 20px 40px;background-image:repeating-linear-gradient(var(--paper) 0 35px,var(--line) 35px 36px)}.grid2{grid-template-columns:1fr}.hand{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>A2 Lesson 6.6 (1st Part) – Factoring a Polynomial Completely</h1>
+  <span class="tag">Use <b>Next</b> or the → key. <b>Play</b> runs it by itself.</span>
+</header>
+
+<div class="paper" id="paper">
+
+<!-- 0 Title -->
+<section class="scene" data-say='["Lesson 6.6, 1st Part: Factoring a polynomial completely, with the GCF, quadratic expressions and binomials. Press Next to watch the notes being completed."]'>
+  <div style="padding-top:90px" class="center">
+    <h2 style="font-size:1.9rem">Lesson 6.6 1<sup>st</sup> Part</h2>
+    <div class="print" style="font-size:1.4rem">Factoring a Polynomial Completely:<br>GCF, Quadratic Expressions and Binomials</div>
+    <div class="hand" style="margin-top:40px">Let's complete the notes together!</div>
+  </div>
+</section>
+
+<!-- 1 Definition / Sum vs Product -->
+<section class="scene" data-say='[
+ "Factoring a polynomial means to rewrite it as a PRODUCT of polynomials of lesser degree.",
+ "Look at the left side. Circle the + and − signs.",
+ "These signs are NOT inside grouping symbols, so the left side is a SUM.",
+ "Now look at the right side. Circle its + and − signs.",
+ "All of these signs are INSIDE parentheses. The parentheses are multiplied, so the right side is a PRODUCT.",
+ "To factor COMPLETELY, check every factor in parentheses with degree 2 or higher. Can it be factored more?"]'>
+  <div class="box print">
+    Factoring a polynomial means to rewrite it as a <b>product</b> of polynomials of lesser degree.
+    <div style="margin-top:8px"><b><u>Example:</u></b></div>
+    <div class="grid2" style="margin-top:4px">
+      <div>Sum because <span class="blank"><span class="w hand inl" data-step="2" style="position:absolute;left:4px;bottom:-4px;white-space:nowrap;font-size:1.7rem">+ and −</span></span></div>
+      <div>Product because <span class="blank"><span class="w hand inl" data-step="4" style="position:absolute;left:4px;bottom:-4px;white-space:nowrap;font-size:1.7rem">All the + and −</span></span></div>
+      <div class="w hand" data-step="2" style="font-size:1.7rem">not inside grouping symbols</div>
+      <div class="w hand" data-step="4" style="font-size:1.7rem">inside parentheses</div>
+    </div>
+    <div class="center m big" style="margin:14px 0 6px">
+      <span class="circles" data-step="1">2x^4 <span class="sign" style="--i:0">-</span> 4x^3 <span class="sign" style="--i:1">+</span> 4x^2 <span class="sign" style="--i:2">-</span> 2x</span>
+      &nbsp;⟶&nbsp;
+      <span class="circles" data-step="3">2x(x <span class="sign" style="--i:0">-</span> 1)<span class="hl" id="q0" data-step="5">(x^2 <span class="sign" style="--i:1">-</span> x <span class="sign" style="--i:2">+</span> 1)</span></span>
+    </div>
+    <div class="fd" data-step="5">When asked to factor <b><u>completely</u></b>, one must check whether the quantities/factors inside grouping symbols that are of degree (largest exponent) 2 or higher can be factored further.</div>
+  </div>
+</section>
+
+<!-- 2 GCF a -->
+<section class="scene" data-say='[
+ "1) Factoring out the GCF. When factoring, ALWAYS check first for a greatest common factor.",
+ "Every term has an x. The numbers 2, 1 and 6 have no common factor except 1. So the GCF is x.",
+ "Take out the x. Divide each term by x.",
+ "The quantity inside the parentheses, 2x² + x − 6, has degree 2. We must check whether this trinomial can be factored further.",
+ "We are going to review how to factor a trinomial in the next section."]'>
+  <h2>1) <u>Factoring out the GCF</u></h2>
+  <div class="print">When factoring, always check first if there is any greatest common factor.</div>
+  <div class="prob m"><b>a)</b> 2<span class="hl" data-step="1">x</span>^3 + <span class="hl" data-step="1">x</span>^2 − 6<span class="hl" data-step="1">x</span></div>
+  <div class="w hand note fast" data-step="1">GCF = x</div>
+  <div class="w hand m indent" data-step="2">= x<span id="qa" class="hl hlb" data-step="3">(2x^2 + x − 6)</span></div>
+  <div class="w hand note pointer" data-step="3" data-to="qa"><span class="arrow">↑</span><div>degree = 2<br>we must check whether the trinomial can be factored further</div></div>
+  <div class="fd print nextbox" data-step="4">➜ We are going to review how to factor a <b>trinomial</b> in the next section, <b>2)</b>.</div>
+</section>
+
+<!-- 3 GCF b -->
+<section class="scene" data-say='[
+ "b) 2x³ − 50x. First look for the GCF.",
+ "2 divides 2 and 50, and both terms have x. The GCF is 2x.",
+ "Take out 2x: 2x(x² − 25).",
+ "The quantity inside the parentheses, x² − 25, has degree 2. We must check whether this binomial can be factored further.",
+ "After we review how to factor a trinomial, we will review how to factor a binomial."]'>
+  <h2>1) <u>Factoring out the GCF</u></h2>
+  <div class="prob m"><b>b)</b> <span class="hl" data-step="1">2x</span>^3 − 50x</div>
+  <div class="w hand note fast" data-step="1">GCF = 2x</div>
+  <div class="w hand m indent" data-step="2">= 2x<span id="qb" class="hl hlb" data-step="3">(x^2 − 25)</span></div>
+  <div class="w hand note pointer" data-step="3" data-to="qb"><span class="arrow">↑</span><div>degree = 2<br>we must check whether the binomial can be factored further</div></div>
+  <div class="fd print nextbox" data-step="4">➜ After we review how to factor a trinomial, we will review how to factor a <b>binomial</b> in section <b>3)</b>.</div>
+</section>
+
+<!-- 2) a -->
+<section class="scene" data-say='[
+ "2) Factoring a quadratic trinomial, ax² + bx + c. This is a review. We use the AC method.",
+ "a) 2x² + x − 6. First write a, b and c: a = 2, b = 1, c = −6.",
+ "Multiply a times c: AC = −12. Find two numbers that multiply to −12 and add to b = 1. They are 4 and −3.",
+ "Split the middle term: x becomes 4x − 3x. Now group the terms.",
+ "Factor each group: 2x is common in the first group, −3 in the second. Both groups have (x + 2).",
+ "Factor out (x + 2): the answer is (2x − 3)(x + 2)."]'>
+  <h2>2) <u>Factoring a quadratic trinomial <span class="m" style="font-size:1.2rem">ax^2 + bx + c</span></u> (review)</h2>
+  <div class="print">Use the AC method</div>
+  <div class="prob m"><b>a)</b> 2x^2 + x − 6</div>
+  <div class="w hand m indent" data-step="1">a = 2 &nbsp;&nbsp; b = 1 &nbsp;&nbsp; c = −6</div>
+  <div class="w hand m" data-step="2">AC = −12 = 4(−3) <span class="tagbox">4 + (−3) = 1 = b</span></div>
+  <div class="w hand m indent" data-step="3"><span class="grp">2x^2 + 4x</span> <span class="grp">− 3x − 6</span></div>
+  <div class="w hand m indent" data-step="4">2x(x + 2) − 3(x + 2)</div>
+  <div class="w hand m indent" data-step="5"><span class="hl hlg" data-step="5">(2x − 3)(x + 2)</span></div>
+</section>
+
+<!-- 2) b -->
+<section class="scene" data-say='[
+ "b) x² − 4x + 3.",
+ "We can use the shortcut because the coefficient of x² is 1.",
+ "Find two numbers that multiply to 3 and add to −4: 3 = (−3)(−1), and −3 + (−1) = −4.",
+ "Use the two numbers in the factors: (x − 3)(x − 1)."]'>
+  <h2>2) <u>Factoring a quadratic trinomial <span class="m" style="font-size:1.2rem">ax^2 + bx + c</span></u> (review)</h2>
+  <div class="prob m"><b>b)</b> x^2 − 4x + 3</div>
+  <div class="w hand" data-step="1">we can use the shortcut<br>because the coef. of x² is 1</div>
+  <div class="w hand m indent" data-step="2">3 = (−3)(−1) <span class="tagbox">−3 + (−1) = −4</span></div>
+  <div class="w hand m indent" data-step="3"><span class="hl hlg" data-step="3">(x − 3)(x − 1)</span></div>
+</section>
+
+<!-- 3) patterns -->
+<section class="scene" data-say='[
+ "3) Factoring a binomial. When the polynomial is a binomial, 2 terms, of degree 2 or higher, it is factorable if it fits one of these patterns.",
+ "Difference of two squares: a² − b² = (a + b)(a − b).",
+ "Difference of two cubes: a³ − b³ = (a − b)(a² + ab + b²).",
+ "Sum of two cubes: a³ + b³ = (a + b)(a² − ab + b²).",
+ "The trinomials in the cube patterns are NOT factorable. Remember the signs with SOAP: Same, Opposite, Always Positive."]'>
+  <h2>3) <u>Factoring a binomial</u></h2>
+  <div class="print">When the polynomial is a binomial (sum of 2 terms) of degree 2 or higher it is factorable if it fits one of the following patterns</div>
+  <div class="patterns">
+    <div class="pat print">• Difference of two squares <span class="m">a^2 − b^2 =</span></div>
+    <div class="w hand m" data-step="1">(a + b)(a − b)</div>
+    <div class="pat print">• Difference of two cubes <span class="m">a^3 − b^3 =</span></div>
+    <div class="w hand m" data-step="2">(a <span class="same">−</span> b)<span id="t1">(a^2 <span class="opp">+</span> ab <span class="pos">+</span> b^2)</span></div>
+    <div class="pat print">• Sum of 2 cubes <span class="m">a^3 + b^3 =</span></div>
+    <div class="w hand m" data-step="3">(a <span class="same">+</span> b)<span id="t2">(a^2 <span class="opp">−</span> ab <span class="pos">+</span> b^2)</span></div>
+  </div>
+  <div class="w hand note" data-step="4">} the trinomials are not factorable.</div>
+  <div class="fd" data-step="4">
+    <table class="soap">
+      <tr><td class="same">S – Same</td><td>first sign is the same as the original</td></tr>
+      <tr><td class="opp">O – Opposite</td><td>second sign is the opposite</td></tr>
+      <tr><td class="pos">AP – Always Positive</td><td>last sign is always +</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 3) a -->
+<section class="scene" data-say='[
+ "3) Examples. a) x² − 9. It is a difference: minus sign between two terms.",
+ "9 = 3². So x² − 9 = x² − 3², a difference of two squares with a = x and b = 3.",
+ "a² − b² = (a + b)(a − b). So the answer is (x + 3)(x − 3)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>a)</b> x^2 − 9</div>
+  <div class="w hand m" data-step="1">= x^2 − 3^2 <span class="tagbox">a = x, b = 3</span></div>
+  <div class="w hand m" data-step="2"><span class="hl hlg" data-step="2">= (x + 3)(x − 3)</span></div>
+</section>
+
+<!-- 3) b -->
+<section class="scene" data-say='[
+ "b) 36x² − 25. Another difference.",
+ "36x² = (6x)² and 25 = 5². So a = 6x and b = 5.",
+ "a² − b² = (a + b)(a − b). So the answer is (6x + 5)(6x − 5)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>b)</b> 36x^2 − 25</div>
+  <div class="w hand m" data-step="1">= (6x)^2 − 5^2 <span class="tagbox">a = 6x, b = 5</span></div>
+  <div class="w hand m" data-step="2"><span class="hl hlg" data-step="2">= (6x + 5)(6x − 5)</span></div>
+</section>
+
+<!-- 3) c -->
+<section class="scene" data-say='[
+ "c) x − x³. Always check for a GCF first! The GCF is x.",
+ "Take out x: x(1 − x²).",
+ "1 − x² has degree 2, so check it. 1 = 1², so 1 − x² = 1² − x², a difference of two squares with a = 1 and b = x.",
+ "Factored completely: x(1 + x)(1 − x)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>c)</b> <span class="hl" data-step="1">x</span> − <span class="hl" data-step="1">x</span>^3</div>
+  <div class="w hand m" data-step="1">= x(1 − x^2)</div>
+  <div class="w hand m" data-step="2">= x(1^2 − x^2) <span class="tagbox">a = 1, b = x</span></div>
+  <div class="w hand m" data-step="3"><span class="hl hlg" data-step="3">= x(1 + x)(1 − x)</span></div>
+</section>
+
+<!-- 3) d -->
+<section class="scene" data-say='[
+ "d) 125 − x³. No GCF. It is a difference of two terms.",
+ "125 = 5³. So 125 − x³ = 5³ − x³, a difference of two cubes with a = 5 and b = x.",
+ "a³ − b³ = (a − b)(a² + ab + b²): 5² = 25, ab = 5x, b² = x². The answer is (5 − x)(25 + 5x + x²)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>d)</b> 125 − x^3</div>
+  <div class="w hand m" data-step="1">= 5^3 − x^3 <span class="tagbox">a = 5, b = x</span></div>
+  <div class="w hand m" data-step="2"><span class="hl hlg" data-step="2">= (5 <span class="same">−</span> x)(25 <span class="opp">+</span> 5x <span class="pos">+</span> x^2)</span></div>
+</section>
+
+<!-- 5 e -->
+<section class="scene" data-say='[
+ "e) 8x³ − 1. Is there a GCF? No. It is a difference: minus sign between two terms.",
+ "8x³ = (2x)³ and 1 = 1³. So a = 2x and b = 1.",
+ "Use a³ − b³ = (a − b)(a² + ab + b²): (2x)² = 4x², ab = 2x·1 = 2x, b² = 1. Signs: Same, Opposite, Always Positive."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>e)</b> 8x^3 − 1</div>
+  <div class="w hand m" data-step="1">= (2x)^3 − 1^3 <span class="tagbox">a = 2x, b = 1</span></div>
+  <div class="w hand m" data-step="2">= (2x <span class="same">−</span> 1)(4x^2 <span class="opp">+</span> 2x <span class="pos">+</span> 1)</div>
+</section>
+
+<!-- 6 f -->
+<section class="scene" data-say='[
+ "f) 2x⁴ − 128x. Always check for a GCF first! The GCF is 2x.",
+ "Take out 2x: 2x(x³ − 64).",
+ "64 = 4³. So x³ − 64 = x³ − 4³, a difference of cubes with a = x and b = 4.",
+ "(a − b)(a² + ab + b²) gives (x − 4)(x² + 4x + 16). Keep the 2x in front!"]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>f)</b> <span class="hl" data-step="1">2x</span>^4 − 128x</div>
+  <div class="w hand m" data-step="1">= 2x(x^3 − 64)</div>
+  <div class="w hand m" data-step="2">= 2x(x^3 − 4^3) <span class="tagbox">a = x, b = 4</span></div>
+  <div class="w hand m" data-step="3">= 2x(x <span class="same">−</span> 4)(x^2 <span class="opp">+</span> 4x <span class="pos">+</span> 16)</div>
+</section>
+
+<!-- 7 g -->
+<section class="scene" data-say='[
+ "g) x³ + 216. No GCF. It is a sum of two terms.",
+ "216 = 6³. So x³ + 216 = x³ + 6³, with a = x and b = 6.",
+ "a³ + b³ = (a + b)(a² − ab + b²) gives (x + 6)(x² − 6x + 36)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>g)</b> x^3 + 216</div>
+  <div class="w hand m" data-step="1">= x^3 + 6^3 <span class="tagbox">a = x, b = 6</span></div>
+  <div class="w hand m" data-step="2">= (x <span class="same">+</span> 6)(x^2 <span class="opp">−</span> 6x <span class="pos">+</span> 36)</div>
+</section>
+
+<!-- 8 h -->
+<section class="scene" data-say='[
+ "h) 1000x³ + 1. No GCF.",
+ "1000x³ = (10x)³ and 1 = 1³. So a = 10x and b = 1.",
+ "(a + b)(a² − ab + b²): (10x)² = 100x², ab = 10x. Answer: (10x + 1)(100x² − 10x + 1)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>h)</b> 1000x^3 + 1</div>
+  <div class="w hand m" data-step="1">= (10x)^3 + 1^3 <span class="tagbox">a = 10x, b = 1</span></div>
+  <div class="w hand m" data-step="2">= (10x <span class="same">+</span> 1)(100x^2 <span class="opp">−</span> 10x <span class="pos">+</span> 1)</div>
+</section>
+
+<!-- 9 i -->
+<section class="scene" data-say='[
+ "i) 3x³ + 81. 81 is NOT a perfect cube, so first look for a GCF. The GCF is 3.",
+ "Take out 3: 3(x³ + 27).",
+ "27 = 3³. So x³ + 27 = x³ + 3³, with a = x and b = 3.",
+ "Sum of cubes: 3(x + 3)(x² − 3x + 9)."]'>
+  <h2>3) <u>Factoring a binomial</u> – Examples</h2>
+  <div class="prob m"><b>i)</b> <span class="hl" data-step="1">3</span>x^3 + 81</div>
+  <div class="w hand m" data-step="1">= 3(x^3 + 27)</div>
+  <div class="w hand m" data-step="2">= 3(x^3 + 3^3) <span class="tagbox">a = x, b = 3</span></div>
+  <div class="w hand m" data-step="3">= 3(x <span class="same">+</span> 3)(x^2 <span class="opp">−</span> 3x <span class="pos">+</span> 9)</div>
+</section>
+
+<!-- 10 Summary -->
+<section class="scene" data-say='[
+ "Summary: how to factor completely.",
+ "Step 1: always take out the GCF first.",
+ "Step 2: look at the binomial or trinomial that is left and use the right pattern.",
+ "Step 3: check every factor with degree 2 or higher. Can it be factored more? Great work!"]'>
+  <h2>Factoring Completely – Checklist</h2>
+  <div class="w hand" data-step="1">1. Take out the GCF first.</div>
+  <div class="w hand" data-step="2">2. Look at what is left:</div>
+  <div class="fd print indent" data-step="2">
+    • a² − b² → (a − b)(a + b)<br>
+    • a³ − b³ → (a − b)(a² + ab + b²)<br>
+    • a³ + b³ → (a + b)(a² − ab + b²)<br>
+    • trinomial ax² + bx + c → find two numbers that multiply to a·c and add to b
+  </div>
+  <div class="w hand" data-step="3">3. Check every factor of degree 2 or higher!</div>
+</section>
+
+</div>
+
+<div class="bar">
+  <div class="say" id="say"></div>
+  <div class="controls">
+    <button id="back">◀ Back</button>
+    <button id="next" class="primary">Next ▶</button>
+    <button id="play">▶ Play</button>
+    <button id="replay">↺ Replay this part</button>
+    <button id="sound" aria-pressed="true">🔊 Sound: On</button>
+    <label class="vlab">Voice <select id="voice" aria-label="Voice"></select></label>
+    <label class="vlab">Speed <select id="rate" aria-label="Speed">
+      <option value="0.75">Slow</option><option value="0.92" selected>Normal</option><option value="1.1">Fast</option></select></label>
+    <select id="jump" aria-label="Jump to part"></select>
+    <div class="prog"><div id="bar"></div></div>
+    <div class="count" id="count"></div>
+  </div>
+</div>
+
+<script>
+// Turn simple math text (2x^3 - 6x) into formatted math in .m elements
+function fmt(root){
+  root.querySelectorAll('.m').forEach(el=>{
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(n=>{
+      if(n.parentElement.closest('.tagbox, b')) { n.textContent=n.textContent.replace(/-/g,'−'); return; }
+      let t=n.textContent;
+      if(!/[x\^\-]/.test(t))return;
+      let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/\^(\d+)/g,'<sup>$1</sup>')
+        .replace(/(?<![a-z])x(?![a-z])/g,'<i>x</i>')
+        .replace(/-/g,'−');
+      const s=document.createElement('span');s.innerHTML=h;n.replaceWith(...s.childNodes);
+    });
+  });
+}
+fmt(document);
+
+const scenes=[...document.querySelectorAll('.scene')];
+const says=scenes.map(s=>JSON.parse(s.dataset.say));
+const names=["Title","Sum vs. Product","1) a) GCF","1) b) GCF","2) a) 2x² + x − 6","2) b) x² − 4x + 3","3) Binomial patterns","3) a) x² − 9","3) b) 36x² − 25","3) c) x − x³","3) d) 125 − x³","e) 8x³ − 1","f) 2x⁴ − 128x","g) x³ + 216","h) 1000x³ + 1","i) 3x³ + 81","Checklist"];
+const jump=document.getElementById('jump');
+names.forEach((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i)+". "+n;jump.appendChild(o)});
+const total=says.reduce((a,s)=>a+s.length,0);
+let sc=0, st=0, timer=null;
+
+function render(instant){
+  scenes.forEach((s,i)=>s.classList.toggle('active',i===sc));
+  const s=scenes[sc];
+  s.classList.toggle('instant',!!instant);
+  s.querySelectorAll('[data-step]').forEach(el=>{
+    const on=+el.dataset.step<=st;
+    if(on && !el.classList.contains('on')){ el.classList.add('on'); }
+    else if(!on){ el.classList.remove('on'); }
+  });
+  document.getElementById('say').textContent=says[sc][st];
+  speak(says[sc][st]);
+  placeArrows();
+  let done=0;for(let i=0;i<sc;i++)done+=says[i].length;done+=st+1;
+  document.getElementById('bar').style.width=(done/total*100)+'%';
+  document.getElementById('count').textContent=`Step ${done} of ${total}`;
+  jump.value=sc;
+  document.getElementById('back').disabled=(sc===0&&st===0);
+  document.getElementById('next').disabled=(sc===scenes.length-1&&st===says[sc].length-1);
+}
+function resetScene(i){scenes[i].querySelectorAll('.on').forEach(e=>e.classList.remove('on'));}
+function next(){
+  if(st<says[sc].length-1){st++;render(false);}
+  else if(sc<scenes.length-1){resetScene(sc);sc++;st=0;resetScene(sc);render(false);}
+  else stop();
+}
+function back(){
+  stop();
+  if(st>0){st--;render(true);}
+  else if(sc>0){resetScene(sc);sc--;st=says[sc].length-1;render(true);}
+}
+function placeArrows(){
+  scenes[sc].querySelectorAll('.pointer[data-to]').forEach(n=>{
+    const t=document.getElementById(n.dataset.to), a=n.querySelector('.arrow');
+    if(!t||!a)return;
+    const r=t.getBoundingClientRect(), nr=n.getBoundingClientRect(), ar=a.getBoundingClientRect();
+    a.style.left=Math.max(0,(r.left+r.width/2)-nr.left-ar.width/2)+'px';
+  });
+}
+window.addEventListener('resize',placeArrows);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeArrows);
+/* ---------- Sound: read each step out loud ---------- */
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;
+let soundOn=!!synth, spokenDone=true, voice=null;
+const voiceSel=document.getElementById('voice'), rateSel=document.getElementById('rate');
+let allVoices=[], rate=0.92;
+function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function load(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function pickVoice(){
+  if(!synth)return;
+  try{
+    const vs=synth.getVoices();
+    if(!vs.length)return;
+    const en=vs.filter(v=>/^en/i.test(v.lang));
+    const score=v=>(/natural/i.test(v.name)?0:/online|google/i.test(v.name)?1:2)+(/^en(-|_)US/i.test(v.lang)?0:0.5);
+    allVoices=(en.length?en:vs).slice().sort((a,b)=>score(a)-score(b)||a.name.localeCompare(b.name));
+    voiceSel.innerHTML='';
+    allVoices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;
+      o.textContent=v.name.replace(/^Microsoft\s+/,'').replace(/\s+-\s+English.*$/,'')+' ('+v.lang+')';voiceSel.appendChild(o);});
+    const saved=load('a2-66-voice');
+    let i=allVoices.findIndex(v=>v.name===saved);
+    if(i<0)i=allVoices.findIndex(v=>/natural|aria|jenny|samantha|google us/i.test(v.name));
+    if(i<0)i=0;
+    voiceSel.value=i; voice=allVoices[i]||null;
+  }catch(e){}
+}
+voiceSel.innerHTML='<option value="-1">Default voice</option>';
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice;}
+const savedRate=parseFloat(load('a2-66-rate')); if(savedRate){rate=savedRate;rateSel.value=String(savedRate);}
+voiceSel.onchange=()=>{voice=allVoices[+voiceSel.value]||null; if(voice)store('a2-66-voice',voice.name); soundOn=true; showSound(); speak(says[sc][st]);};
+rateSel.onchange=()=>{rate=parseFloat(rateSel.value)||0.92; store('a2-66-rate',rate); speak(says[sc][st]);};
+const sup={'²':' squared','³':' cubed','⁴':' to the fourth'};
+function speakable(t){
+  return t
+    .replace(/x([²³⁴])/g,(m,p)=>'x'+sup[p])
+    .replace(/\)([²³⁴])/g,(m,p)=>')'+sup[p])
+    .replace(/([a-z0-9])([²³⁴])/gi,(m,a,p)=>a+sup[p])
+    .replace(/\)\s*\(/g,') times (')
+    .replace(/(\d)x\b/g,'$1 x')
+    .replace(/a·c/g,'a times c').replace(/·/g,' times ')
+    .replace(/(=|\band|\bto|\(|,|:)\s*−\s*(?=\d)/g,'$1 negative ')
+    .replace(/\bab\b/g,'a b')
+    .replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' equals ')
+    .replace(/→/g,', ').replace(/[()\[\]]/g,' , ')
+    .replace(/\b(ALWAYS|NOT|PRODUCT|SUM|COMPLETELY|FIRST|INSIDE)\b/g,w=>w.toLowerCase())
+    .replace(/\s+,/g,',').replace(/,\s*,/g,',').replace(/\s{2,}/g,' ');
+}
+function stopSpeech(){ if(synth){try{synth.cancel();}catch(e){}} spokenDone=true; }
+function speak(t){
+  stopSpeech();
+  if(!soundOn||!synth)return;
+  try{
+    const u=new SpeechSynthesisUtterance(speakable(t));
+    if(voice){u.voice=voice;u.lang=voice.lang;}else u.lang='en-US'; u.rate=rate;
+    spokenDone=false;
+    u.onend=u.onerror=()=>{spokenDone=true;};
+    synth.speak(u);
+  }catch(e){spokenDone=true;}
+}
+const soundBtn=document.getElementById('sound');
+function showSound(){soundBtn.textContent=soundOn?'🔊 Sound: On':'🔇 Sound: Off';soundBtn.setAttribute('aria-pressed',soundOn);}
+if(!synth){soundBtn.disabled=true;soundBtn.textContent='Sound not available';voiceSel.disabled=true;rateSel.disabled=true;}
+else showSound();
+soundBtn.onclick=()=>{soundOn=!soundOn;showSound(); if(soundOn)speak(says[sc][st]); else stopSpeech();};
+
+/* auto-advance: wait for the animation AND for the voice to finish */
+function waitThen(fn,minMs){
+  const start=Date.now();
+  const check=()=>{ if(!timer)return;
+    if(Date.now()-start>=minMs && spokenDone){ timer=setTimeout(fn,700); }
+    else timer=setTimeout(check,200); };
+  timer=setTimeout(check,200);
+}
+function play(){
+  if(timer){stop();return;}
+  document.getElementById('play').textContent='❚❚ Pause';
+  const tick=()=>{ if(sc===scenes.length-1&&st===says[sc].length-1){stop();return;}
+    next(); waitThen(tick, soundOn?1500:Math.max(3200,says[sc][st].length*55)); };
+  timer=setTimeout(tick,300);
+}
+function stop(){clearTimeout(timer);timer=null;document.getElementById('play').textContent='▶ Play';}
+function replay(){stop();resetScene(sc);st=0;render(false);
+  document.getElementById('play').textContent='❚❚ Pause';
+  const t=()=>{ if(st<says[sc].length-1){st++;render(false);waitThen(t, soundOn?1500:Math.max(2800,says[sc][st].length*50));} else stop(); };
+  timer=1; waitThen(t, soundOn?1500:2500);
+}
+document.getElementById('next').onclick=()=>{stop();next();};
+document.getElementById('back').onclick=back;
+document.getElementById('play').onclick=play;
+document.getElementById('replay').onclick=replay;
+jump.onchange=()=>{stop();resetScene(sc);sc=+jump.value;st=0;resetScene(sc);render(false);};
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();stop();next();}
+  if(e.key==='ArrowLeft'){back();}
+});
+render(false);
+</script>
+</body>
+</html>
