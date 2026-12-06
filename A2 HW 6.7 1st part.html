@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>A2 HW 6.7 1st part</title>
+<!-- Visit counter (GoatCounter). -->
+<script data-goatcounter="https://fostermath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EEF2EF; --card:#FFFFFF; --ink:#17222C; --muted:#56646E; --line:#D3DCD7;
+  --grid:rgba(27,110,122,.07); --accent:#1B6E7A; --accent-ink:#FFFFFF; --accent-soft:#DDEEEF;
+  --hl:#B86A00; --hl-soft:#FFF1D9; --done:#2F7D4A;
+  --display:"Lexend",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+    --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+    --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+  --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+  --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3.5vw,1.8rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.chip{font-family:var(--display);font-weight:600;font-size:1rem;min-width:46px;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .tick{color:var(--done);font-size:.85rem}
+.chip[aria-current="true"] .tick{color:var(--accent-ink)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.phase{display:flex;flex-direction:column;gap:6px;font-size:.74rem;color:var(--muted);line-height:1.25}
+.phase .bar{height:6px;border-radius:3px;background:var(--line)}
+.phase.past .bar{background:var(--accent);opacity:.45}
+.phase.now .bar{background:var(--accent)}
+.phase.now{color:var(--ink);font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3vw,1.6rem);margin:0;text-wrap:balance}
+.note{margin:0;max-width:62ch}
+.note b{color:var(--ink);font-weight:700}
+.note .k{color:var(--hl);font-weight:700}
+.math{border-radius:12px;padding:22px 16px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow-x:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;font-size:1.25rem}
+.math mjx-container{margin:0!important}
+.math.big{font-size:1.7rem;min-height:150px}
+.ref{font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref .m{font-size:1rem;color:var(--ink)}
+.answer{border:2px solid var(--done);background:transparent}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:12px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:140px}
+.btn.primary:hover{filter:brightness(1.07)}
+.kbd{font-size:.8rem;color:var(--muted);text-align:center}
+.hlkey{display:inline-block;background:var(--hl-soft);color:var(--hl);border-radius:6px;padding:0 6px;font-weight:700}
+@media (max-width:560px){
+  .phases{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .math{font-size:1.05rem}
+  .math.big{font-size:1.4rem}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card.enter{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+}
+.picker{display:flex;flex-direction:column;align-items:stretch!important;gap:10px}
+.group{display:grid;grid-template-columns:16rem 1fr;align-items:center;gap:6px 12px}
+.glbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.grng{color:var(--ink);font-weight:700;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.phases{grid-template-columns:repeat(var(--cols,6),1fr)!important}
+@media (max-width:560px){.group{grid-template-columns:1fr}.phases{grid-template-columns:repeat(3,1fr)!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>A2 HW 6.7 1st part</h1>
+      <p class="sub">Problems 1–10 · Solve each equation by factoring</p>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a problem">
+          </div>
+  </header>
+
+  <div class="phases" id="phases" aria-hidden="true"></div>
+
+  <main class="card" id="card" aria-live="polite">
+    <div class="eyebrow"><span id="eyebrowL"></span><span id="eyebrowR"></span></div>
+    <h2 id="title"></h2>
+    <p class="note" id="note"></p>
+    <div class="math" id="math"></div>
+    <div class="ref" id="ref"></div>
+  </main>
+
+  <div class="nav">
+    <button class="btn" id="back" type="button">← Back</button>
+    <button class="btn primary" id="next" type="button">Next →</button>
+  </div>
+  <p class="kbd">Tip: you can also use the ← and → arrow keys. <span class="hlkey">Orange</span> marks the key numbers in each step.</p>
+</div>
+
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/color'] },
+  tex: { packages: {'[+]': ['color']} },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+const H = s => "\\textcolor{#D98A14}{" + s.raw[0] + "}";
+const K = x => `<span class="k">${x}</span>`;
+
+const GCF_NONE = (a,b,c)=>`List the coefficients ${a}, ${b} and ${c}. Their only common factor is 1, and not every term has the variable. <b>No GCF to factor out</b>. The expression is a <b>quadratic trinomial</b> (an expression of the form ax² + bx + c), so it needs to be factored using the <b>AC method</b>.`;
+const GCF_ONE = (a,b)=>`Always check for a greatest common factor first. ${a} and ${b} have no common factor except 1, and only one term has the variable. So the GCF is ${K("1")}.`;
+const NOTHING = `The GCF is 1, so there is nothing to take out. Move on.`;
+const SQRT_NOTE = `Take the square root of both sides. <b>Remember ±</b>: there are two square roots.`;
+const QF = String.raw`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`;
+
+const P = {
+ 1:{k:"gcf", eq:String.raw`r^3 = 5r`, steps:[
+  [0,"Write in standard form",`All the terms go on one side, so the other side is 0. Subtract 5r from both sides. <b>Do not divide both sides by r</b>; that would lose the solution r = 0.`,String.raw`r^3 - 5r = 0`],
+  [1,"First, check for a GCF",`The coefficients 1 and −5 share only 1, but both terms have an r. The lowest power is r¹. So the GCF is ${K("r")}.`,String.raw`\text{GCF}(r^3,\; 5r) = ${H`r`}`],
+  [1,"Factor out the GCF",`Divide each term by r: r³ ÷ r = r², and −5r ÷ r = −5.`,String.raw`${H`r`}\left(r^2 - 5\right) = 0`],
+  [1,"Check what's left",`What is left, r² − 5, is a <b>binomial</b> of degree 2. 5 is not a perfect square, so it does not factor nicely. The degree is two or less, so <b>stop factoring</b>. You will solve it with square roots.`,String.raw`r\left(\textcolor{#D98A14}{r^2 - 5}\right) = 0`],
+  [2,"Set each factor equal to zero",`Zero product property: if a product is 0, one of the factors is 0. The factor ${K("r")} contains the variable, so it can be 0.`,String.raw`r = 0 \quad\text{or}\quad r^2 - 5 = 0`],
+  [3,"Solve r² − 5 = 0",`Add 5 to both sides. ${SQRT_NOTE}`,String.raw`r^2 = ${H`5`} \;\Longrightarrow\; r = \pm\sqrt{5}`]
+ ], ans:String.raw`r = 0 \quad\text{or}\quad r = \pm\sqrt{5}`},
+
+ 2:{k:"ac", eq:String.raw`x^2 + 3 = -4x`, steps:[
+  [0,"Write in standard form",`The right side must be 0. Add 4x to both sides, then write the terms in order: x² term, x term, constant.`,String.raw`x^2 + 4x + 3 = 0`],
+  [1,"First, check for a GCF",GCF_NONE(1,4,3),String.raw`\text{GCF}(1,\,4,\,3) = 1`],
+  [2,"Identify a, b and c, then multiply a · c",`There is no number in front of x², so a = 1. Multiply the first and last.`,String.raw`a = 1,\; b = 4,\; c = 3 \qquad a \cdot c = 1 \cdot 3 = 3`],
+  [3,"Find two numbers",`Find two numbers that <b>multiply to ${K("3")}</b> and <b>add to ${K("4")}</b>. The product is positive, so <b>both numbers have the same sign</b>. The sum is positive, so both are positive. The only factor pair of 3 is 1 · 3. The pair 3 and 1 works.`,String.raw`(${H`3`})(${H`1`}) = 3 \qquad ${H`3`} + ${H`1`} = 4`],
+  [4,"Split the middle term",`Rewrite 4x as 3x + x.`,String.raw`x^2 ${H`+ 3x + x`} + 3 = 0`],
+  [5,"Factor the first two terms and the last two terms",`From the first two terms, x² + 3x, factor out ${K("x")}. The last two terms, x + 3, have no common factor except ${K("1")}, so factor out 1.`,String.raw`x(x + 3) + 1(x + 3) = 0`],
+  [5,"Spot the common factor",`Look inside the parentheses. Both terms have the same binomial, ${K("(x + 3)")}. Because what is inside the parentheses is the same in both terms, (x + 3) is a <b>common factor</b> of the whole expression.`,String.raw`x(\textcolor{#D98A14}{x + 3}) + 1(\textcolor{#D98A14}{x + 3}) = 0`],
+  [5,"Factor out the common binomial",`Factor (x + 3) out of both terms. The x and the +1 go together in the second factor.`,String.raw`(x + 3)(x + 1) = 0`],
+  [6,"Set each factor equal to zero",`Zero product property: if a product is 0, one of the factors is 0. Solve each small equation.`,String.raw`x + 3 = 0 \quad\text{or}\quad x + 1 = 0`]
+ ], ans:String.raw`x = -3 \quad\text{or}\quad x = -1`},
+
+ 3:{k:"gcf", eq:String.raw`x^2 = -7x`, steps:[
+  [0,"Write in standard form",`The right side must be 0. Add 7x to both sides. <b>Do not divide both sides by x</b>; that would lose the solution x = 0.`,String.raw`x^2 + 7x = 0`],
+  [1,"First, check for a GCF",`The coefficients 1 and 7 share only 1, but both terms have an x. The lowest power is x¹. So the GCF is ${K("x")}.`,String.raw`\text{GCF}(x^2,\; 7x) = ${H`x`}`],
+  [1,"Factor out the GCF",`Divide each term by x: x² ÷ x = x, and 7x ÷ x = 7.`,String.raw`${H`x`}(x + 7) = 0`],
+  [1,"Check what's left",`What is left, x + 7, is a <b>linear binomial</b> (degree 1). It cannot be factored more, so you are done factoring.`,String.raw`x(\textcolor{#D98A14}{x + 7}) = 0`],
+  [2,"Set each factor equal to zero",`Zero product property. The factor ${K("x")} contains the variable, so it can be 0.`,String.raw`x = 0 \quad\text{or}\quad x + 7 = 0`],
+  [3,"Solve x + 7 = 0",`Subtract 7 from both sides.`,String.raw`x = ${H`-7`}`]
+ ], ans:String.raw`x = 0 \quad\text{or}\quad x = -7`},
+
+ 4:{k:"ac", eq:String.raw`2b^2 - 5b = 3`, steps:[
+  [0,"Write in standard form",`The right side must be 0. Subtract 3 from both sides.`,String.raw`2b^2 - 5b - 3 = 0`],
+  [1,"First, check for a GCF",GCF_NONE(2,"−5","−3"),String.raw`\text{GCF}(2,\,5,\,3) = 1`],
+  [2,"Identify a, b and c, then multiply a · c",`Careful: in this problem the variable is also called b. The coefficient b is the number in front of the variable: <b>b = −5</b>. Keep the sign of c.`,String.raw`a = 2,\; b = -5,\; c = -3 \qquad a \cdot c = 2 \cdot (-3) = -6`],
+  [3,"Find two numbers",`Find two numbers that <b>multiply to ${K("−6")}</b> and <b>add to ${K("−5")}</b>. The product is negative, so <b>one number is positive and one is negative</b>. The sum is negative, so the bigger number (ignoring signs) is the negative one. Factor pairs of 6: 1 · 6, 2 · 3. The pair −6 and 1 works.`,String.raw`(${H`-6`})(${H`1`}) = -6 \qquad ${H`-6`} + ${H`1`} = -5`],
+  [4,"Split the middle term",`Rewrite −5b as −6b + b.`,String.raw`2b^2 ${H`- 6b + b`} - 3 = 0`],
+  [5,"Factor the first two terms and the last two terms",`From the first two terms, 2b² − 6b, factor out ${K("2b")}. The last two terms, b − 3, have no common factor except ${K("1")}, so factor out 1.`,String.raw`2b(b - 3) + 1(b - 3) = 0`],
+  [5,"Spot the common factor",`Look inside the parentheses. Both terms have the same binomial, ${K("(b − 3)")}. Because what is inside the parentheses is the same in both terms, (b − 3) is a <b>common factor</b> of the whole expression.`,String.raw`2b(\textcolor{#D98A14}{b - 3}) + 1(\textcolor{#D98A14}{b - 3}) = 0`],
+  [5,"Factor out the common binomial",`Factor (b − 3) out of both terms. The 2b and the +1 go together in the second factor.`,String.raw`(b - 3)(2b + 1) = 0`],
+  [6,"Set each factor equal to zero",`Zero product property. Solve each small equation.`,String.raw`b - 3 = 0 \quad\text{or}\quad 2b + 1 = 0`]
+ ], ans:String.raw`b = 3 \quad\text{or}\quad b = -\frac{1}{2}`},
+
+ 5:{k:"sq", eq:String.raw`2x^4 - 8 = 0`, steps:[
+  [0,"Check standard form",`0 is already alone on the right side.`,String.raw`2x^4 - 8 = 0`],
+  [1,"First, check for a GCF",`The coefficients 2 and −8 are both divisible by ${K("2")}. Only one term has x, so x is not part of the GCF. So the GCF is 2.`,String.raw`\text{GCF}(2x^4,\; 8) = ${H`2`}`],
+  [1,"Factor out the GCF",`Divide each term by 2: 2x⁴ ÷ 2 = x⁴, and −8 ÷ 2 = −4.`,String.raw`${H`2`}\left(x^4 - 4\right) = 0`],
+  [2,"Trinomial or binomial?",`What is left, x⁴ − 4, has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. Its degree is 4 (more than two), so it must be factored. Check the pattern a² − b².`,String.raw`2\left(\textcolor{#D98A14}{x^4 - 4}\right) = 0`],
+  [2,"Write each term as a square",`x⁴ = (x²)² and 4 = 2². Name a and b.`,String.raw`2\left[(${H`x^2`})^2 - ${H`2`}^2\right] = 0 \qquad a = x^2,\; b = 2`],
+  [2,"Write the pattern",`Difference of two squares:`,String.raw`a^2 - b^2 = (a + b)(a - b)`],
+  [2,"Fill in a and b",`Put a = x² and b = 2 into the pattern. Keep the 2 in front.`,String.raw`2(${H`x^2`} + ${H`2`})(${H`x^2`} - ${H`2`}) = 0`],
+  [2,"Check: factored enough?",`Both factors in parentheses have degree 2. The degree is two or less, so <b>stop factoring</b>. (2 is not a perfect square, so x² − 2 does not factor nicely.)`,String.raw`2(x^2 + 2)(x^2 - 2) = 0`],
+  [3,"Set each factor equal to zero",`The factor 2 can never be 0, so it gives no solution. Set the other two factors equal to 0.`,String.raw`x^2 + 2 = 0 \quad\text{or}\quad x^2 - 2 = 0`],
+  [4,"Solve x² + 2 = 0",`Subtract 2 from both sides. ${SQRT_NOTE} The number under the root is negative, so use ${K("i")}: √−1 = i.`,String.raw`x^2 = ${H`-2`} \;\Longrightarrow\; x = \pm\sqrt{-2} = \pm i\sqrt{2}`],
+  [4,"Solve x² − 2 = 0",`Add 2 to both sides. ${SQRT_NOTE}`,String.raw`x^2 = ${H`2`} \;\Longrightarrow\; x = \pm\sqrt{2}`]
+ ], ans:String.raw`x = \pm\sqrt{2} \quad\text{or}\quad x = \pm i\sqrt{2}`},
+
+ 6:{k:"sq", eq:String.raw`x^4 = 9`, steps:[
+  [0,"Write in standard form",`The right side must be 0. Subtract 9 from both sides.`,String.raw`x^4 - 9 = 0`],
+  [1,"First, check for a GCF",GCF_ONE(1,9),String.raw`\text{GCF} = ${H`1`}`],
+  [1,"Factor out the GCF",NOTHING,String.raw`x^4 - 9 = 0`],
+  [2,"Trinomial or binomial?",`x⁴ − 9 has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. Its degree is 4 (more than two), so it must be factored. Check the pattern a² − b².`,String.raw`\textcolor{#D98A14}{x^4 - 9} = 0`],
+  [2,"Write each term as a square",`x⁴ = (x²)² and 9 = 3². Name a and b.`,String.raw`(${H`x^2`})^2 - ${H`3`}^2 = 0 \qquad a = x^2,\; b = 3`],
+  [2,"Write the pattern",`Difference of two squares:`,String.raw`a^2 - b^2 = (a + b)(a - b)`],
+  [2,"Fill in a and b",`Put a = x² and b = 3 into the pattern.`,String.raw`(${H`x^2`} + ${H`3`})(${H`x^2`} - ${H`3`}) = 0`],
+  [2,"Check: factored enough?",`Both factors have degree 2. The degree is two or less, so <b>stop factoring</b>. (3 is not a perfect square, so x² − 3 does not factor nicely.)`,String.raw`(x^2 + 3)(x^2 - 3) = 0`],
+  [3,"Set each factor equal to zero",`Zero product property. Set both factors equal to 0.`,String.raw`x^2 + 3 = 0 \quad\text{or}\quad x^2 - 3 = 0`],
+  [4,"Solve x² + 3 = 0",`Subtract 3 from both sides. ${SQRT_NOTE} The number under the root is negative, so use ${K("i")}: √−1 = i.`,String.raw`x^2 = ${H`-3`} \;\Longrightarrow\; x = \pm\sqrt{-3} = \pm i\sqrt{3}`],
+  [4,"Solve x² − 3 = 0",`Add 3 to both sides. ${SQRT_NOTE}`,String.raw`x^2 = ${H`3`} \;\Longrightarrow\; x = \pm\sqrt{3}`]
+ ], ans:String.raw`x = \pm\sqrt{3} \quad\text{or}\quad x = \pm i\sqrt{3}`},
+
+ 7:{k:"ac", eq:String.raw`4b^3 + 6b = 10b^2`, steps:[
+  [0,"Write in standard form",`The right side must be 0. Subtract 10b² from both sides, then write the terms in order from the highest power to the lowest. <b>Do not divide both sides by b</b>; that would lose the solution b = 0.`,String.raw`4b^3 - 10b^2 + 6b = 0`],
+  [1,"First, check for a GCF",`Coefficients 4, −10 and 6 are all divisible by ${K("2")}. Every term has b; the lowest power is ${K("b")}. So the GCF is 2b.`,String.raw`\text{GCF}(4b^3,\; 10b^2,\; 6b) = ${H`2b`}`],
+  [1,"Factor out the GCF",`Divide every term by 2b: 4b³ ÷ 2b = 2b², −10b² ÷ 2b = −5b, 6b ÷ 2b = 3.`,String.raw`${H`2b`}\left(2b^2 - 5b + 3\right) = 0`],
+  [1,"Check what's left",`What is left inside the parentheses is a <b>quadratic trinomial</b> (an expression of the form ax² + bx + c). It needs to be factored using the <b>AC method</b>.`,String.raw`2b\left(\textcolor{#D98A14}{2b^2 - 5b + 3}\right) = 0`],
+  [2,"Identify a, b and c, then multiply a · c",`Read a, b and c from the trinomial inside the parentheses. Careful: the variable is also called b. The coefficient b is the number in front of the variable: <b>b = −5</b>.`,String.raw`a = 2,\; b = -5,\; c = 3 \qquad a \cdot c = 2 \cdot 3 = 6`],
+  [3,"Find two numbers",`Find two numbers that <b>multiply to ${K("6")}</b> and <b>add to ${K("−5")}</b>. The product is positive, so <b>both numbers have the same sign</b>. The sum is negative, so both are negative. Factor pairs of 6: 1 · 6, 2 · 3. The pair −2 and −3 works.`,String.raw`(${H`-2`})(${H`-3`}) = 6 \qquad ${H`-2`} + (${H`-3`}) = -5`],
+  [4,"Split the middle term",`Rewrite −5b as −2b − 3b.`,String.raw`2b\left(2b^2 ${H`- 2b - 3b`} + 3\right) = 0`],
+  [5,"Factor the first two terms and the last two terms",`From the first two terms, 2b² − 2b, factor out ${K("2b")}. From the last two terms, −3b + 3, factor out ${K("−3")}. We factor out −3 (with its negative sign) so the second parentheses match the first.`,String.raw`2b\left[2b(b - 1) - 3(b - 1)\right] = 0`],
+  [5,"Spot the common factor",`Look inside the parentheses. Both terms have the same binomial, ${K("(b − 1)")}. Because what is inside the parentheses is the same in both terms, (b − 1) is a <b>common factor</b> of the whole expression.`,String.raw`2b\left[2b(\textcolor{#D98A14}{b - 1}) - 3(\textcolor{#D98A14}{b - 1})\right] = 0`],
+  [5,"Factor out the common binomial",`Factor (b − 1) out. Keep the 2b in front.`,String.raw`2b(b - 1)(2b - 3) = 0`],
+  [6,"Set each factor equal to zero",`Unlike a plain number such as 2 or 3, the factor <b>2b contains the variable</b>, so it can equal 0. Set all three factors equal to 0. This gives three solutions.`,String.raw`2b = 0 \quad\text{or}\quad b - 1 = 0 \quad\text{or}\quad 2b - 3 = 0`]
+ ], ans:String.raw`b = 0 \quad\text{or}\quad b = 1 \quad\text{or}\quad b = \frac{3}{2}`},
+
+ 8:{k:"cu", eq:String.raw`x^4 + 27x = 0`, steps:[
+  [0,"Check standard form",`0 is already alone on the right side. <b>Do not divide both sides by x</b>; that would lose the solution x = 0.`,String.raw`x^4 + 27x = 0`],
+  [1,"First, check for a GCF",`The coefficients 1 and 27 share only 1, but both terms have an x. The lowest power is x¹. So the GCF is ${K("x")}.`,String.raw`\text{GCF}(x^4,\; 27x) = ${H`x`}`],
+  [1,"Factor out the GCF",`Divide each term by x: x⁴ ÷ x = x³, and 27x ÷ x = 27.`,String.raw`${H`x`}\left(x^3 + 27\right) = 0`],
+  [2,"Trinomial or binomial?",`What is left, x³ + 27, has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>plus</b> sign between them, so it is a <b>sum</b>. Its degree is 3 (more than two), so it must be factored. Check the cube patterns.`,String.raw`x\left(\textcolor{#D98A14}{x^3 + 27}\right) = 0`],
+  [2,"Write each term as a cube",`x³ = (x)³ and 27 = 3³. Name a and b.`,String.raw`x\left[${H`x`}^3 + ${H`3`}^3\right] = 0 \qquad a = x,\; b = 3`],
+  [2,"Write the pattern",`Sum of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.`,String.raw`a^3 + b^3 = (a + b)(a^2 - ab + b^2)`],
+  [2,"Fill in a and b",`Put a = x and b = 3 into the pattern. Keep the x in front.`,String.raw`x(${H`x`} + ${H`3`})\left(${H`x`}^2 - ${H`x`}\cdot ${H`3`} + ${H`3`}^2\right) = 0`],
+  [2,"Simplify",`Multiply and square: x · 3 = 3x, and 3² = 9.`,String.raw`x(x + 3)(x^2 - 3x + 9) = 0`],
+  [2,"Check: factored enough?",`x and x + 3 have degree 1. The trinomial from a cube pattern cannot be factored, and its degree is 2. Every factor has degree two or less, so <b>stop factoring</b>.`,String.raw`x(x + 3)(x^2 - 3x + 9) = 0`],
+  [3,"Set each factor equal to zero",`Zero product property. The factor ${K("x")} contains the variable, so it can be 0. Set all three factors equal to 0.`,String.raw`x = 0 \quad\text{or}\quad x + 3 = 0 \quad\text{or}\quad x^2 - 3x + 9 = 0`],
+  [3,"Solve the first two equations",`x = 0 is already solved. For x + 3 = 0, subtract 3 from both sides.`,String.raw`x = ${H`0`} \qquad x = ${H`-3`}`],
+  [4,"Identify a, b and c",`The trinomial x² − 3x + 9 cannot be factored, so use the <b>quadratic formula</b>. Read a, b and c. Keep the signs.`,String.raw`x^2 - 3x + 9 = 0 \qquad a = ${H`1`},\; b = ${H`-3`},\; c = ${H`9`}`],
+  [4,"Write the quadratic formula",`Write the formula first. Then you will substitute.`,QF],
+  [4,"Substitute a, b and c",`Use parentheses for negative numbers. −b = −(−3) = 3.`,String.raw`x = \frac{-(${H`-3`}) \pm \sqrt{(${H`-3`})^2 - 4(${H`1`})(${H`9`})}}{2(${H`1`})}`],
+  [4,"Simplify under the square root",`(−3)² = 9 and 4(1)(9) = 36. Then 9 − 36 = −27.`,String.raw`x = \frac{3 \pm \sqrt{${H`-27`}}}{2}`],
+  [4,"Simplify the square root",`The number under the root is negative, so use ${K("i")}: √−1 = i. Then 27 = 9 · 3, and √9 = 3.`,String.raw`\sqrt{-27} = i\sqrt{27} = i\sqrt{9}\,\sqrt{3} = ${H`3i\sqrt{3}`}`],
+  [4,"Write the two solutions",`Put 3i√3 back into the fraction. 3 and 2 have no common factor, so the fraction does not reduce.`,String.raw`x = \frac{3 \pm ${H`3i\sqrt{3}`}}{2}`]
+ ], ans:String.raw`x = 0,\quad x = -3,\quad x = \frac{3 + 3i\sqrt{3}}{2},\quad x = \frac{3 - 3i\sqrt{3}}{2}`},
+
+ 9:{k:"cu", eq:String.raw`x^3 - 125 = 0`, steps:[
+  [0,"Check standard form",`0 is already alone on the right side.`,String.raw`x^3 - 125 = 0`],
+  [1,"First, check for a GCF",GCF_ONE(1,125),String.raw`\text{GCF} = ${H`1`}`],
+  [1,"Factor out the GCF",NOTHING,String.raw`x^3 - 125 = 0`],
+  [2,"Trinomial or binomial?",`x³ − 125 has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. Its degree is 3 (more than two), so it must be factored. Check the cube patterns.`,String.raw`\textcolor{#D98A14}{x^3 - 125} = 0`],
+  [2,"Write each term as a cube",`x³ = (x)³ and 125 = 5³. Name a and b.`,String.raw`${H`x`}^3 - ${H`5`}^3 = 0 \qquad a = x,\; b = 5`],
+  [2,"Write the pattern",`Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.`,String.raw`a^3 - b^3 = (a - b)(a^2 + ab + b^2)`],
+  [2,"Fill in a and b",`Put a = x and b = 5 into the pattern.`,String.raw`(${H`x`} - ${H`5`})\left(${H`x`}^2 + ${H`x`}\cdot ${H`5`} + ${H`5`}^2\right) = 0`],
+  [2,"Simplify",`Multiply and square: x · 5 = 5x, and 5² = 25.`,String.raw`(x - 5)(x^2 + 5x + 25) = 0`],
+  [2,"Check: factored enough?",`x − 5 has degree 1. The trinomial from a cube pattern cannot be factored, and its degree is 2. Every factor has degree two or less, so <b>stop factoring</b>.`,String.raw`(x - 5)(x^2 + 5x + 25) = 0`],
+  [3,"Set each factor equal to zero",`Zero product property. Set both factors equal to 0.`,String.raw`x - 5 = 0 \quad\text{or}\quad x^2 + 5x + 25 = 0`],
+  [3,"Solve the first equation",`For x − 5 = 0, add 5 to both sides.`,String.raw`x = ${H`5`}`],
+  [4,"Identify a, b and c",`The trinomial x² + 5x + 25 cannot be factored, so use the <b>quadratic formula</b>. Read a, b and c.`,String.raw`x^2 + 5x + 25 = 0 \qquad a = ${H`1`},\; b = ${H`5`},\; c = ${H`25`}`],
+  [4,"Write the quadratic formula",`Write the formula first. Then you will substitute.`,QF],
+  [4,"Substitute a, b and c",`Put a = 1, b = 5 and c = 25 into the formula.`,String.raw`x = \frac{-${H`5`} \pm \sqrt{${H`5`}^2 - 4(${H`1`})(${H`25`})}}{2(${H`1`})}`],
+  [4,"Simplify under the square root",`5² = 25 and 4(1)(25) = 100. Then 25 − 100 = −75.`,String.raw`x = \frac{-5 \pm \sqrt{${H`-75`}}}{2}`],
+  [4,"Simplify the square root",`The number under the root is negative, so use ${K("i")}: √−1 = i. Then 75 = 25 · 3, and √25 = 5.`,String.raw`\sqrt{-75} = i\sqrt{75} = i\sqrt{25}\,\sqrt{3} = ${H`5i\sqrt{3}`}`],
+  [4,"Write the two solutions",`Put 5i√3 back into the fraction. 5 and 2 have no common factor, so the fraction does not reduce.`,String.raw`x = \frac{-5 \pm ${H`5i\sqrt{3}`}}{2}`]
+ ], ans:String.raw`x = 5,\quad x = \frac{-5 + 5i\sqrt{3}}{2},\quad x = \frac{-5 - 5i\sqrt{3}}{2}`},
+
+ 10:{k:"cu", eq:String.raw`x^4 - 64x = 0`, steps:[
+  [0,"Check standard form",`0 is already alone on the right side. <b>Do not divide both sides by x</b>; that would lose the solution x = 0.`,String.raw`x^4 - 64x = 0`],
+  [1,"First, check for a GCF",`The coefficients 1 and −64 share only 1, but both terms have an x. The lowest power is x¹. So the GCF is ${K("x")}.`,String.raw`\text{GCF}(x^4,\; 64x) = ${H`x`}`],
+  [1,"Factor out the GCF",`Divide each term by x: x⁴ ÷ x = x³, and −64x ÷ x = −64.`,String.raw`${H`x`}\left(x^3 - 64\right) = 0`],
+  [2,"Trinomial or binomial?",`What is left, x³ − 64, has <b>2 terms</b>, so it is a <b>binomial</b>. There is a <b>minus</b> sign between them, so it is a <b>difference</b>. Its degree is 3 (more than two), so it must be factored. Check the cube patterns.`,String.raw`x\left(\textcolor{#D98A14}{x^3 - 64}\right) = 0`],
+  [2,"Write each term as a cube",`x³ = (x)³ and 64 = 4³. Name a and b.`,String.raw`x\left[${H`x`}^3 - ${H`4`}^3\right] = 0 \qquad a = x,\; b = 4`],
+  [2,"Write the pattern",`Difference of two cubes. Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.`,String.raw`a^3 - b^3 = (a - b)(a^2 + ab + b^2)`],
+  [2,"Fill in a and b",`Put a = x and b = 4 into the pattern. Keep the x in front.`,String.raw`x(${H`x`} - ${H`4`})\left(${H`x`}^2 + ${H`x`}\cdot ${H`4`} + ${H`4`}^2\right) = 0`],
+  [2,"Simplify",`Multiply and square: x · 4 = 4x, and 4² = 16.`,String.raw`x(x - 4)(x^2 + 4x + 16) = 0`],
+  [2,"Check: factored enough?",`x and x − 4 have degree 1. The trinomial from a cube pattern cannot be factored, and its degree is 2. Every factor has degree two or less, so <b>stop factoring</b>.`,String.raw`x(x - 4)(x^2 + 4x + 16) = 0`],
+  [3,"Set each factor equal to zero",`Zero product property. The factor ${K("x")} contains the variable, so it can be 0. Set all three factors equal to 0.`,String.raw`x = 0 \quad\text{or}\quad x - 4 = 0 \quad\text{or}\quad x^2 + 4x + 16 = 0`],
+  [3,"Solve the first two equations",`x = 0 is already solved. For x − 4 = 0, add 4 to both sides.`,String.raw`x = ${H`0`} \qquad x = ${H`4`}`],
+  [4,"Identify a, b and c",`The trinomial x² + 4x + 16 cannot be factored, so use the <b>quadratic formula</b>. Read a, b and c.`,String.raw`x^2 + 4x + 16 = 0 \qquad a = ${H`1`},\; b = ${H`4`},\; c = ${H`16`}`],
+  [4,"Write the quadratic formula",`Write the formula first. Then you will substitute.`,QF],
+  [4,"Substitute a, b and c",`Put a = 1, b = 4 and c = 16 into the formula.`,String.raw`x = \frac{-${H`4`} \pm \sqrt{${H`4`}^2 - 4(${H`1`})(${H`16`})}}{2(${H`1`})}`],
+  [4,"Simplify under the square root",`4² = 16 and 4(1)(16) = 64. Then 16 − 64 = −48.`,String.raw`x = \frac{-4 \pm \sqrt{${H`-48`}}}{2}`],
+  [4,"Simplify the square root",`The number under the root is negative, so use ${K("i")}: √−1 = i. Then 48 = 16 · 3, and √16 = 4.`,String.raw`\sqrt{-48} = i\sqrt{48} = i\sqrt{16}\,\sqrt{3} = ${H`4i\sqrt{3}`}`],
+  [4,"Write the two solutions",`Put 4i√3 back into the fraction.`,String.raw`x = \frac{-4 \pm ${H`4i\sqrt{3}`}}{2}`],
+  [4,"Reduce the fraction",`Every term on top (−4 and 4i√3) is divisible by ${K("2")}. Divide each term by 2: −4 ÷ 2 = −2, and 4i√3 ÷ 2 = 2i√3.`,String.raw`x = \frac{-4}{2} \pm \frac{4i\sqrt{3}}{2} = -2 \pm 2i\sqrt{3}`]
+ ], ans:String.raw`x = 0,\quad x = 4,\quad x = -2 + 2i\sqrt{3},\quad x = -2 - 2i\sqrt{3}`}
+};
+const IDS = Object.keys(P).map(Number).sort((a,b)=>a-b);
+
+const KINDS = {
+  gcf:{label:"GCF, then solve", range:"1, 3", intro:"Solve by factoring", phases:["Standard form","First, check for a GCF","Zero product","Solve"], ansTitle:"Solution", ref:"Original equation"},
+  ac:{label:"AC method", range:"2, 4, 7", intro:"Solve by factoring", phases:["Standard form","First, check for a GCF","Multiply a·c","Find the pair","Split the middle","Factor by grouping","Solve"], ansTitle:"Solution", ref:"Original equation"},
+  sq:{label:"Difference of two squares", range:"5, 6", intro:"Solve by factoring", phases:["Standard form","First, check for a GCF","Binomial pattern","Zero product","Solve"], ansTitle:"Solution", ref:"Original equation"},
+  cu:{label:"Sum or difference of cubes", range:"8–10", intro:"Solve by factoring", phases:["Standard form","First, check for a GCF","Cube pattern","Zero product","Quadratic formula"], ansTitle:"Solution", ref:"Original equation"}
+};
+
+let cur = IDS[0], step = 0; // step 0 = problem page, 1..n = steps, n+1 = answer
+let done = new Set();
+try{ const s = JSON.parse(localStorage.getItem("hw671-done")||"[]"); s.forEach(n=>done.add(n)); }catch(e){}
+function saveDone(){ try{ localStorage.setItem("hw671-done", JSON.stringify([...done])); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const picker = $("picker"), phasesEl = $("phases");
+
+Object.entries(KINDS).forEach(([k,info])=>{
+  const g=document.createElement("div"); g.className="group";
+  g.innerHTML=`<span class="glbl">${info.label} <span class="grng">${info.range}</span></span>`;
+  const row=document.createElement("div"); row.className="chips";
+  IDS.filter(n=>P[n].k===k).forEach(n=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.type="button"; b.id="chip-"+n;
+    b.addEventListener("click",()=>go(n,0));
+    row.appendChild(b);
+  });
+  g.appendChild(row); picker.appendChild(g);
+});
+
+let shownPh=null;
+function buildPhases(ph){
+  if(shownPh===ph) return; shownPh=ph;
+  phasesEl.innerHTML=""; phasesEl.style.setProperty("--cols", ph.length);
+  ph.forEach((p,i)=>{
+    const d=document.createElement("div"); d.className="phase"; d.id="ph"+i;
+    d.innerHTML=`<div class="bar"></div><span>${p}</span>`; phasesEl.appendChild(d);
+  });
+}
+
+function typeset(els){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.startup.promise.then(()=>{ MathJax.typesetClear(els); return MathJax.typesetPromise(els); }).catch(()=>{});
+  }
+}
+
+function render(){
+  const pr = P[cur], n = pr.steps.length, K = KINDS[pr.k], PH = pr.phases || K.phases;
+  buildPhases(PH);
+  IDS.forEach(k=>{
+    const b=$("chip-"+k);
+    b.setAttribute("aria-current", k===cur ? "true":"false");
+    b.innerHTML = k + (done.has(k) ? '<span class="tick" aria-label="done">✓</span>' : '');
+  });
+  const card=$("card"); card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+  const math=$("math"), ref=$("ref");
+  math.className="math";
+  let phase=-1;
+
+  if(step===0){
+    $("eyebrowL").textContent=`Problem ${cur}`;
+    $("eyebrowR").textContent=`${n} steps`;
+    $("title").textContent=pr.intro || K.intro;
+    $("note").innerHTML=`Try the first step on paper, then press <b style="color:var(--accent)">Next</b> to check it.`;
+    math.classList.add("big");
+    math.innerHTML=`\\[${pr.eq}\\]`;
+    ref.innerHTML="";
+  } else if(step<=n){
+    const [ph,t,note,tex]=pr.steps[step-1]; phase=ph;
+    $("eyebrowL").textContent=`Problem ${cur} · ${PH[ph]}`;
+    $("eyebrowR").textContent=`Step ${step} of ${n}`;
+    $("title").textContent=t;
+    $("note").innerHTML=note;
+    math.innerHTML=`\\[${tex}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.eq}\\)</span>`;
+  } else {
+    phase=PH.length;
+    $("eyebrowL").textContent=`Problem ${cur} · Done`;
+    $("eyebrowR").textContent=`Done`;
+    $("title").textContent=K.ansTitle;
+    const nextId = IDS[IDS.indexOf(cur)+1];
+    $("note").innerHTML = nextId ? `Nice work. Press <b style="color:var(--accent)">Next problem</b> to go on to problem ${nextId}, or pick any problem above.` : `That was the last problem. Pick any problem above to review it.`;
+    math.classList.add("big","answer");
+    math.innerHTML=`\\[${pr.ans}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.eq}\\)</span>`;
+    done.add(cur); saveDone();
+    $("chip-"+cur).innerHTML = cur + '<span class="tick" aria-label="done">✓</span>';
+  }
+  PH.forEach((_,i)=>{
+    const el=$("ph"+i); el.classList.toggle("now",i===phase); el.classList.toggle("past", phase>=0 && i<phase);
+  });
+
+  $("back").disabled = (step===0 && cur===IDS[0]);
+  const nb=$("next");
+  if(step<n) nb.textContent="Next →";
+  else if(step===n) nb.textContent="Show answer →";
+  else nb.textContent = IDS[IDS.indexOf(cur)+1] ? `Next problem →` : "Start over";
+  typeset([math,ref]);
+  try{ history.replaceState(null,"","#p"+cur); }catch(e){}
+}
+
+function go(n,s){ cur=n; step=s; render(); }
+function next(){
+  const n=P[cur].steps.length;
+  if(step<=n){ step++; render(); return; }
+  const i=IDS.indexOf(cur);
+  go(IDS[i+1] ?? IDS[0], 0);
+}
+function back(){
+  if(step>0){ step--; render(); return; }
+  const i=IDS.indexOf(cur);
+  if(i>0){ const p=IDS[i-1]; go(p, P[p].steps.length+1); }
+}
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",back);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){ next(); } else if(e.key==="ArrowLeft"){ back(); }
+});
+
+const m = /^#p(\d+)$/.exec(location.hash);
+if(m && P[+m[1]]) cur=+m[1];
+render();
+if(window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(()=>typeset([$("math"),$("ref")]));
+</script>
+</body>
+</html>
