@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>A2 HW 6.8</title>
+<meta name="claude:search" content="Step-by-step Algebra 2 homework assistant for HW 6.8, Applying the Factor Theorem. 14 problems: factor a polynomial completely given one factor, and find the other zeros given one zero, using synthetic division, the AC method and the quadratic formula.">
+<!-- Visit counter (GoatCounter). -->
+<script data-goatcounter="https://fostermath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EEF2EF; --card:#FFFFFF; --ink:#17222C; --muted:#56646E; --line:#D3DCD7;
+  --grid:rgba(27,110,122,.07); --accent:#1B6E7A; --accent-ink:#FFFFFF; --accent-soft:#DDEEEF;
+  --hl:#B86A00; --hl-soft:#FFF1D9; --done:#2F7D4A; --bad:#B3372B;
+  --display:"Lexend",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+    --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+    --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A; --bad:#FF9384;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+  --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+  --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A; --bad:#FF9384;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3.5vw,1.8rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.chip{font-family:var(--display);font-weight:600;font-size:1rem;min-width:46px;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .tick{color:var(--done);font-size:.85rem}
+.chip[aria-current="true"] .tick{color:var(--accent-ink)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.phase{display:flex;flex-direction:column;gap:6px;font-size:.74rem;color:var(--muted);line-height:1.25}
+.phase .bar{height:6px;border-radius:3px;background:var(--line)}
+.phase.past .bar{background:var(--accent);opacity:.45}
+.phase.now .bar{background:var(--accent)}
+.phase.now{color:var(--ink);font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3vw,1.6rem);margin:0;text-wrap:balance}
+.note{margin:0;max-width:62ch}
+.note b{color:var(--ink);font-weight:700}
+.note .k{color:var(--hl);font-weight:700}
+.math{border-radius:12px;padding:22px 16px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow-x:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;font-size:1.25rem}
+.math{justify-content:safe center}
+.math mjx-container{margin:0!important}
+.math.big{font-size:1.7rem;min-height:150px}
+.ref{font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref .m{font-size:1rem;color:var(--ink)}
+.answer{border:2px solid var(--done);background:transparent}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:12px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:140px}
+.btn.primary:hover{filter:brightness(1.07)}
+.kbd{font-size:.8rem;color:var(--muted);text-align:center}
+.hlkey{display:inline-block;background:var(--hl-soft);color:var(--hl);border-radius:6px;padding:0 6px;font-weight:700}
+@media (max-width:560px){
+  .phases{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .math{font-size:1.05rem}
+  .math.big{font-size:1.4rem}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card.enter{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+}
+.picker{display:flex;flex-direction:column;align-items:stretch!important;gap:10px}
+.group{display:grid;grid-template-columns:16rem 1fr;align-items:center;gap:6px 12px}
+.glbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.grng{color:var(--ink);font-weight:700;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.phases{grid-template-columns:repeat(var(--cols,6),1fr)!important}
+@media (max-width:560px){.group{grid-template-columns:1fr}.phases{grid-template-columns:repeat(3,1fr)!important}}
+.sd{border-collapse:collapse;font-size:1.15rem}
+.sd td{padding:6px 14px;text-align:center;white-space:nowrap;min-width:3.2em;height:2.4em}
+.sd td.c{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding-right:12px}
+.sd tr.bot td{border-top:2px solid var(--ink)}
+.sd tr.bot td.blank{border-top:none}
+.sd .new{color:var(--hl);font-weight:700}
+.sd td.remb{outline:2px solid var(--done);outline-offset:-4px;border-radius:8px}
+.sd td.qb{background:var(--accent-soft);border-radius:8px}
+@media (max-width:560px){.sd{font-size:1rem}.sd td{padding:4px 6px;min-width:2.4em}}
+#asks{display:flex;flex-direction:column;gap:12px}
+.ask{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ask p{margin:0}
+.ask .q{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts .btn{min-width:84px}
+.ask .btn{flex:0 1 auto;font-size:1rem;padding:11px 18px}
+@media (hover:hover){.opts .btn:not([aria-disabled="true"]):hover{border-color:var(--accent)}}
+.opts .btn[aria-disabled="true"]{cursor:default;opacity:.5}
+.opts .btn[aria-pressed="true"]{opacity:1}
+.opts .right[aria-pressed="true"]{border-color:var(--done);color:var(--done)}
+.opts .wrong[aria-pressed="true"]{border-color:var(--bad);color:var(--bad)}
+#asks p{margin:0}
+.fb{font-weight:700;font-size:1.1rem}
+.fb:empty{display:none}
+.fb.right{color:var(--done)} .fb.wrong{color:var(--bad)}
+.ask .note{font-size:1rem}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>A2 HW 6.8</h1>
+      <p class="sub">Problems 1–14</p>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a problem">
+          </div>
+  </header>
+
+  <div class="phases" id="phases" aria-hidden="true"></div>
+
+  <main class="card" id="card" aria-live="polite">
+    <div class="eyebrow"><span id="eyebrowL"></span><span id="eyebrowR"></span></div>
+    <h2 id="title"></h2>
+    <p class="note" id="note"></p>
+    <div class="math" id="math"></div>
+    <div id="asks" hidden></div>
+    <div class="ref" id="ref"></div>
+  </main>
+
+  <div class="nav">
+    <button class="btn" id="back" type="button">← Back</button>
+    <button class="btn primary" id="next" type="button">Next →</button>
+  </div>
+  <p class="kbd">Tip: you can also use the ← and → arrow keys. <span class="hlkey">Orange</span> marks the key numbers in each step.</p>
+</div>
+
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/color'] },
+  tex: { packages: {'[+]': ['color']} },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+// Each step: [phase, title, note, math, (answer to the question on this step)]
+const P = {
+ "1": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = x^3 - 10x^2 + 19x + 30 \\\\[8pt] \\text{factor: } x - 6 \\end{gathered}",
+  "ref": "f(x) = x^3 - 10x^2 + 19x + 30;\\) \\(\\text{factor } x - 6",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-6", "−6"], ["6", "6"]], "right": "6", "good": "Correct.", "bad": "Incorrect, use 6.", "why": "Set the factor equal to 0 and solve: x − 6 = 0, so x = <span class=\"k\">6</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x − 6, so write <span class=\"k\">6</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(6\\)</td><td>\\(1\\)</td><td>\\(-10\\)</td><td>\\(19\\)</td><td>\\(30\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(6\\)</td><td>\\(1\\)</td><td>\\(-10\\)</td><td>\\(19\\)</td><td>\\(30\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 6 · 1 = <span class=\"k\">6</span>. Write it under −10. Then add: −10 + 6 = <span class=\"k\">−4</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(6\\)</td><td>\\(1\\)</td><td>\\(-10\\)</td><td>\\(19\\)</td><td>\\(30\\)</td></tr><tr><td></td><td><span class=\"new\">\\(6\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(-4\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 6 · (−4) = <span class=\"k\">−24</span>. Write it under 19. Then add: 19 + (−24) = <span class=\"k\">−5</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(6\\)</td><td>\\(1\\)</td><td>\\(-10\\)</td><td>\\(19\\)</td><td>\\(30\\)</td></tr><tr><td></td><td><span class=\"\">\\(6\\)</span></td><td><span class=\"new\">\\(-24\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-4\\)</span></td><td class=\"\"><span class=\"new\">\\(-5\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 6 · (−5) = <span class=\"k\">−30</span>. Write it under 30. Then add: 30 + (−30) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(6\\)</td><td>\\(1\\)</td><td>\\(-10\\)</td><td>\\(19\\)</td><td>\\(30\\)</td></tr><tr><td></td><td><span class=\"\">\\(6\\)</span></td><td><span class=\"\">\\(-24\\)</span></td><td><span class=\"new\">\\(-30\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-4\\)</span></td><td class=\"\"><span class=\"\">\\(-5\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 6 is a factor of f. The other numbers, 1, −4 and −5, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² − 4x − 5.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(6\\)</td><td>\\(1\\)</td><td>\\(-10\\)</td><td>\\(19\\)</td><td>\\(30\\)</td></tr><tr><td></td><td><span class=\"\">\\(6\\)</span></td><td><span class=\"\">\\(-24\\)</span></td><td><span class=\"\">\\(-30\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(-4\\)</span></td><td class=\"qb\"><span class=\"\">\\(-5\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 6)(\\textcolor{#D98A14}{x^2 - 4x - 5})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 - 4x - 5 \\\\[6pt] a = 1,\\; b = -4,\\; c = -5 \\\\[6pt] a \\cdot c = 1 \\cdot (-5) = \\textcolor{#D98A14}{-5} \\end{gathered}"],
+   [2, "Find two numbers", "The product is negative, so one number is positive and one is negative. Factor pairs of 5: 1 · 5. The pair <span class=\"k\">1</span> and <span class=\"k\">−5</span> works.", "(\\textcolor{#D98A14}{1})(\\textcolor{#D98A14}{-5}) = -5 \\qquad \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{(-5)} = -4"],
+   [2, "Split the middle term", "Rewrite −4x as x − 5x.", "x^2\\textcolor{#D98A14}{{} + x - 5x} - 5"],
+   [2, "Factor the first two terms and the last two terms", "From x² + x, factor out <span class=\"k\">x</span>. From −5x − 5, factor out <span class=\"k\">−5</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{x}(x + 1) \\textcolor{#D98A14}{{}- 5}(x + 1)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 1)</span>. Factor it out. The x and the −5 go together. Do not forget the given factor, x − 6.", "f(x) = (x - 6)(\\textcolor{#D98A14}{x + 1})(x - 5)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x - 6)(x + 1)(x - 5)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = x^3 - 10x^2 + 19x + 30 \\\\[4pt] = (x - 6)(x + 1)(x - 5) \\end{gathered}"
+ },
+ "2": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = x^3 + 6x^2 + 5x - 12 \\\\[8pt] \\text{factor: } x + 4 \\end{gathered}",
+  "ref": "f(x) = x^3 + 6x^2 + 5x - 12;\\) \\(\\text{factor } x + 4",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-4", "−4"], ["4", "4"]], "right": "-4", "good": "Correct.", "bad": "Incorrect, use −4.", "why": "Set the factor equal to 0 and solve: x + 4 = 0, so x = <span class=\"k\">−4</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x + 4, so write <span class=\"k\">−4</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(1\\)</td><td>\\(6\\)</td><td>\\(5\\)</td><td>\\(-12\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(1\\)</td><td>\\(6\\)</td><td>\\(5\\)</td><td>\\(-12\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −4 · 1 = <span class=\"k\">−4</span>. Write it under 6. Then add: 6 + (−4) = <span class=\"k\">2</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(1\\)</td><td>\\(6\\)</td><td>\\(5\\)</td><td>\\(-12\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-4\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(2\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −4 · 2 = <span class=\"k\">−8</span>. Write it under 5. Then add: 5 + (−8) = <span class=\"k\">−3</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(1\\)</td><td>\\(6\\)</td><td>\\(5\\)</td><td>\\(-12\\)</td></tr><tr><td></td><td><span class=\"\">\\(-4\\)</span></td><td><span class=\"new\">\\(-8\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"new\">\\(-3\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −4 · (−3) = <span class=\"k\">12</span>. Write it under −12. Then add: −12 + 12 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(1\\)</td><td>\\(6\\)</td><td>\\(5\\)</td><td>\\(-12\\)</td></tr><tr><td></td><td><span class=\"\">\\(-4\\)</span></td><td><span class=\"\">\\(-8\\)</span></td><td><span class=\"new\">\\(12\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"\">\\(-3\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 4 is a factor of f. The other numbers, 1, 2 and −3, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² + 2x − 3.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(1\\)</td><td>\\(6\\)</td><td>\\(5\\)</td><td>\\(-12\\)</td></tr><tr><td></td><td><span class=\"\">\\(-4\\)</span></td><td><span class=\"\">\\(-8\\)</span></td><td><span class=\"\">\\(12\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(2\\)</span></td><td class=\"qb\"><span class=\"\">\\(-3\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 4)(\\textcolor{#D98A14}{x^2 + 2x - 3})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 + 2x - 3 \\\\[6pt] a = 1,\\; b = 2,\\; c = -3 \\\\[6pt] a \\cdot c = 1 \\cdot (-3) = \\textcolor{#D98A14}{-3} \\end{gathered}"],
+   [2, "Find two numbers", "The product is negative, so one number is positive and one is negative. Factor pairs of 3: 1 · 3. The pair <span class=\"k\">3</span> and <span class=\"k\">−1</span> works.", "(\\textcolor{#D98A14}{3})(\\textcolor{#D98A14}{-1}) = -3 \\qquad \\textcolor{#D98A14}{3} + \\textcolor{#D98A14}{(-1)} = 2"],
+   [2, "Split the middle term", "Rewrite 2x as 3x − x.", "x^2\\textcolor{#D98A14}{{} + 3x - x} - 3"],
+   [2, "Factor the first two terms and the last two terms", "From x² + 3x, factor out <span class=\"k\">x</span>. From −x − 3, factor out <span class=\"k\">−1</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{x}(x + 3) \\textcolor{#D98A14}{{}- 1}(x + 3)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 3)</span>. Factor it out. The x and the −1 go together. Do not forget the given factor, x + 4.", "f(x) = (x + 4)(\\textcolor{#D98A14}{x + 3})(x - 1)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x + 4)(x + 3)(x - 1)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = x^3 + 6x^2 + 5x - 12 \\\\[4pt] = (x + 4)(x + 3)(x - 1) \\end{gathered}"
+ },
+ "3": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = x^3 - 2x^2 - 40x - 64 \\\\[8pt] \\text{factor: } x - 8 \\end{gathered}",
+  "ref": "f(x) = x^3 - 2x^2 - 40x - 64;\\) \\(\\text{factor } x - 8",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-8", "−8"], ["8", "8"]], "right": "8", "good": "Correct.", "bad": "Incorrect, use 8.", "why": "Set the factor equal to 0 and solve: x − 8 = 0, so x = <span class=\"k\">8</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x − 8, so write <span class=\"k\">8</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(8\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-40\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(8\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-40\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 8 · 1 = <span class=\"k\">8</span>. Write it under −2. Then add: −2 + 8 = <span class=\"k\">6</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(8\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-40\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"new\">\\(8\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(6\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 8 · 6 = <span class=\"k\">48</span>. Write it under −40. Then add: −40 + 48 = <span class=\"k\">8</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(8\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-40\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"\">\\(8\\)</span></td><td><span class=\"new\">\\(48\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(6\\)</span></td><td class=\"\"><span class=\"new\">\\(8\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 8 · 8 = <span class=\"k\">64</span>. Write it under −64. Then add: −64 + 64 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(8\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-40\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"\">\\(8\\)</span></td><td><span class=\"\">\\(48\\)</span></td><td><span class=\"new\">\\(64\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(6\\)</span></td><td class=\"\"><span class=\"\">\\(8\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 8 is a factor of f. The other numbers, 1, 6 and 8, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² + 6x + 8.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(8\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-40\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"\">\\(8\\)</span></td><td><span class=\"\">\\(48\\)</span></td><td><span class=\"\">\\(64\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(6\\)</span></td><td class=\"qb\"><span class=\"\">\\(8\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 8)(\\textcolor{#D98A14}{x^2 + 6x + 8})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 + 6x + 8 \\\\[6pt] a = 1,\\; b = 6,\\; c = 8 \\\\[6pt] a \\cdot c = 1 \\cdot 8 = \\textcolor{#D98A14}{8} \\end{gathered}"],
+   [2, "Find two numbers", "The product and the sum are positive, so both numbers are positive. Factor pairs of 8: 1 · 8, 2 · 4. The pair <span class=\"k\">2</span> and <span class=\"k\">4</span> works.", "(\\textcolor{#D98A14}{2})(\\textcolor{#D98A14}{4}) = 8 \\qquad \\textcolor{#D98A14}{2} + \\textcolor{#D98A14}{4} = 6"],
+   [2, "Split the middle term", "Rewrite 6x as 2x + 4x.", "x^2\\textcolor{#D98A14}{{} + 2x + 4x} + 8"],
+   [2, "Factor the first two terms and the last two terms", "From x² + 2x, factor out <span class=\"k\">x</span>. From 4x + 8, factor out <span class=\"k\">4</span>.", "\\textcolor{#D98A14}{x}(x + 2) \\textcolor{#D98A14}{{}+ 4}(x + 2)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 2)</span>. Factor it out. The x and the +4 go together. Do not forget the given factor, x − 8.", "f(x) = (x - 8)(\\textcolor{#D98A14}{x + 2})(x + 4)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x - 8)(x + 2)(x + 4)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = x^3 - 2x^2 - 40x - 64 \\\\[4pt] = (x - 8)(x + 2)(x + 4) \\end{gathered}"
+ },
+ "4": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = x^3 + 18x^2 + 95x + 150 \\\\[8pt] \\text{factor: } x + 10 \\end{gathered}",
+  "ref": "f(x) = x^3 + 18x^2 + 95x + 150;\\) \\(\\text{factor } x + 10",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-10", "−10"], ["10", "10"]], "right": "-10", "good": "Correct.", "bad": "Incorrect, use −10.", "why": "Set the factor equal to 0 and solve: x + 10 = 0, so x = <span class=\"k\">−10</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x + 10, so write <span class=\"k\">−10</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-10\\)</td><td>\\(1\\)</td><td>\\(18\\)</td><td>\\(95\\)</td><td>\\(150\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-10\\)</td><td>\\(1\\)</td><td>\\(18\\)</td><td>\\(95\\)</td><td>\\(150\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −10 · 1 = <span class=\"k\">−10</span>. Write it under 18. Then add: 18 + (−10) = <span class=\"k\">8</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-10\\)</td><td>\\(1\\)</td><td>\\(18\\)</td><td>\\(95\\)</td><td>\\(150\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-10\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(8\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −10 · 8 = <span class=\"k\">−80</span>. Write it under 95. Then add: 95 + (−80) = <span class=\"k\">15</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-10\\)</td><td>\\(1\\)</td><td>\\(18\\)</td><td>\\(95\\)</td><td>\\(150\\)</td></tr><tr><td></td><td><span class=\"\">\\(-10\\)</span></td><td><span class=\"new\">\\(-80\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(8\\)</span></td><td class=\"\"><span class=\"new\">\\(15\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −10 · 15 = <span class=\"k\">−150</span>. Write it under 150. Then add: 150 + (−150) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-10\\)</td><td>\\(1\\)</td><td>\\(18\\)</td><td>\\(95\\)</td><td>\\(150\\)</td></tr><tr><td></td><td><span class=\"\">\\(-10\\)</span></td><td><span class=\"\">\\(-80\\)</span></td><td><span class=\"new\">\\(-150\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(8\\)</span></td><td class=\"\"><span class=\"\">\\(15\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 10 is a factor of f. The other numbers, 1, 8 and 15, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² + 8x + 15.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-10\\)</td><td>\\(1\\)</td><td>\\(18\\)</td><td>\\(95\\)</td><td>\\(150\\)</td></tr><tr><td></td><td><span class=\"\">\\(-10\\)</span></td><td><span class=\"\">\\(-80\\)</span></td><td><span class=\"\">\\(-150\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(8\\)</span></td><td class=\"qb\"><span class=\"\">\\(15\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 10)(\\textcolor{#D98A14}{x^2 + 8x + 15})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 + 8x + 15 \\\\[6pt] a = 1,\\; b = 8,\\; c = 15 \\\\[6pt] a \\cdot c = 1 \\cdot 15 = \\textcolor{#D98A14}{15} \\end{gathered}"],
+   [2, "Find two numbers", "The product and the sum are positive, so both numbers are positive. Factor pairs of 15: 1 · 15, 3 · 5. The pair <span class=\"k\">3</span> and <span class=\"k\">5</span> works.", "(\\textcolor{#D98A14}{3})(\\textcolor{#D98A14}{5}) = 15 \\qquad \\textcolor{#D98A14}{3} + \\textcolor{#D98A14}{5} = 8"],
+   [2, "Split the middle term", "Rewrite 8x as 3x + 5x.", "x^2\\textcolor{#D98A14}{{} + 3x + 5x} + 15"],
+   [2, "Factor the first two terms and the last two terms", "From x² + 3x, factor out <span class=\"k\">x</span>. From 5x + 15, factor out <span class=\"k\">5</span>.", "\\textcolor{#D98A14}{x}(x + 3) \\textcolor{#D98A14}{{}+ 5}(x + 3)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 3)</span>. Factor it out. The x and the +5 go together. Do not forget the given factor, x + 10.", "f(x) = (x + 10)(\\textcolor{#D98A14}{x + 3})(x + 5)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x + 10)(x + 3)(x + 5)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = x^3 + 18x^2 + 95x + 150 \\\\[4pt] = (x + 10)(x + 3)(x + 5) \\end{gathered}"
+ },
+ "5": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = x^3 + 2x^2 - 51x + 108 \\\\[8pt] \\text{factor: } x + 9 \\end{gathered}",
+  "ref": "f(x) = x^3 + 2x^2 - 51x + 108;\\) \\(\\text{factor } x + 9",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-9", "−9"], ["9", "9"]], "right": "-9", "good": "Correct.", "bad": "Incorrect, use −9.", "why": "Set the factor equal to 0 and solve: x + 9 = 0, so x = <span class=\"k\">−9</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x + 9, so write <span class=\"k\">−9</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-9\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(-51\\)</td><td>\\(108\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-9\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(-51\\)</td><td>\\(108\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −9 · 1 = <span class=\"k\">−9</span>. Write it under 2. Then add: 2 + (−9) = <span class=\"k\">−7</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-9\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(-51\\)</td><td>\\(108\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-9\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(-7\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −9 · (−7) = <span class=\"k\">63</span>. Write it under −51. Then add: −51 + 63 = <span class=\"k\">12</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-9\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(-51\\)</td><td>\\(108\\)</td></tr><tr><td></td><td><span class=\"\">\\(-9\\)</span></td><td><span class=\"new\">\\(63\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-7\\)</span></td><td class=\"\"><span class=\"new\">\\(12\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −9 · 12 = <span class=\"k\">−108</span>. Write it under 108. Then add: 108 + (−108) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-9\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(-51\\)</td><td>\\(108\\)</td></tr><tr><td></td><td><span class=\"\">\\(-9\\)</span></td><td><span class=\"\">\\(63\\)</span></td><td><span class=\"new\">\\(-108\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-7\\)</span></td><td class=\"\"><span class=\"\">\\(12\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 9 is a factor of f. The other numbers, 1, −7 and 12, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² − 7x + 12.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-9\\)</td><td>\\(1\\)</td><td>\\(2\\)</td><td>\\(-51\\)</td><td>\\(108\\)</td></tr><tr><td></td><td><span class=\"\">\\(-9\\)</span></td><td><span class=\"\">\\(63\\)</span></td><td><span class=\"\">\\(-108\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(-7\\)</span></td><td class=\"qb\"><span class=\"\">\\(12\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 9)(\\textcolor{#D98A14}{x^2 - 7x + 12})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 - 7x + 12 \\\\[6pt] a = 1,\\; b = -7,\\; c = 12 \\\\[6pt] a \\cdot c = 1 \\cdot 12 = \\textcolor{#D98A14}{12} \\end{gathered}"],
+   [2, "Find two numbers", "The product is positive and the sum is negative, so both numbers are negative. Factor pairs of 12: 1 · 12, 2 · 6, 3 · 4. The pair <span class=\"k\">−3</span> and <span class=\"k\">−4</span> works.", "(\\textcolor{#D98A14}{-3})(\\textcolor{#D98A14}{-4}) = 12 \\qquad \\textcolor{#D98A14}{-3} + \\textcolor{#D98A14}{(-4)} = -7"],
+   [2, "Split the middle term", "Rewrite −7x as −3x − 4x.", "x^2\\textcolor{#D98A14}{{} - 3x - 4x} + 12"],
+   [2, "Factor the first two terms and the last two terms", "From x² − 3x, factor out <span class=\"k\">x</span>. From −4x + 12, factor out <span class=\"k\">−4</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{x}(x - 3) \\textcolor{#D98A14}{{}- 4}(x - 3)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x − 3)</span>. Factor it out. The x and the −4 go together. Do not forget the given factor, x + 9.", "f(x) = (x + 9)(\\textcolor{#D98A14}{x - 3})(x - 4)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x + 9)(x - 3)(x - 4)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = x^3 + 2x^2 - 51x + 108 \\\\[4pt] = (x + 9)(x - 3)(x - 4) \\end{gathered}"
+ },
+ "6": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = x^3 - 9x^2 + 8x + 60 \\\\[8pt] \\text{factor: } x + 2 \\end{gathered}",
+  "ref": "f(x) = x^3 - 9x^2 + 8x + 60;\\) \\(\\text{factor } x + 2",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-2", "−2"], ["2", "2"]], "right": "-2", "good": "Correct.", "bad": "Incorrect, use −2.", "why": "Set the factor equal to 0 and solve: x + 2 = 0, so x = <span class=\"k\">−2</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x + 2, so write <span class=\"k\">−2</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(1\\)</td><td>\\(-9\\)</td><td>\\(8\\)</td><td>\\(60\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(1\\)</td><td>\\(-9\\)</td><td>\\(8\\)</td><td>\\(60\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −2 · 1 = <span class=\"k\">−2</span>. Write it under −9. Then add: −9 + (−2) = <span class=\"k\">−11</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(1\\)</td><td>\\(-9\\)</td><td>\\(8\\)</td><td>\\(60\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-2\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(-11\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −2 · (−11) = <span class=\"k\">22</span>. Write it under 8. Then add: 8 + 22 = <span class=\"k\">30</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(1\\)</td><td>\\(-9\\)</td><td>\\(8\\)</td><td>\\(60\\)</td></tr><tr><td></td><td><span class=\"\">\\(-2\\)</span></td><td><span class=\"new\">\\(22\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-11\\)</span></td><td class=\"\"><span class=\"new\">\\(30\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −2 · 30 = <span class=\"k\">−60</span>. Write it under 60. Then add: 60 + (−60) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(1\\)</td><td>\\(-9\\)</td><td>\\(8\\)</td><td>\\(60\\)</td></tr><tr><td></td><td><span class=\"\">\\(-2\\)</span></td><td><span class=\"\">\\(22\\)</span></td><td><span class=\"new\">\\(-60\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-11\\)</span></td><td class=\"\"><span class=\"\">\\(30\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 2 is a factor of f. The other numbers, 1, −11 and 30, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² − 11x + 30.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(1\\)</td><td>\\(-9\\)</td><td>\\(8\\)</td><td>\\(60\\)</td></tr><tr><td></td><td><span class=\"\">\\(-2\\)</span></td><td><span class=\"\">\\(22\\)</span></td><td><span class=\"\">\\(-60\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(-11\\)</span></td><td class=\"qb\"><span class=\"\">\\(30\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 2)(\\textcolor{#D98A14}{x^2 - 11x + 30})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 - 11x + 30 \\\\[6pt] a = 1,\\; b = -11,\\; c = 30 \\\\[6pt] a \\cdot c = 1 \\cdot 30 = \\textcolor{#D98A14}{30} \\end{gathered}"],
+   [2, "Find two numbers", "The product is positive and the sum is negative, so both numbers are negative. Factor pairs of 30: 1 · 30, 2 · 15, 3 · 10, 5 · 6. The pair <span class=\"k\">−5</span> and <span class=\"k\">−6</span> works.", "(\\textcolor{#D98A14}{-5})(\\textcolor{#D98A14}{-6}) = 30 \\qquad \\textcolor{#D98A14}{-5} + \\textcolor{#D98A14}{(-6)} = -11"],
+   [2, "Split the middle term", "Rewrite −11x as −5x − 6x.", "x^2\\textcolor{#D98A14}{{} - 5x - 6x} + 30"],
+   [2, "Factor the first two terms and the last two terms", "From x² − 5x, factor out <span class=\"k\">x</span>. From −6x + 30, factor out <span class=\"k\">−6</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{x}(x - 5) \\textcolor{#D98A14}{{}- 6}(x - 5)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x − 5)</span>. Factor it out. The x and the −6 go together. Do not forget the given factor, x + 2.", "f(x) = (x + 2)(\\textcolor{#D98A14}{x - 5})(x - 6)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x + 2)(x - 5)(x - 6)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = x^3 - 9x^2 + 8x + 60 \\\\[4pt] = (x + 2)(x - 5)(x - 6) \\end{gathered}"
+ },
+ "7": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = 2x^3 - 15x^2 + 34x - 21 \\\\[8pt] \\text{factor: } x - 1 \\end{gathered}",
+  "ref": "f(x) = 2x^3 - 15x^2 + 34x - 21;\\) \\(\\text{factor } x - 1",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-1", "−1"], ["1", "1"]], "right": "1", "good": "Correct.", "bad": "Incorrect, use 1.", "why": "Set the factor equal to 0 and solve: x − 1 = 0, so x = <span class=\"k\">1</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x − 1, so write <span class=\"k\">1</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(1\\)</td><td>\\(2\\)</td><td>\\(-15\\)</td><td>\\(34\\)</td><td>\\(-21\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">2</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(1\\)</td><td>\\(2\\)</td><td>\\(-15\\)</td><td>\\(34\\)</td><td>\\(-21\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(2\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 1 · 2 = <span class=\"k\">2</span>. Write it under −15. Then add: −15 + 2 = <span class=\"k\">−13</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(1\\)</td><td>\\(2\\)</td><td>\\(-15\\)</td><td>\\(34\\)</td><td>\\(-21\\)</td></tr><tr><td></td><td><span class=\"new\">\\(2\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"new\">\\(-13\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 1 · (−13) = <span class=\"k\">−13</span>. Write it under 34. Then add: 34 + (−13) = <span class=\"k\">21</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(1\\)</td><td>\\(2\\)</td><td>\\(-15\\)</td><td>\\(34\\)</td><td>\\(-21\\)</td></tr><tr><td></td><td><span class=\"\">\\(2\\)</span></td><td><span class=\"new\">\\(-13\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"\">\\(-13\\)</span></td><td class=\"\"><span class=\"new\">\\(21\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 1 · 21 = <span class=\"k\">21</span>. Write it under −21. Then add: −21 + 21 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(1\\)</td><td>\\(2\\)</td><td>\\(-15\\)</td><td>\\(34\\)</td><td>\\(-21\\)</td></tr><tr><td></td><td><span class=\"\">\\(2\\)</span></td><td><span class=\"\">\\(-13\\)</span></td><td><span class=\"new\">\\(21\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"\">\\(-13\\)</span></td><td class=\"\"><span class=\"\">\\(21\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 1 is a factor of f. The other numbers, 2, −13 and 21, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 2x² − 13x + 21.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(1\\)</td><td>\\(2\\)</td><td>\\(-15\\)</td><td>\\(34\\)</td><td>\\(-21\\)</td></tr><tr><td></td><td><span class=\"\">\\(2\\)</span></td><td><span class=\"\">\\(-13\\)</span></td><td><span class=\"\">\\(21\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(2\\)</span></td><td class=\"qb\"><span class=\"\">\\(-13\\)</span></td><td class=\"qb\"><span class=\"\">\\(21\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 1)(\\textcolor{#D98A14}{2x^2 - 13x + 21})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 2x^2 - 13x + 21 \\\\[6pt] a = 2,\\; b = -13,\\; c = 21 \\\\[6pt] a \\cdot c = 2 \\cdot 21 = \\textcolor{#D98A14}{42} \\end{gathered}"],
+   [2, "Find two numbers", "The product is positive and the sum is negative, so both numbers are negative. Factor pairs of 42: 1 · 42, 2 · 21, 3 · 14, 6 · 7. The pair <span class=\"k\">−6</span> and <span class=\"k\">−7</span> works.", "(\\textcolor{#D98A14}{-6})(\\textcolor{#D98A14}{-7}) = 42 \\qquad \\textcolor{#D98A14}{-6} + \\textcolor{#D98A14}{(-7)} = -13"],
+   [2, "Split the middle term", "Rewrite −13x as −6x − 7x.", "2x^2\\textcolor{#D98A14}{{} - 6x - 7x} + 21"],
+   [2, "Factor the first two terms and the last two terms", "From 2x² − 6x, factor out <span class=\"k\">2x</span>. From −7x + 21, factor out <span class=\"k\">−7</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{2x}(x - 3) \\textcolor{#D98A14}{{}- 7}(x - 3)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x − 3)</span>. Factor it out. The 2x and the −7 go together. Do not forget the given factor, x − 1.", "f(x) = (x - 1)(\\textcolor{#D98A14}{x - 3})(2x - 7)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x - 1)(x - 3)(2x - 7)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = 2x^3 - 15x^2 + 34x - 21 \\\\[4pt] = (x - 1)(x - 3)(2x - 7) \\end{gathered}"
+ },
+ "8": {
+  "k": "fac",
+  "eq": "\\begin{gathered} f(x) = 3x^3 - 2x^2 - 61x - 20 \\\\[8pt] \\text{factor: } x - 5 \\end{gathered}",
+  "ref": "f(x) = 3x^3 - 2x^2 - 61x - 20;\\) \\(\\text{factor } x - 5",
+  "ask": {"ph": 0, "text": "Which number goes in the box for synthetic division?", "opts": [["-5", "−5"], ["5", "5"]], "right": "5", "good": "Correct.", "bad": "Incorrect, use 5.", "why": "Set the factor equal to 0 and solve: x − 5 = 0, so x = <span class=\"k\">5</span>."},
+  "steps": [
+   [0, "Set up the synthetic division", "The factor is x − 5, so write <span class=\"k\">5</span> in the box. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(5\\)</td><td>\\(3\\)</td><td>\\(-2\\)</td><td>\\(-61\\)</td><td>\\(-20\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">3</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(5\\)</td><td>\\(3\\)</td><td>\\(-2\\)</td><td>\\(-61\\)</td><td>\\(-20\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(3\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 5 · 3 = <span class=\"k\">15</span>. Write it under −2. Then add: −2 + 15 = <span class=\"k\">13</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(5\\)</td><td>\\(3\\)</td><td>\\(-2\\)</td><td>\\(-61\\)</td><td>\\(-20\\)</td></tr><tr><td></td><td><span class=\"new\">\\(15\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(3\\)</span></td><td class=\"\"><span class=\"new\">\\(13\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 5 · 13 = <span class=\"k\">65</span>. Write it under −61. Then add: −61 + 65 = <span class=\"k\">4</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(5\\)</td><td>\\(3\\)</td><td>\\(-2\\)</td><td>\\(-61\\)</td><td>\\(-20\\)</td></tr><tr><td></td><td><span class=\"\">\\(15\\)</span></td><td><span class=\"new\">\\(65\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(3\\)</span></td><td class=\"\"><span class=\"\">\\(13\\)</span></td><td class=\"\"><span class=\"new\">\\(4\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 5 · 4 = <span class=\"k\">20</span>. Write it under −20. Then add: −20 + 20 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(5\\)</td><td>\\(3\\)</td><td>\\(-2\\)</td><td>\\(-61\\)</td><td>\\(-20\\)</td></tr><tr><td></td><td><span class=\"\">\\(15\\)</span></td><td><span class=\"\">\\(65\\)</span></td><td><span class=\"new\">\\(20\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(3\\)</span></td><td class=\"\"><span class=\"\">\\(13\\)</span></td><td class=\"\"><span class=\"\">\\(4\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 5 is a factor of f. The other numbers, 3, 13 and 4, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 3x² + 13x + 4.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(5\\)</td><td>\\(3\\)</td><td>\\(-2\\)</td><td>\\(-61\\)</td><td>\\(-20\\)</td></tr><tr><td></td><td><span class=\"\">\\(15\\)</span></td><td><span class=\"\">\\(65\\)</span></td><td><span class=\"\">\\(20\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(3\\)</span></td><td class=\"qb\"><span class=\"\">\\(13\\)</span></td><td class=\"qb\"><span class=\"\">\\(4\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 5)(\\textcolor{#D98A14}{3x^2 + 13x + 4})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 3x^2 + 13x + 4 \\\\[6pt] a = 3,\\; b = 13,\\; c = 4 \\\\[6pt] a \\cdot c = 3 \\cdot 4 = \\textcolor{#D98A14}{12} \\end{gathered}"],
+   [2, "Find two numbers", "The product and the sum are positive, so both numbers are positive. Factor pairs of 12: 1 · 12, 2 · 6, 3 · 4. The pair <span class=\"k\">1</span> and <span class=\"k\">12</span> works.", "(\\textcolor{#D98A14}{1})(\\textcolor{#D98A14}{12}) = 12 \\qquad \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{12} = 13"],
+   [2, "Split the middle term", "Rewrite 13x as x + 12x.", "3x^2\\textcolor{#D98A14}{{} + x + 12x} + 4"],
+   [2, "Factor the first two terms and the last two terms", "From 3x² + x, factor out <span class=\"k\">x</span>. From 12x + 4, factor out <span class=\"k\">4</span>.", "\\textcolor{#D98A14}{x}(3x + 1) \\textcolor{#D98A14}{{}+ 4}(3x + 1)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(3x + 1)</span>. Factor it out. The x and the +4 go together. Do not forget the given factor, x − 5.", "f(x) = (x - 5)(\\textcolor{#D98A14}{3x + 1})(x + 4)"],
+   [3, "Check: factored completely?", "All three factors have degree 1, so they cannot be factored more. It is factored completely.", "f(x) = (x - 5)(3x + 1)(x + 4)", "no"]
+  ],
+  "ans": "\\begin{gathered} f(x) = 3x^3 - 2x^2 - 61x - 20 \\\\[4pt] = (x - 5)(3x + 1)(x + 4) \\end{gathered}"
+ },
+ "9": {
+  "k": "root",
+  "eq": "\\begin{gathered} f(x) = x^3 - 2x^2 - 21x - 18 \\\\[8pt] \\text{zero: } {-3} \\end{gathered}",
+  "ref": "f(x) = x^3 - 2x^2 - 21x - 18;\\) \\(\\text{zero } {-3}",
+  "ask": {"ph": 0, "text": "−3 is a zero of f. Which binomial is a factor of f?", "opts": [["x - 3", "x − 3"], ["x + 3", "x + 3"]], "right": "x + 3", "good": "Correct.", "bad": "Incorrect, the factor is x + 3.", "why": "<b>Factor Theorem</b>: if k is a zero of f, then x − k is a factor of f. Here k = <span class=\"k\">−3</span>, so the factor is x − (−3) = x + 3."},
+  "steps": [
+   [0, "Set up the synthetic division", "The zero is <span class=\"k\">−3</span>, so write <span class=\"k\">−3</span> in the box. Do not change its sign. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-3\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-21\\)</td><td>\\(-18\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">1</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-3\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-21\\)</td><td>\\(-18\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −3 · 1 = <span class=\"k\">−3</span>. Write it under −2. Then add: −2 + (−3) = <span class=\"k\">−5</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-3\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-21\\)</td><td>\\(-18\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-3\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(-5\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −3 · (−5) = <span class=\"k\">15</span>. Write it under −21. Then add: −21 + 15 = <span class=\"k\">−6</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-3\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-21\\)</td><td>\\(-18\\)</td></tr><tr><td></td><td><span class=\"\">\\(-3\\)</span></td><td><span class=\"new\">\\(15\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-5\\)</span></td><td class=\"\"><span class=\"new\">\\(-6\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −3 · (−6) = <span class=\"k\">18</span>. Write it under −18. Then add: −18 + 18 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-3\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-21\\)</td><td>\\(-18\\)</td></tr><tr><td></td><td><span class=\"\">\\(-3\\)</span></td><td><span class=\"\">\\(15\\)</span></td><td><span class=\"new\">\\(18\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"\">\\(-5\\)</span></td><td class=\"\"><span class=\"\">\\(-6\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 3 is a factor of f. The other numbers, 1, −5 and −6, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is x² − 5x − 6.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-3\\)</td><td>\\(1\\)</td><td>\\(-2\\)</td><td>\\(-21\\)</td><td>\\(-18\\)</td></tr><tr><td></td><td><span class=\"\">\\(-3\\)</span></td><td><span class=\"\">\\(15\\)</span></td><td><span class=\"\">\\(18\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"qb\"><span class=\"\">\\(-5\\)</span></td><td class=\"qb\"><span class=\"\">\\(-6\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 3)(\\textcolor{#D98A14}{x^2 - 5x - 6})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs. There is no number in front of x², so a = 1.", "\\begin{gathered} x^2 - 5x - 6 \\\\[6pt] a = 1,\\; b = -5,\\; c = -6 \\\\[6pt] a \\cdot c = 1 \\cdot (-6) = \\textcolor{#D98A14}{-6} \\end{gathered}"],
+   [2, "Find two numbers", "The product is negative, so one number is positive and one is negative. Factor pairs of 6: 1 · 6, 2 · 3. The pair <span class=\"k\">1</span> and <span class=\"k\">−6</span> works.", "(\\textcolor{#D98A14}{1})(\\textcolor{#D98A14}{-6}) = -6 \\qquad \\textcolor{#D98A14}{1} + \\textcolor{#D98A14}{(-6)} = -5"],
+   [2, "Split the middle term", "Rewrite −5x as x − 6x.", "x^2\\textcolor{#D98A14}{{} + x - 6x} - 6"],
+   [2, "Factor the first two terms and the last two terms", "From x² + x, factor out <span class=\"k\">x</span>. From −6x − 6, factor out <span class=\"k\">−6</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{x}(x + 1) \\textcolor{#D98A14}{{}- 6}(x + 1)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 1)</span>. Factor it out. The x and the −6 go together. Do not forget the given factor, x + 3.", "f(x) = (x + 3)(\\textcolor{#D98A14}{x + 1})(x - 6)"],
+   [3, "Set the other factors equal to zero", "Zero product property: if a product is 0, one of the factors is 0. The factor x + 3 gives the zero −3, and you already have that one. Use the other two factors.", "x + 1 = 0 \\quad\\text{or}\\quad x - 6 = 0"],
+   [4, "Solve x + 1 = 0", "Subtract 1 from both sides.", "x = \\textcolor{#D98A14}{-1}"],
+   [4, "Solve x − 6 = 0", "Add 6 to both sides.", "x = \\textcolor{#D98A14}{6}"]
+  ],
+  "ans": "x = -1 \\quad\\text{and}\\quad x = 6"
+ },
+ "10": {
+  "k": "root",
+  "eq": "\\begin{gathered} f(x) = 4x^3 - 25x^2 - 154x + 40 \\\\[8pt] \\text{zero: } {10} \\end{gathered}",
+  "ref": "f(x) = 4x^3 - 25x^2 - 154x + 40;\\) \\(\\text{zero } {10}",
+  "ask": {"ph": 0, "text": "10 is a zero of f. Which binomial is a factor of f?", "opts": [["x - 10", "x − 10"], ["x + 10", "x + 10"]], "right": "x - 10", "good": "Correct.", "bad": "Incorrect, the factor is x − 10.", "why": "<b>Factor Theorem</b>: if k is a zero of f, then x − k is a factor of f. Here k = <span class=\"k\">10</span>, so the factor is x − 10."},
+  "steps": [
+   [0, "Set up the synthetic division", "The zero is <span class=\"k\">10</span>, so write <span class=\"k\">10</span> in the box. Do not change its sign. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(10\\)</td><td>\\(4\\)</td><td>\\(-25\\)</td><td>\\(-154\\)</td><td>\\(40\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">4</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(10\\)</td><td>\\(4\\)</td><td>\\(-25\\)</td><td>\\(-154\\)</td><td>\\(40\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(4\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 10 · 4 = <span class=\"k\">40</span>. Write it under −25. Then add: −25 + 40 = <span class=\"k\">15</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(10\\)</td><td>\\(4\\)</td><td>\\(-25\\)</td><td>\\(-154\\)</td><td>\\(40\\)</td></tr><tr><td></td><td><span class=\"new\">\\(40\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(4\\)</span></td><td class=\"\"><span class=\"new\">\\(15\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 10 · 15 = <span class=\"k\">150</span>. Write it under −154. Then add: −154 + 150 = <span class=\"k\">−4</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(10\\)</td><td>\\(4\\)</td><td>\\(-25\\)</td><td>\\(-154\\)</td><td>\\(40\\)</td></tr><tr><td></td><td><span class=\"\">\\(40\\)</span></td><td><span class=\"new\">\\(150\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(4\\)</span></td><td class=\"\"><span class=\"\">\\(15\\)</span></td><td class=\"\"><span class=\"new\">\\(-4\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 10 · (−4) = <span class=\"k\">−40</span>. Write it under 40. Then add: 40 + (−40) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(10\\)</td><td>\\(4\\)</td><td>\\(-25\\)</td><td>\\(-154\\)</td><td>\\(40\\)</td></tr><tr><td></td><td><span class=\"\">\\(40\\)</span></td><td><span class=\"\">\\(150\\)</span></td><td><span class=\"new\">\\(-40\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(4\\)</span></td><td class=\"\"><span class=\"\">\\(15\\)</span></td><td class=\"\"><span class=\"\">\\(-4\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 10 is a factor of f. The other numbers, 4, 15 and −4, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 4x² + 15x − 4.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(10\\)</td><td>\\(4\\)</td><td>\\(-25\\)</td><td>\\(-154\\)</td><td>\\(40\\)</td></tr><tr><td></td><td><span class=\"\">\\(40\\)</span></td><td><span class=\"\">\\(150\\)</span></td><td><span class=\"\">\\(-40\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(4\\)</span></td><td class=\"qb\"><span class=\"\">\\(15\\)</span></td><td class=\"qb\"><span class=\"\">\\(-4\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 10)(\\textcolor{#D98A14}{4x^2 + 15x - 4})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 4x^2 + 15x - 4 \\\\[6pt] a = 4,\\; b = 15,\\; c = -4 \\\\[6pt] a \\cdot c = 4 \\cdot (-4) = \\textcolor{#D98A14}{-16} \\end{gathered}"],
+   [2, "Find two numbers", "The product is negative, so one number is positive and one is negative. Factor pairs of 16: 1 · 16, 2 · 8, 4 · 4. The pair <span class=\"k\">16</span> and <span class=\"k\">−1</span> works.", "(\\textcolor{#D98A14}{16})(\\textcolor{#D98A14}{-1}) = -16 \\qquad \\textcolor{#D98A14}{16} + \\textcolor{#D98A14}{(-1)} = 15"],
+   [2, "Split the middle term", "Rewrite 15x as 16x − x.", "4x^2\\textcolor{#D98A14}{{} + 16x - x} - 4"],
+   [2, "Factor the first two terms and the last two terms", "From 4x² + 16x, factor out <span class=\"k\">4x</span>. From −x − 4, factor out <span class=\"k\">−1</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{4x}(x + 4) \\textcolor{#D98A14}{{}- 1}(x + 4)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 4)</span>. Factor it out. The 4x and the −1 go together. Do not forget the given factor, x − 10.", "f(x) = (x - 10)(\\textcolor{#D98A14}{x + 4})(4x - 1)"],
+   [3, "Set the other factors equal to zero", "Zero product property: if a product is 0, one of the factors is 0. The factor x − 10 gives the zero 10, and you already have that one. Use the other two factors.", "x + 4 = 0 \\quad\\text{or}\\quad 4x - 1 = 0"],
+   [4, "Solve x + 4 = 0", "Subtract 4 from both sides.", "x = \\textcolor{#D98A14}{-4}"],
+   [4, "Solve 4x − 1 = 0", "Add 1 to both sides. Then divide both sides by 4.", "4x = 1 \\;\\Longrightarrow\\; x = \\textcolor{#D98A14}{\\frac{1}{4}}"]
+  ],
+  "ans": "x = -4 \\quad\\text{and}\\quad x = \\frac{1}{4}"
+ },
+ "11": {
+  "k": "root",
+  "eq": "\\begin{gathered} f(x) = 10x^3 - 81x^2 + 71x + 42 \\\\[8pt] \\text{zero: } {7} \\end{gathered}",
+  "ref": "f(x) = 10x^3 - 81x^2 + 71x + 42;\\) \\(\\text{zero } {7}",
+  "ask": {"ph": 0, "text": "7 is a zero of f. Which binomial is a factor of f?", "opts": [["x - 7", "x − 7"], ["x + 7", "x + 7"]], "right": "x - 7", "good": "Correct.", "bad": "Incorrect, the factor is x − 7.", "why": "<b>Factor Theorem</b>: if k is a zero of f, then x − k is a factor of f. Here k = <span class=\"k\">7</span>, so the factor is x − 7."},
+  "steps": [
+   [0, "Set up the synthetic division", "The zero is <span class=\"k\">7</span>, so write <span class=\"k\">7</span> in the box. Do not change its sign. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(7\\)</td><td>\\(10\\)</td><td>\\(-81\\)</td><td>\\(71\\)</td><td>\\(42\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">10</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(7\\)</td><td>\\(10\\)</td><td>\\(-81\\)</td><td>\\(71\\)</td><td>\\(42\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(10\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 7 · 10 = <span class=\"k\">70</span>. Write it under −81. Then add: −81 + 70 = <span class=\"k\">−11</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(7\\)</td><td>\\(10\\)</td><td>\\(-81\\)</td><td>\\(71\\)</td><td>\\(42\\)</td></tr><tr><td></td><td><span class=\"new\">\\(70\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(10\\)</span></td><td class=\"\"><span class=\"new\">\\(-11\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 7 · (−11) = <span class=\"k\">−77</span>. Write it under 71. Then add: 71 + (−77) = <span class=\"k\">−6</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(7\\)</td><td>\\(10\\)</td><td>\\(-81\\)</td><td>\\(71\\)</td><td>\\(42\\)</td></tr><tr><td></td><td><span class=\"\">\\(70\\)</span></td><td><span class=\"new\">\\(-77\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(10\\)</span></td><td class=\"\"><span class=\"\">\\(-11\\)</span></td><td class=\"\"><span class=\"new\">\\(-6\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 7 · (−6) = <span class=\"k\">−42</span>. Write it under 42. Then add: 42 + (−42) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(7\\)</td><td>\\(10\\)</td><td>\\(-81\\)</td><td>\\(71\\)</td><td>\\(42\\)</td></tr><tr><td></td><td><span class=\"\">\\(70\\)</span></td><td><span class=\"\">\\(-77\\)</span></td><td><span class=\"new\">\\(-42\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(10\\)</span></td><td class=\"\"><span class=\"\">\\(-11\\)</span></td><td class=\"\"><span class=\"\">\\(-6\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 7 is a factor of f. The other numbers, 10, −11 and −6, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 10x² − 11x − 6.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(7\\)</td><td>\\(10\\)</td><td>\\(-81\\)</td><td>\\(71\\)</td><td>\\(42\\)</td></tr><tr><td></td><td><span class=\"\">\\(70\\)</span></td><td><span class=\"\">\\(-77\\)</span></td><td><span class=\"\">\\(-42\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(10\\)</span></td><td class=\"qb\"><span class=\"\">\\(-11\\)</span></td><td class=\"qb\"><span class=\"\">\\(-6\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 7)(\\textcolor{#D98A14}{10x^2 - 11x - 6})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 10x^2 - 11x - 6 \\\\[6pt] a = 10,\\; b = -11,\\; c = -6 \\\\[6pt] a \\cdot c = 10 \\cdot (-6) = \\textcolor{#D98A14}{-60} \\end{gathered}"],
+   [2, "Find two numbers", "The product is negative, so one number is positive and one is negative. Factor pairs of 60: 1 · 60, 2 · 30, 3 · 20, 4 · 15, 5 · 12, 6 · 10. The pair <span class=\"k\">4</span> and <span class=\"k\">−15</span> works.", "(\\textcolor{#D98A14}{4})(\\textcolor{#D98A14}{-15}) = -60 \\qquad \\textcolor{#D98A14}{4} + \\textcolor{#D98A14}{(-15)} = -11"],
+   [2, "Split the middle term", "Rewrite −11x as 4x − 15x.", "10x^2\\textcolor{#D98A14}{{} + 4x - 15x} - 6"],
+   [2, "Factor the first two terms and the last two terms", "From 10x² + 4x, factor out <span class=\"k\">2x</span>. From −15x − 6, factor out <span class=\"k\">−3</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{2x}(5x + 2) \\textcolor{#D98A14}{{}- 3}(5x + 2)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(5x + 2)</span>. Factor it out. The 2x and the −3 go together. Do not forget the given factor, x − 7.", "f(x) = (x - 7)(\\textcolor{#D98A14}{5x + 2})(2x - 3)"],
+   [3, "Set the other factors equal to zero", "Zero product property: if a product is 0, one of the factors is 0. The factor x − 7 gives the zero 7, and you already have that one. Use the other two factors.", "5x + 2 = 0 \\quad\\text{or}\\quad 2x - 3 = 0"],
+   [4, "Solve 5x + 2 = 0", "Subtract 2 from both sides. Then divide both sides by 5.", "5x = -2 \\;\\Longrightarrow\\; x = \\textcolor{#D98A14}{-\\frac{2}{5}}"],
+   [4, "Solve 2x − 3 = 0", "Add 3 to both sides. Then divide both sides by 2.", "2x = 3 \\;\\Longrightarrow\\; x = \\textcolor{#D98A14}{\\frac{3}{2}}"]
+  ],
+  "ans": "x = -\\frac{2}{5} \\quad\\text{and}\\quad x = \\frac{3}{2}"
+ },
+ "12": {
+  "k": "root",
+  "eq": "\\begin{gathered} f(x) = 3x^3 + 34x^2 + 72x - 64 \\\\[8pt] \\text{zero: } {-4} \\end{gathered}",
+  "ref": "f(x) = 3x^3 + 34x^2 + 72x - 64;\\) \\(\\text{zero } {-4}",
+  "ask": {"ph": 0, "text": "−4 is a zero of f. Which binomial is a factor of f?", "opts": [["x - 4", "x − 4"], ["x + 4", "x + 4"]], "right": "x + 4", "good": "Correct.", "bad": "Incorrect, the factor is x + 4.", "why": "<b>Factor Theorem</b>: if k is a zero of f, then x − k is a factor of f. Here k = <span class=\"k\">−4</span>, so the factor is x − (−4) = x + 4."},
+  "steps": [
+   [0, "Set up the synthetic division", "The zero is <span class=\"k\">−4</span>, so write <span class=\"k\">−4</span> in the box. Do not change its sign. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(3\\)</td><td>\\(34\\)</td><td>\\(72\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">3</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(3\\)</td><td>\\(34\\)</td><td>\\(72\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(3\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −4 · 3 = <span class=\"k\">−12</span>. Write it under 34. Then add: 34 + (−12) = <span class=\"k\">22</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(3\\)</td><td>\\(34\\)</td><td>\\(72\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-12\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(3\\)</span></td><td class=\"\"><span class=\"new\">\\(22\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −4 · 22 = <span class=\"k\">−88</span>. Write it under 72. Then add: 72 + (−88) = <span class=\"k\">−16</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(3\\)</td><td>\\(34\\)</td><td>\\(72\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"\">\\(-12\\)</span></td><td><span class=\"new\">\\(-88\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(3\\)</span></td><td class=\"\"><span class=\"\">\\(22\\)</span></td><td class=\"\"><span class=\"new\">\\(-16\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −4 · (−16) = <span class=\"k\">64</span>. Write it under −64. Then add: −64 + 64 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(3\\)</td><td>\\(34\\)</td><td>\\(72\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"\">\\(-12\\)</span></td><td><span class=\"\">\\(-88\\)</span></td><td><span class=\"new\">\\(64\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(3\\)</span></td><td class=\"\"><span class=\"\">\\(22\\)</span></td><td class=\"\"><span class=\"\">\\(-16\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 4 is a factor of f. The other numbers, 3, 22 and −16, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 3x² + 22x − 16.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-4\\)</td><td>\\(3\\)</td><td>\\(34\\)</td><td>\\(72\\)</td><td>\\(-64\\)</td></tr><tr><td></td><td><span class=\"\">\\(-12\\)</span></td><td><span class=\"\">\\(-88\\)</span></td><td><span class=\"\">\\(64\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(3\\)</span></td><td class=\"qb\"><span class=\"\">\\(22\\)</span></td><td class=\"qb\"><span class=\"\">\\(-16\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 4)(\\textcolor{#D98A14}{3x^2 + 22x - 16})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 3x^2 + 22x - 16 \\\\[6pt] a = 3,\\; b = 22,\\; c = -16 \\\\[6pt] a \\cdot c = 3 \\cdot (-16) = \\textcolor{#D98A14}{-48} \\end{gathered}"],
+   [2, "Find two numbers", "The product is negative, so one number is positive and one is negative. Factor pairs of 48: 1 · 48, 2 · 24, 3 · 16, 4 · 12, 6 · 8. The pair <span class=\"k\">24</span> and <span class=\"k\">−2</span> works.", "(\\textcolor{#D98A14}{24})(\\textcolor{#D98A14}{-2}) = -48 \\qquad \\textcolor{#D98A14}{24} + \\textcolor{#D98A14}{(-2)} = 22"],
+   [2, "Split the middle term", "Rewrite 22x as 24x − 2x.", "3x^2\\textcolor{#D98A14}{{} + 24x - 2x} - 16"],
+   [2, "Factor the first two terms and the last two terms", "From 3x² + 24x, factor out <span class=\"k\">3x</span>. From −2x − 16, factor out <span class=\"k\">−2</span>. We factor out a negative number so the second parentheses match the first.", "\\textcolor{#D98A14}{3x}(x + 8) \\textcolor{#D98A14}{{}- 2}(x + 8)"],
+   [2, "Factor out the common binomial", "Both terms have the same binomial, <span class=\"k\">(x + 8)</span>. Factor it out. The 3x and the −2 go together. Do not forget the given factor, x + 4.", "f(x) = (x + 4)(\\textcolor{#D98A14}{x + 8})(3x - 2)"],
+   [3, "Set the other factors equal to zero", "Zero product property: if a product is 0, one of the factors is 0. The factor x + 4 gives the zero −4, and you already have that one. Use the other two factors.", "x + 8 = 0 \\quad\\text{or}\\quad 3x - 2 = 0"],
+   [4, "Solve x + 8 = 0", "Subtract 8 from both sides.", "x = \\textcolor{#D98A14}{-8}"],
+   [4, "Solve 3x − 2 = 0", "Add 2 to both sides. Then divide both sides by 3.", "3x = 2 \\;\\Longrightarrow\\; x = \\textcolor{#D98A14}{\\frac{2}{3}}"]
+  ],
+  "ans": "x = -8 \\quad\\text{and}\\quad x = \\frac{2}{3}"
+ },
+ "13": {
+  "k": "root",
+  "eq": "\\begin{gathered} f(x) = 2x^3 - 10x^2 - 71x - 9 \\\\[8pt] \\text{zero: } {9} \\end{gathered}",
+  "ref": "f(x) = 2x^3 - 10x^2 - 71x - 9;\\) \\(\\text{zero } {9}",
+  "ask": {"ph": 0, "text": "9 is a zero of f. Which binomial is a factor of f?", "opts": [["x - 9", "x − 9"], ["x + 9", "x + 9"]], "right": "x - 9", "good": "Correct.", "bad": "Incorrect, the factor is x − 9.", "why": "<b>Factor Theorem</b>: if k is a zero of f, then x − k is a factor of f. Here k = <span class=\"k\">9</span>, so the factor is x − 9."},
+  "steps": [
+   [0, "Set up the synthetic division", "The zero is <span class=\"k\">9</span>, so write <span class=\"k\">9</span> in the box. Do not change its sign. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(9\\)</td><td>\\(2\\)</td><td>\\(-10\\)</td><td>\\(-71\\)</td><td>\\(-9\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">2</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(9\\)</td><td>\\(2\\)</td><td>\\(-10\\)</td><td>\\(-71\\)</td><td>\\(-9\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(2\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 9 · 2 = <span class=\"k\">18</span>. Write it under −10. Then add: −10 + 18 = <span class=\"k\">8</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(9\\)</td><td>\\(2\\)</td><td>\\(-10\\)</td><td>\\(-71\\)</td><td>\\(-9\\)</td></tr><tr><td></td><td><span class=\"new\">\\(18\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"new\">\\(8\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: 9 · 8 = <span class=\"k\">72</span>. Write it under −71. Then add: −71 + 72 = <span class=\"k\">1</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(9\\)</td><td>\\(2\\)</td><td>\\(-10\\)</td><td>\\(-71\\)</td><td>\\(-9\\)</td></tr><tr><td></td><td><span class=\"\">\\(18\\)</span></td><td><span class=\"new\">\\(72\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"\">\\(8\\)</span></td><td class=\"\"><span class=\"new\">\\(1\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: 9 · 1 = <span class=\"k\">9</span>. Write it under −9. Then add: −9 + 9 = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(9\\)</td><td>\\(2\\)</td><td>\\(-10\\)</td><td>\\(-71\\)</td><td>\\(-9\\)</td></tr><tr><td></td><td><span class=\"\">\\(18\\)</span></td><td><span class=\"\">\\(72\\)</span></td><td><span class=\"new\">\\(9\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(2\\)</span></td><td class=\"\"><span class=\"\">\\(8\\)</span></td><td class=\"\"><span class=\"\">\\(1\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x − 9 is a factor of f. The other numbers, 2, 8 and 1, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 2x² + 8x + 1.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(9\\)</td><td>\\(2\\)</td><td>\\(-10\\)</td><td>\\(-71\\)</td><td>\\(-9\\)</td></tr><tr><td></td><td><span class=\"\">\\(18\\)</span></td><td><span class=\"\">\\(72\\)</span></td><td><span class=\"\">\\(9\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(2\\)</span></td><td class=\"qb\"><span class=\"\">\\(8\\)</span></td><td class=\"qb\"><span class=\"\">\\(1\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x - 9)(\\textcolor{#D98A14}{2x^2 + 8x + 1})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 2x^2 + 8x + 1 \\\\[6pt] a = 2,\\; b = 8,\\; c = 1 \\\\[6pt] a \\cdot c = 2 \\cdot 1 = \\textcolor{#D98A14}{2} \\end{gathered}"],
+   [2, "Find two numbers", "The product and the sum are positive, so both numbers are positive. Try every factor pair of 2: 1 + 2 = 3. No pair adds to <span class=\"k\">8</span>. The quotient cannot be factored with integers, so use the <b>quadratic formula</b>.", "2x^2 + 8x + 1 \\quad \\text{does not factor}"],
+   [3, "Set the quotient equal to zero", "The factor x − 9 gives the zero 9, and you already have that one. The other zeros come from the quotient.", "\\textcolor{#D98A14}{2x^2 + 8x + 1} = 0 \\qquad a = 2,\\; b = 8,\\; c = 1"],
+   [3, "Write the quadratic formula", "Write the formula first. Then you will substitute.", "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"],
+   [3, "Substitute a, b and c", "Use parentheses when you substitute.", "x = \\frac{-(\\textcolor{#D98A14}{8}) \\pm \\sqrt{(\\textcolor{#D98A14}{8})^2 - 4(\\textcolor{#D98A14}{2})(\\textcolor{#D98A14}{1})}}{2(\\textcolor{#D98A14}{2})}"],
+   [4, "Simplify under the square root", "(8)² = 64 and 4(2)(1) = 8. Then 64 − 8 = <span class=\"k\">56</span>. On the bottom, 2(2) = 4.", "x = \\frac{-8 \\pm \\sqrt{\\textcolor{#D98A14}{56}}}{4}"],
+   [4, "Simplify the square root", "56 = 4 · 14, and √4 = <span class=\"k\">2</span>.", "\\sqrt{56} = \\sqrt{4}\\,\\sqrt{14} = \\textcolor{#D98A14}{2\\sqrt{14}}"],
+   [4, "Reduce the fraction", "Every number outside the root (−8, 2 and 4) is divisible by <span class=\"k\">2</span>. Divide each one by 2: −8 ÷ 2 = −4, 2 ÷ 2 = 1, and 4 ÷ 2 = 2.", "x = \\frac{-8 \\pm 2\\sqrt{14}}{4} = \\frac{-4 \\pm \\sqrt{14}}{2}"]
+  ],
+  "ans": "x = \\frac{-4 + \\sqrt{14}}{2} \\quad\\text{and}\\quad x = \\frac{-4 - \\sqrt{14}}{2}",
+  "phases": ["Synthetic division", "Write the quotient", "Can the quotient be factored?", "Quadratic formula", "Simplify"]
+ },
+ "14": {
+  "k": "root",
+  "eq": "\\begin{gathered} f(x) = 5x^3 - x^2 - 18x + 8 \\\\[8pt] \\text{zero: } {-2} \\end{gathered}",
+  "ref": "f(x) = 5x^3 - x^2 - 18x + 8;\\) \\(\\text{zero } {-2}",
+  "ask": {"ph": 0, "text": "−2 is a zero of f. Which binomial is a factor of f?", "opts": [["x - 2", "x − 2"], ["x + 2", "x + 2"]], "right": "x + 2", "good": "Correct.", "bad": "Incorrect, the factor is x + 2.", "why": "<b>Factor Theorem</b>: if k is a zero of f, then x − k is a factor of f. Here k = <span class=\"k\">−2</span>, so the factor is x − (−2) = x + 2."},
+  "steps": [
+   [0, "Set up the synthetic division", "The zero is <span class=\"k\">−2</span>, so write <span class=\"k\">−2</span> in the box. Do not change its sign. Then write only the coefficients of f. No term is missing, so you do not need a 0 as a placeholder.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(5\\)</td><td>\\(-1\\)</td><td>\\(-18\\)</td><td>\\(8\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Bring down the first coefficient", "Bring <span class=\"k\">5</span> straight down below the line.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(5\\)</td><td>\\(-1\\)</td><td>\\(-18\\)</td><td>\\(8\\)</td></tr><tr><td></td><td></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"new\">\\(5\\)</span></td><td class=\"\"></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −2 · 5 = <span class=\"k\">−10</span>. Write it under −1. Then add: −1 + (−10) = <span class=\"k\">−11</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(5\\)</td><td>\\(-1\\)</td><td>\\(-18\\)</td><td>\\(8\\)</td></tr><tr><td></td><td><span class=\"new\">\\(-10\\)</span></td><td></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(5\\)</span></td><td class=\"\"><span class=\"new\">\\(-11\\)</span></td><td class=\"\"></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add", "Multiply: −2 · (−11) = <span class=\"k\">22</span>. Write it under −18. Then add: −18 + 22 = <span class=\"k\">4</span>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(5\\)</td><td>\\(-1\\)</td><td>\\(-18\\)</td><td>\\(8\\)</td></tr><tr><td></td><td><span class=\"\">\\(-10\\)</span></td><td><span class=\"new\">\\(22\\)</span></td><td></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(5\\)</span></td><td class=\"\"><span class=\"\">\\(-11\\)</span></td><td class=\"\"><span class=\"new\">\\(4\\)</span></td><td class=\"\"></td></tr></table>"],
+   [0, "Multiply, then add (last column)", "Multiply: −2 · 4 = <span class=\"k\">−8</span>. Write it under 8. Then add: 8 + (−8) = <span class=\"k\">0</span>. This is the last column, so this number is the <b>remainder</b>.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(5\\)</td><td>\\(-1\\)</td><td>\\(-18\\)</td><td>\\(8\\)</td></tr><tr><td></td><td><span class=\"\">\\(-10\\)</span></td><td><span class=\"\">\\(22\\)</span></td><td><span class=\"new\">\\(-8\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"\"><span class=\"\">\\(5\\)</span></td><td class=\"\"><span class=\"\">\\(-11\\)</span></td><td class=\"\"><span class=\"\">\\(4\\)</span></td><td class=\"\"><span class=\"new\">\\(0\\)</span></td></tr></table>"],
+   [1, "Check the remainder and read the quotient", "The remainder is <b>0</b>, so x + 2 is a factor of f. The other numbers, 5, −11 and 4, are the coefficients of the <b>quotient</b>. Start one degree lower than f: the quotient is 5x² − 11x + 4.", "<table class=\"sd\"><tr><td class=\"c\" rowspan=\"2\">\\(-2\\)</td><td>\\(5\\)</td><td>\\(-1\\)</td><td>\\(-18\\)</td><td>\\(8\\)</td></tr><tr><td></td><td><span class=\"\">\\(-10\\)</span></td><td><span class=\"\">\\(22\\)</span></td><td><span class=\"\">\\(-8\\)</span></td></tr><tr class=\"bot\"><td class=\"blank\"></td><td class=\"qb\"><span class=\"\">\\(5\\)</span></td><td class=\"qb\"><span class=\"\">\\(-11\\)</span></td><td class=\"qb\"><span class=\"\">\\(4\\)</span></td><td class=\"remb\"><span class=\"\">\\(0\\)</span></td></tr></table>"],
+   [1, "Write f as a product", "f(x) is the given factor times the quotient. Now look at the quotient. It has degree 2, so try to factor it.", "f(x) = (x + 2)(\\textcolor{#D98A14}{5x^2 - 11x + 4})"],
+   [2, "Identify a, b and c, then multiply a · c", "The quotient has 3 terms and no GCF. Use the <b>AC method</b>. Read a, b and c from the quotient. Keep the signs.", "\\begin{gathered} 5x^2 - 11x + 4 \\\\[6pt] a = 5,\\; b = -11,\\; c = 4 \\\\[6pt] a \\cdot c = 5 \\cdot 4 = \\textcolor{#D98A14}{20} \\end{gathered}"],
+   [2, "Find two numbers", "The product is positive and the sum is negative, so both numbers are negative. Try every factor pair of 20: −1 + (−20) = −21, −2 + (−10) = −12, −4 + (−5) = −9. No pair adds to <span class=\"k\">−11</span>. The quotient cannot be factored with integers, so use the <b>quadratic formula</b>.", "5x^2 - 11x + 4 \\quad \\text{does not factor}"],
+   [3, "Set the quotient equal to zero", "The factor x + 2 gives the zero −2, and you already have that one. The other zeros come from the quotient.", "\\textcolor{#D98A14}{5x^2 - 11x + 4} = 0 \\qquad a = 5,\\; b = -11,\\; c = 4"],
+   [3, "Write the quadratic formula", "Write the formula first. Then you will substitute.", "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}"],
+   [3, "Substitute a, b and c", "Use parentheses when you substitute. −b = −(−11) = 11.", "x = \\frac{-(\\textcolor{#D98A14}{-11}) \\pm \\sqrt{(\\textcolor{#D98A14}{-11})^2 - 4(\\textcolor{#D98A14}{5})(\\textcolor{#D98A14}{4})}}{2(\\textcolor{#D98A14}{5})}"],
+   [4, "Simplify under the square root", "(−11)² = 121 and 4(5)(4) = 80. Then 121 − 80 = <span class=\"k\">41</span>. On the bottom, 2(5) = 10.", "x = \\frac{11 \\pm \\sqrt{\\textcolor{#D98A14}{41}}}{10}"],
+   [4, "Simplify the square root", "41 is a prime number, so √41 cannot be simplified. There is nothing to reduce.", "x = \\frac{11 \\pm \\sqrt{41}}{10}"]
+  ],
+  "ans": "x = \\frac{11 + \\sqrt{41}}{10} \\quad\\text{and}\\quad x = \\frac{11 - \\sqrt{41}}{10}",
+  "phases": ["Synthetic division", "Write the quotient", "Can the quotient be factored?", "Quadratic formula", "Simplify"]
+ }
+};
+const IDS = Object.keys(P).map(Number).sort((a,b)=>a-b);
+
+const KINDS = {
+  fac:{label:"Factor completely", range:"1–8", intro:"Factor f completely", phases:["Synthetic division","Write the quotient","Factor the quotient","Factored completely?"], ansTitle:"Answer", ref:"Original problem"},
+  root:{label:"Find the other zeros", range:"9–14", intro:"Find the other zeros", phases:["Synthetic division","Write the quotient","Factor the quotient","Zero product","Solve"], ansTitle:"The other zeros", ref:"Original problem"}
+};
+
+let cur = IDS[0], step = 0; // step 0 = problem page, 1..n = steps, n+1 = answer
+let done = new Set();
+try{ const s = JSON.parse(localStorage.getItem("hw68-done")||"[]"); s.forEach(n=>done.add(n)); }catch(e){}
+function saveDone(){ try{ localStorage.setItem("hw68-done", JSON.stringify([...done])); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const picker = $("picker"), phasesEl = $("phases");
+
+Object.entries(KINDS).forEach(([k,info])=>{
+  const g=document.createElement("div"); g.className="group";
+  g.innerHTML=`<span class="glbl">${info.label} <span class="grng">${info.range}</span></span>`;
+  const row=document.createElement("div"); row.className="chips";
+  IDS.filter(n=>P[n].k===k).forEach(n=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.type="button"; b.id="chip-"+n;
+    b.addEventListener("click",()=>go(n,0));
+    row.appendChild(b);
+  });
+  g.appendChild(row); picker.appendChild(g);
+});
+
+// Questions. Next stays locked until the student answers.
+// First screen: the number in the box (or the matching factor).
+// Last step of 1–8 ("no"): factored completely?
+const YN = [["yes","Yes"],["no","No"]];
+const mathBox = t => t.startsWith("<table") ? t : `\\[${t}\\]`;
+const isCheck = (n,s) => { const st=P[n].steps[s-1]; return !!st && !!st[4]; };
+function questions(n, s){
+  const p=P[n], st=p.steps[s-1];
+  if(s===0) return [p.ask];
+  if(!st || !st[4]) return [];
+  return [{ph:st[0], text:"Could any of the quantities inside the parentheses be factored further?", opts:YN, right:st[4], good:"Correct.", bad:"Incorrect.", why:st[2]}];
+}
+const answers = {};               // "problem.step" -> list of the student's choices
+const given = (n,s) => answers[n+"."+s] || (answers[n+"."+s]=[]);
+const ready = (n,s) => given(n,s).length >= questions(n,s).length;
+const locked = () => !ready(cur,step);
+const allReady = n => [0,...P[n].steps.map((_,i)=>i+1)].every(s=>ready(n,s));
+function showAsk(){
+  const box=$("asks"), qs = questions(cur,step), a=given(cur,step);
+  box.hidden = !qs.length;
+  $("next").disabled = locked();
+  // Only one question shows at a time. The message for the last answer stays above the next question.
+  const msg = i => { const q=qs[i], good=a[i]===q.right;
+    return `<p class="fb ${good ? "right" : "wrong"}">${good ? "✓ "+q.good : "✗ "+q.bad}</p>` + (q.why ? `<p class="note">${q.why}</p>` : ""); };
+  const i = Math.min(a.length, qs.length-1), q = qs[i], c = a[i];
+  box.innerHTML = !q ? "" : (!c && i>0 ? msg(i-1) : "") +
+    `<div class="ask"><p class="q" id="askq">${q.text}</p>
+      <div class="opts" role="group" aria-labelledby="askq">` + q.opts.map(([v,t])=>
+        `<button type="button" class="btn${c===v ? (c===q.right ? " right" : " wrong") : ""}" data-q="${i}" data-v="${v}" aria-pressed="${c===v}" aria-disabled="${!!c}">${t}</button>`).join("") +
+      `</div>` + (c ? msg(i) : "") + `</div>`;
+  if(qs.length) markPhase(qs[Math.min(a.length, qs.length-1)].ph);
+}
+$("asks").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-q]"), a=given(cur,step);
+  if(!b || +b.dataset.q!==a.length) return;
+  a.push(b.dataset.v); showAsk();
+  if(isCheck(cur,step)) showCheckMath();
+  (ready(cur,step) ? $("next") : $("asks").lastElementChild).scrollIntoView({block:"nearest"});
+});
+function showCheckMath(){
+  const st=P[cur].steps[step-1];
+  $("math").innerHTML = mathBox(st[3]);
+  typeset([$("math")]);
+}
+function markPhase(phase){
+  KINDS[P[cur].k].phases.forEach((_,i)=>{
+    const el=$("ph"+i); el.classList.toggle("now",i===phase); el.classList.toggle("past", phase>=0 && i<phase);
+  });
+}
+
+let shownPh=null;
+function buildPhases(ph){
+  if(shownPh===ph) return; shownPh=ph;
+  phasesEl.innerHTML=""; phasesEl.style.setProperty("--cols", ph.length);
+  ph.forEach((p,i)=>{
+    const d=document.createElement("div"); d.className="phase"; d.id="ph"+i;
+    d.innerHTML=`<div class="bar"></div><span>${p}</span>`; phasesEl.appendChild(d);
+  });
+}
+
+// Make a long line of math smaller so it fits on a phone screen.
+function fit(){
+  const m=$("math"); m.style.fontSize="";
+  const x=m.querySelector("mjx-container"); if(!x || m.querySelector("table")) return;
+  const room=m.clientWidth-32, w=x.getBoundingClientRect().width;
+  if(w>room) m.style.fontSize=Math.max(.55, room/w*.99)*parseFloat(getComputedStyle(m).fontSize)+"px";
+}
+addEventListener("resize",fit);
+function typeset(els){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.startup.promise.then(()=>{ MathJax.typesetClear(els); return MathJax.typesetPromise(els); }).then(fit).catch(()=>{});
+  }
+}
+
+function render(){
+  const pr = P[cur], n = pr.steps.length, K = KINDS[pr.k], PH = pr.phases || K.phases;
+  buildPhases(PH);
+  IDS.forEach(k=>{
+    const b=$("chip-"+k);
+    b.setAttribute("aria-current", k===cur ? "true":"false");
+    b.innerHTML = k + (done.has(k) ? '<span class="tick" aria-label="done">✓</span>' : '');
+  });
+  const card=$("card"); card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+  const math=$("math"), ref=$("ref");
+  math.className="math"; math.style.fontSize="";
+  let phase=-1;
+
+  if(step===0){
+    $("eyebrowL").textContent=`Problem ${cur}`;
+    $("eyebrowR").textContent=`${n} steps`;
+    $("title").textContent=pr.intro || K.intro;
+    $("note").innerHTML=`Look at the function and the given ${pr.k==="root" ? "zero" : "factor"}, then answer the question. After you answer, you can press <b style="color:var(--accent)">Next</b>.`;
+    math.classList.add("big");
+    math.innerHTML=`\\[${pr.eq}\\]`;
+    ref.innerHTML="";
+  } else if(step<=n){
+    const [ph,t,note,tex]=pr.steps[step-1]; phase=ph;
+    $("eyebrowL").textContent=`Problem ${cur} · ${PH[ph]}`;
+    $("eyebrowR").textContent=`Step ${step} of ${n}`;
+    $("title").textContent=t;
+    const check = isCheck(cur,step);
+    $("note").innerHTML = check ? "Look at each quantity inside the parentheses, then answer the question." : note;
+    if(check) showCheckMath(); else math.innerHTML=mathBox(tex);
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.ref}\\)</span>`;
+  } else {
+    phase=PH.length;
+    $("eyebrowL").textContent=`Problem ${cur} · Done`;
+    $("eyebrowR").textContent=`Done`;
+    $("title").textContent=K.ansTitle;
+    const nextId = IDS[IDS.indexOf(cur)+1];
+    $("note").innerHTML = nextId ? `Nice work. Press <b style="color:var(--accent)">Next problem</b> to go on to problem ${nextId}, or pick any problem above.` : `That was the last problem. Pick any problem above to review it.`;
+    math.classList.add("big","answer");
+    math.innerHTML=`\\[${pr.ans}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.ref}\\)</span>`;
+    done.add(cur); saveDone();
+    $("chip-"+cur).innerHTML = cur + '<span class="tick" aria-label="done">✓</span>';
+  }
+  markPhase(phase);
+
+  $("back").disabled = (step===0 && cur===IDS[0]);
+  const nb=$("next");
+  if(step<n) nb.textContent="Next →";
+  else if(step===n) nb.textContent="Show answer →";
+  else nb.textContent = IDS[IDS.indexOf(cur)+1] ? `Next problem →` : "Start over";
+  showAsk();
+  typeset([math,ref]);
+  try{ history.replaceState(null,"","#p"+cur); }catch(e){}
+}
+
+function go(n,s){ cur=n; step=s; render(); }
+function next(){
+  if(locked()) return;
+  const n=P[cur].steps.length;
+  if(step<=n){ step++; render(); return; }
+  const i=IDS.indexOf(cur);
+  go(IDS[i+1] ?? IDS[0], 0);
+}
+function back(){
+  if(step>0){ step--; render(); return; }
+  const i=IDS.indexOf(cur);
+  if(i>0){ const p=IDS[i-1]; go(p, !allReady(p) ? 0 : P[p].steps.length+1); }
+}
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",back);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){ next(); } else if(e.key==="ArrowLeft"){ back(); }
+});
+
+const m = /^#p(\d+)$/.exec(location.hash);
+if(m && P[+m[1]]) cur=+m[1];
+render();
+if(window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(()=>typeset([$("math"),$("ref")]));
+</script>
+</body>
+</html>
