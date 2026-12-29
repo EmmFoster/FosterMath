@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>A2 HW 6.6 &amp; 6.7 2nd part</title>
+<meta name="claude:search" content="Step-by-step Algebra 2 homework assistant for HW 6.6 and 6.7, 2nd part. 16 problems: factor each polynomial completely, and find all roots of polynomial equations. The student answers questions about the GCF, the number of terms and the factoring method before the Next button unlocks.">
+<!-- Visit counter (GoatCounter). -->
+<script data-goatcounter="https://fostermath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;600;700&display=swap">
+<style>
+:root{
+  --paper:#EEF2EF; --card:#FFFFFF; --ink:#17222C; --muted:#56646E; --line:#D3DCD7;
+  --grid:rgba(27,110,122,.07); --accent:#1B6E7A; --accent-ink:#FFFFFF; --accent-soft:#DDEEEF;
+  --hl:#B86A00; --hl-soft:#FFF1D9; --done:#2F7D4A; --bad:#B3372B;
+  --display:"Lexend",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+    --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+    --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A; --bad:#FF9384;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F161B; --card:#172128; --ink:#E4EBEE; --muted:#95A4AD; --line:#2A3A43;
+  --grid:rgba(92,193,204,.07); --accent:#5CC1CC; --accent-ink:#0B1519; --accent-soft:#1D3339;
+  --hl:#F2A93B; --hl-soft:#3A2C14; --done:#6BC98A; --bad:#FF9384;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:24px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3.5vw,1.8rem);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);font-size:.95rem;margin:0}
+.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.picker .lbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.chip{font-family:var(--display);font-weight:600;font-size:1rem;min-width:46px;height:42px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip .tick{color:var(--done);font-size:.85rem}
+.chip[aria-current="true"] .tick{color:var(--accent-ink)}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+
+.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.phase{display:flex;flex-direction:column;gap:6px;font-size:.74rem;color:var(--muted);line-height:1.25}
+.phase .bar{height:6px;border-radius:3px;background:var(--line)}
+.phase.past .bar{background:var(--accent);opacity:.45}
+.phase.now .bar{background:var(--accent)}
+.phase.now{color:var(--ink);font-weight:700}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,3vw,1.6rem);margin:0;text-wrap:balance}
+.note{margin:0;max-width:62ch}
+.note b{color:var(--ink);font-weight:700}
+.note .k{color:var(--hl);font-weight:700}
+.math{border-radius:12px;padding:22px 16px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow-x:auto;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px;font-size:1.25rem}
+.math{justify-content:safe center}
+.math mjx-container{margin:0!important}
+.math.big{font-size:1.7rem;min-height:150px}
+.ref{font-size:.88rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ref .m{font-size:1rem;color:var(--ink)}
+.answer{border:2px solid var(--done);background:transparent}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:600;font-size:1.05rem;border-radius:12px;padding:12px 22px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:140px}
+.btn.primary:hover{filter:brightness(1.07)}
+.kbd{font-size:.8rem;color:var(--muted);text-align:center}
+.hlkey{display:inline-block;background:var(--hl-soft);color:var(--hl);border-radius:6px;padding:0 6px;font-weight:700}
+@media (max-width:560px){
+  .phases{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .math{font-size:1.05rem}
+  .math.big{font-size:1.4rem}
+  .btn{flex:1}
+}
+@media (prefers-reduced-motion:no-preference){
+  .card.enter{animation:rise .22s ease-out}
+  @keyframes rise{from{transform:translateY(6px);opacity:.6}to{transform:none;opacity:1}}
+}
+.picker{display:flex;flex-direction:column;align-items:stretch!important;gap:10px}
+.group{display:grid;grid-template-columns:16rem 1fr;align-items:center;gap:6px 12px}
+.glbl{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.grng{color:var(--ink);font-weight:700;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.phases{grid-template-columns:repeat(var(--cols,6),1fr)!important}
+@media (max-width:560px){.group{grid-template-columns:1fr}.phases{grid-template-columns:repeat(3,1fr)!important}}
+#asks{display:flex;flex-direction:column;gap:12px}
+.ask{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ask p{margin:0}
+.ask .q{font-family:var(--display);font-weight:600;font-size:1.15rem}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opts .btn{min-width:84px}
+.ask .btn{flex:0 1 auto;font-size:1rem;padding:11px 18px}
+@media (hover:hover){.opts .btn:not([aria-disabled="true"]):hover{border-color:var(--accent)}}
+.opts .btn[aria-disabled="true"]{cursor:default;opacity:.5}
+.opts .btn[aria-pressed="true"]{opacity:1}
+.opts .right[aria-pressed="true"]{border-color:var(--done);color:var(--done)}
+.opts .wrong[aria-pressed="true"]{border-color:var(--bad);color:var(--bad)}
+#asks p{margin:0}
+.fb{font-weight:700;font-size:1.1rem}
+.fb:empty{display:none}
+.fb.right{color:var(--done)} .fb.wrong{color:var(--bad)}
+.ask .note{font-size:1rem}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>A2 HW 6.6 &amp; 6.7 2nd part</h1>
+      <p class="sub">Problems 1–16</p>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a problem">
+          </div>
+  </header>
+
+  <div class="phases" id="phases" aria-hidden="true"></div>
+
+  <main class="card" id="card" aria-live="polite">
+    <div class="eyebrow"><span id="eyebrowL"></span><span id="eyebrowR"></span></div>
+    <h2 id="title"></h2>
+    <p class="note" id="note"></p>
+    <div class="math" id="math"></div>
+    <div id="asks" hidden></div>
+    <div class="ref" id="ref"></div>
+  </main>
+
+  <div class="nav">
+    <button class="btn" id="back" type="button">← Back</button>
+    <button class="btn primary" id="next" type="button">Next →</button>
+  </div>
+  <p class="kbd">Tip: you can also use the ← and → arrow keys. <span class="hlkey">Orange</span> marks the key numbers in each step.</p>
+</div>
+
+<script>
+window.MathJax = {
+  loader: { load: ['[tex]/color'] },
+  tex: { packages: {'[+]': ['color']} },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script>
+const H = s => "\\textcolor{#D98A14}{" + s.raw[0] + "}";
+const K = x => `<span class="k">${x}</span>`;
+const R = String.raw;
+
+const NOTHING = `There is no GCF to take out. Move on.`;
+const SQRT_NOTE = `Take the square root of both sides. <b>Remember ±</b>: there are two square roots.`;
+const NEG = `The number under the root is negative, so use ${K("i")}: √−1 = i.`;
+const SOAP = `Remember <b>SOAP</b>: first sign <b>S</b>ame, second sign <b>O</b>pposite, last sign <b>A</b>lways <b>P</b>ositive.`;
+const SQ_PAT = R`a^2 - b^2 = (a + b)(a - b)`;
+const SAME = (b)=>`Look inside the parentheses. Both terms have the same binomial, ${K(b)}. So ${b} is a <b>common factor</b>.`;
+const FOUR = `has <b>4 terms</b>, so try <b>factor by grouping</b>: factor the first two terms, then the last two terms.`;
+const QUAD = (big,small,v)=>`has <b>3 terms</b>, so it is a <b>trinomial</b>. ${big} is the square of ${small}, so it has the form <b>au² + bu + c</b> with u = ${v}. Use the <b>AC method</b>.`;
+const QF = R`x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}`;
+
+// gcf: the GCF shown in the message, or null when there is no GCF.
+const P = {
+ 1:{k:"fac", gcf:null, terms:["9x²","−4"], method:"sq", eq:R`9x^2 - 4`, steps:[
+  [2,"Write each term as a square",`9x² = (3x)² and 4 = 2². Name a and b.`,R`(${H`3x`})^2 - ${H`2`}^2 \qquad a = 3x,\; b = 2`],
+  [2,"Write the pattern",`Difference of two squares:`,SQ_PAT],
+  [2,"Fill in a and b",`Put a = 3x and b = 2 into the pattern.`,R`(${H`3x`} + ${H`2`})(${H`3x`} - ${H`2`})`],
+  [3,"Check: factored completely?",`Both factors have degree 1, so they cannot be factored more.`,R`(3x + 2)(3x - 2)`,"no"]
+ ], ans:R`\begin{gathered} 9x^2 - 4 \\[4pt] = (3x + 2)(3x - 2) \end{gathered}`},
+
+ 2:{k:"fac", gcf:"4", inside:{right:"yes", why:"m² − 9 has degree 2. When the degree is 2 or higher, look for a formula or method to factor it further."}, terms:["m²","−9"], method:"sq", eq:R`4m^2 - 36`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("4")}. Divide each term by 4: 4m² ÷ 4 = m², and −36 ÷ 4 = −9. (If you skip this, you get (2m + 6)(2m − 6). That is not factored completely, because each factor still has a common factor of 2.)`,R`${H`4`}\left(m^2 - 9\right)`,"inside"],
+  [2,"Write each term as a square",`m² = (m)² and 9 = 3². Name a and b.`,R`4\left(${H`m`}^2 - ${H`3`}^2\right) \qquad a = m,\; b = 3`],
+  [2,"Write the pattern",`Difference of two squares:`,SQ_PAT],
+  [2,"Fill in a and b",`Put a = m and b = 3 into the pattern. Keep the 4 in front.`,R`4(${H`m`} + ${H`3`})(${H`m`} - ${H`3`})`],
+  [3,"Check: factored completely?",`Both factors in parentheses have degree 1, so they cannot be factored more. Keep the GCF ${K("4")} in front.`,R`4(m + 3)(m - 3)`,"no"]
+ ], ans:R`\begin{gathered} 4m^2 - 36 \\[4pt] = 4(m + 3)(m - 3) \end{gathered}`},
+
+ 3:{k:"fac", gcf:null, terms:["64x³","−125"], method:"dc", eq:R`64x^3 - 125`, steps:[
+  [2,"Write each term as a cube",`64x³ = (4x)³ and 125 = 5³. Name a and b.`,R`(${H`4x`})^3 - ${H`5`}^3 \qquad a = 4x,\; b = 5`],
+  [2,"Write the pattern",`Difference of two cubes. ${SOAP}`,R`a^3 - b^3 = (a - b)(a^2 + ab + b^2)`],
+  [2,"Fill in a and b",`Put a = 4x and b = 5 into the pattern.`,R`(${H`4x`} - ${H`5`})\left((${H`4x`})^2 + ${H`4x`}\cdot ${H`5`} + ${H`5`}^2\right)`],
+  [2,"Simplify",`Square and multiply: (4x)² = 16x², 4x · 5 = 20x, and 5² = 25.`,R`(4x - 5)(16x^2 + 20x + 25)`],
+  [3,"Check: factored completely?",`The first factor has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely.`,R`(4x - 5)(16x^2 + 20x + 25)`,"no"]
+ ], ans:R`\begin{gathered} 64x^3 - 125 \\[4pt] = (4x - 5)(16x^2 + 20x + 25) \end{gathered}`},
+
+ 4:{k:"fac", gcf:"2", inside:{right:"yes", why:"8x³ − 1 has degree 3. When the degree is 2 or higher, look for a formula or method to factor it further."}, terms:["8x³","−1"], method:"dc", eq:R`16x^3 - 2`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("2")}. Divide each term by 2: 16x³ ÷ 2 = 8x³, and −2 ÷ 2 = −1.`,R`${H`2`}\left(8x^3 - 1\right)`,"inside"],
+  [2,"Write each term as a cube",`8x³ = (2x)³ and 1 = 1³. Name a and b.`,R`2\left((${H`2x`})^3 - ${H`1`}^3\right) \qquad a = 2x,\; b = 1`],
+  [2,"Write the pattern",`Difference of two cubes. ${SOAP}`,R`a^3 - b^3 = (a - b)(a^2 + ab + b^2)`],
+  [2,"Fill in a and b",`Put a = 2x and b = 1 into the pattern. Keep the 2 in front.`,R`2(${H`2x`} - ${H`1`})\left((${H`2x`})^2 + ${H`2x`}\cdot ${H`1`} + ${H`1`}^2\right)`],
+  [2,"Simplify",`Square and multiply: (2x)² = 4x², 2x · 1 = 2x, and 1² = 1.`,R`2(2x - 1)(4x^2 + 2x + 1)`],
+  [3,"Check: factored completely?",`The factor 2x − 1 has degree 1. The trinomial from a cube pattern cannot be factored. So it is factored completely. Keep the GCF ${K("2")} in front.`,R`2(2x - 1)(4x^2 + 2x + 1)`,"no"]
+ ], ans:R`\begin{gathered} 16x^3 - 2 \\[4pt] = 2(2x - 1)(4x^2 + 2x + 1) \end{gathered}`},
+
+ 5:{k:"fac", gcf:null, terms:["8m³","20m²","−2m","−5"], method:"gr", eq:R`8m^3 + 20m^2 - 2m - 5`, steps:[
+  [2,"Factor the first two terms and the last two terms",`From 8m³ + 20m², factor out ${K("4m²")}. From −2m − 5, factor out ${K("−1")}. We factor out −1 so the second parentheses match the first.`,R`${H`4m^2`}(2m + 5) ${H`- 1`}(2m + 5)`],
+  [2,"Spot the common factor",SAME("(2m + 5)"),R`4m^2(\textcolor{#D98A14}{2m + 5}) - 1(\textcolor{#D98A14}{2m + 5})`],
+  [2,"Factor out the common binomial",`Factor (2m + 5) out of both terms. The 4m² and the −1 go together in the second factor.`,R`(2m + 5)(4m^2 - 1)`],
+  [3,"Check: factored completely?",`2m + 5 has degree 1, so it is done. But 4m² − 1 has degree 2, and there is a formula to factor it. <b>Not finished yet</b>.`,R`(2m + 5)(\textcolor{#D98A14}{4m^2 - 1})`,"yes",{name:"4m² − 1", terms:["4m²","−1"], method:"sq"}],
+  [3,"Factor the difference of two squares",`4m² = (2m)² and 1 = 1². Use a² − b² = (a + b)(a − b) with a = 2m and b = 1.`,R`(2m + 5)(${H`2m`} + ${H`1`})(${H`2m`} - ${H`1`})`],
+  [3,"Check again",`All three factors have degree 1. Now it is factored completely.`,R`(2m + 5)(2m + 1)(2m - 1)`,"no"]
+ ], ans:R`\begin{gathered} 8m^3 + 20m^2 - 2m - 5 \\[4pt] = (2m + 5)(2m + 1)(2m - 1) \end{gathered}`},
+
+ 6:{k:"fac", gcf:"b", inside:{right:"yes", why:"5b³ − 4b² + 20b − 16 has degree 3. When the degree is 2 or higher, look for a formula or method to factor it further."}, terms:["5b³","−4b²","20b","−16"], method:"gr", eq:R`5b^4 - 4b^3 + 20b^2 - 16b`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("b")}. Divide each term by b: 5b⁴ ÷ b = 5b³, −4b³ ÷ b = −4b², 20b² ÷ b = 20b, and −16b ÷ b = −16.`,R`${H`b`}\left(5b^3 - 4b^2 + 20b - 16\right)`,"inside"],
+  [2,"Factor the first two terms and the last two terms",`From 5b³ − 4b², factor out ${K("b²")}. From 20b − 16, factor out ${K("4")}. Keep the GCF b in front.`,R`b\left[${H`b^2`}(5b - 4) + ${H`4`}(5b - 4)\right]`],
+  [2,"Spot the common factor",SAME("(5b − 4)"),R`b\left[b^2(\textcolor{#D98A14}{5b - 4}) + 4(\textcolor{#D98A14}{5b - 4})\right]`],
+  [2,"Factor out the common binomial",`Factor (5b − 4) out of both terms. The b² and the +4 go together in the second factor.`,R`b(5b - 4)(b^2 + 4)`],
+  [3,"Check: factored completely?",`b and 5b − 4 have degree 1. b² + 4 is a <b>sum</b> of two squares, not a difference, so it cannot be factored. It is factored completely.`,R`b(5b - 4)(b^2 + 4)`,"no"]
+ ], ans:R`\begin{gathered} 5b^4 - 4b^3 + 20b^2 - 16b \\[4pt] = b(5b - 4)(b^2 + 4) \end{gathered}`},
+
+ 7:{k:"fac", gcf:null, terms:["3n³","−5n²","6n","−10"], method:"gr", eq:R`3n^3 - 5n^2 + 6n - 10`, steps:[
+  [2,"Factor the first two terms and the last two terms",`From 3n³ − 5n², factor out ${K("n²")}. From 6n − 10, factor out ${K("2")}.`,R`${H`n^2`}(3n - 5) + ${H`2`}(3n - 5)`],
+  [2,"Spot the common factor",SAME("(3n − 5)"),R`n^2(\textcolor{#D98A14}{3n - 5}) + 2(\textcolor{#D98A14}{3n - 5})`],
+  [2,"Factor out the common binomial",`Factor (3n − 5) out of both terms. The n² and the +2 go together in the second factor.`,R`(3n - 5)(n^2 + 2)`],
+  [3,"Check: factored completely?",`3n − 5 has degree 1. n² + 2 has a <b>plus</b> sign, so it is not a difference of two squares. It cannot be factored. It is factored completely.`,R`(3n - 5)(n^2 + 2)`,"no"]
+ ], ans:R`\begin{gathered} 3n^3 - 5n^2 + 6n - 10 \\[4pt] = (3n - 5)(n^2 + 2) \end{gathered}`},
+
+ 8:{k:"fac", gcf:"3", inside:{right:"yes", why:"3a⁴ + a² − 4 has degree 4. When the degree is 2 or higher, look for a formula or method to factor it further."}, terms:["3a⁴","a²","−4"], method:"ac", eq:R`9a^4 + 3a^2 - 12`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("3")}. Divide each term by 3: 9a⁴ ÷ 3 = 3a⁴, 3a² ÷ 3 = a², and −12 ÷ 3 = −4.`,R`${H`3`}\left(3a^4 + a^2 - 4\right)`,"inside"],
+  [2,"Rewrite with u",`a⁴ is the square of a², so the trinomial has the form <b>au² + bu + c</b>. Let ${K("u = a²")}. Then a⁴ = u².`,R`3\left(3${H`u`}^2 + ${H`u`} - 4\right) \qquad u = a^2`],
+  [2,"Identify A, B and C, then multiply A · C",`We use capital letters here, because the variable in this problem is already called a. Read A, B and C from the trinomial inside the parentheses.`,R`A = 3,\; B = 1,\; C = -4 \qquad A \cdot C = 3 \cdot (-4) = -12`],
+  [2,"Find two numbers",`Find two numbers that <b>multiply to ${K("−12")}</b> and <b>add to ${K("1")}</b>. The product is negative, so one number is positive and one is negative. Factor pairs of 12: 1 · 12, 2 · 6, 3 · 4. The pair 4 and −3 works.`,R`(${H`4`})(${H`-3`}) = -12 \qquad ${H`4`} + (${H`-3`}) = 1`],
+  [2,"Split the middle term",`Rewrite u as 4u − 3u.`,R`3\left(3u^2 ${H`+ 4u - 3u`} - 4\right)`],
+  [2,"Factor the first two terms and the last two terms",`From 3u² + 4u, factor out ${K("u")}. From −3u − 4, factor out ${K("−1")}, so the second parentheses match the first.`,R`3\left[${H`u`}(3u + 4) ${H`- 1`}(3u + 4)\right]`],
+  [2,"Factor out the common binomial",`Both terms have the same binomial, ${K("(3u + 4)")}. Factor it out. The u and the −1 go together.`,R`3(\textcolor{#D98A14}{3u + 4})(u - 1)`],
+  [2,"Change u back to a²",`Replace each u with a². <b>Do not leave u in your answer</b>.`,R`3(3${H`a^2`} + 4)(${H`a^2`} - 1)`],
+  [3,"Check: factored completely?",`3a² + 4 has a <b>plus</b> sign and no GCF, so it cannot be factored. But a² − 1 has degree 2, and there is a formula to factor it. <b>Not finished yet</b>.`,R`3(3a^2 + 4)(\textcolor{#D98A14}{a^2 - 1})`,"yes",{name:"a² − 1", terms:["a²","−1"], method:"sq"}],
+  [3,"Factor the difference of two squares",`a² = (a)² and 1 = 1². So a² − 1 = (a + 1)(a − 1).`,R`3(3a^2 + 4)(${H`a`} + ${H`1`})(${H`a`} - ${H`1`})`],
+  [3,"Check again",`a + 1 and a − 1 have degree 1. 3a² + 4 has a <b>plus</b> sign and no GCF, so it cannot be factored. Now it is factored completely.`,R`3(3a^2 + 4)(a + 1)(a - 1)`,"no"]
+ ], ans:R`\begin{gathered} 9a^4 + 3a^2 - 12 \\[4pt] = 3(3a^2 + 4)(a + 1)(a - 1) \end{gathered}`},
+
+ 9:{k:"fac", gcf:"2", inside:{right:"yes", why:"2x⁴ − x² − 15 has degree 4. When the degree is 2 or higher, look for a formula or method to factor it further."}, terms:["2x⁴","−x²","−15"], method:"ac", eq:R`4x^4 - 2x^2 - 30`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("2")}. Divide each term by 2: 4x⁴ ÷ 2 = 2x⁴, −2x² ÷ 2 = −x², and −30 ÷ 2 = −15.`,R`${H`2`}\left(2x^4 - x^2 - 15\right)`,"inside"],
+  [2,"Rewrite with u",`x⁴ is the square of x², so the trinomial has the form <b>au² + bu + c</b>. Let ${K("u = x²")}. Then x⁴ = u².`,R`2\left(2${H`u`}^2 - ${H`u`} - 15\right) \qquad u = x^2`],
+  [2,"Identify a, b and c, then multiply a · c",`Read a, b and c from the trinomial inside the parentheses. Keep the signs.`,R`a = 2,\; b = -1,\; c = -15 \qquad a \cdot c = 2 \cdot (-15) = -30`],
+  [2,"Find two numbers",`Find two numbers that <b>multiply to ${K("−30")}</b> and <b>add to ${K("−1")}</b>. The product is negative, so one number is positive and one is negative. Factor pairs of 30: 1 · 30, 2 · 15, 3 · 10, 5 · 6. The pair −6 and 5 works.`,R`(${H`-6`})(${H`5`}) = -30 \qquad ${H`-6`} + ${H`5`} = -1`],
+  [2,"Split the middle term",`Rewrite −u as −6u + 5u.`,R`2\left(2u^2 ${H`- 6u + 5u`} - 15\right)`],
+  [2,"Factor the first two terms and the last two terms",`From 2u² − 6u, factor out ${K("2u")}. From 5u − 15, factor out ${K("5")}.`,R`2\left[${H`2u`}(u - 3) + ${H`5`}(u - 3)\right]`],
+  [2,"Factor out the common binomial",`Both terms have the same binomial, ${K("(u − 3)")}. Factor it out. The 2u and the +5 go together.`,R`2(\textcolor{#D98A14}{u - 3})(2u + 5)`],
+  [2,"Change u back to x²",`Replace each u with x². <b>Do not leave u in your answer</b>.`,R`2(${H`x^2`} - 3)(2${H`x^2`} + 5)`],
+  [3,"Check: factored completely?",`3 is not a perfect square, so x² − 3 does not factor with whole numbers. 2x² + 5 has a <b>plus</b> sign and no GCF, so it cannot be factored. It is factored completely.`,R`2(x^2 - 3)(2x^2 + 5)`,"no"]
+ ], ans:R`\begin{gathered} 4x^4 - 2x^2 - 30 \\[4pt] = 2(x^2 - 3)(2x^2 + 5) \end{gathered}`},
+
+ 10:{k:"fac", gcf:"x", inside:{right:"no", why:"x + 3 has degree 1, so it cannot be factored more. It is factored completely."}, eq:R`x^2 + 3x`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("x")}. Divide each term by x: x² ÷ x = x, and 3x ÷ x = 3.`,R`${H`x`}(x + 3)`,"inside"]
+ ], ans:R`\begin{gathered} x^2 + 3x \\[4pt] = x(x + 3) \end{gathered}`},
+
+ 11:{k:"root", gcf:null, terms:["x⁶","−2x⁴","−4x²","8"], method:"gr", eq:R`x^6 - 2x^4 - 4x^2 + 8 = 0`, steps:[
+  [2,"Factor the first two terms and the last two terms",`From x⁶ − 2x⁴, factor out ${K("x⁴")}. From −4x² + 8, factor out ${K("−4")}. We factor out −4 so the second parentheses match the first.`,R`${H`x^4`}(x^2 - 2) ${H`- 4`}(x^2 - 2) = 0`],
+  [2,"Factor out the common binomial",`Both terms have the same binomial, ${K("(x² − 2)")}. Factor it out. The x⁴ and the −4 go together.`,R`(\textcolor{#D98A14}{x^2 - 2})(x^4 - 4) = 0`],
+  [2,"Check: factored enough?",`x² − 2 has degree 2, so it is ready to solve. But x⁴ − 4 has degree 4 (more than two), so it must be factored. <b>Not finished yet</b>.`,R`(x^2 - 2)(\textcolor{#D98A14}{x^4 - 4}) = 0`,"yes",{name:"x⁴ − 4", terms:["x⁴","−4"], method:"sq"}],
+  [2,"Factor the difference of two squares",`x⁴ = (x²)² and 4 = 2². So x⁴ − 4 = (x² + 2)(x² − 2).`,R`(x^2 - 2)(${H`x^2`} + ${H`2`})(${H`x^2`} - ${H`2`}) = 0`],
+  [2,"Spot the repeated factor",`The factor ${K("(x² − 2)")} is there <b>two times</b>. It can be written as a square.`,R`(\textcolor{#D98A14}{x^2 - 2})^{\textcolor{#D98A14}{2}}(x^2 + 2) = 0`],
+  [2,"Check again",`x² − 2 and x² + 2 have degree 2. The degree is two or less, so you can solve with square roots. <b>Stop factoring</b>.`,R`(x^2 - 2)^2(x^2 + 2) = 0`,"no"],
+  [3,"Set each factor equal to zero",`Zero product property: if a product is 0, one of the factors is 0.`,R`x^2 - 2 = 0 \quad\text{or}\quad x^2 + 2 = 0`],
+  [4,"Solve x² − 2 = 0",`Add 2 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`2`} \;\Longrightarrow\; x = \pm\sqrt{2}`],
+  [4,"Solve x² + 2 = 0",`Subtract 2 from both sides. ${SQRT_NOTE} ${NEG}`,R`x^2 = ${H`-2`} \;\Longrightarrow\; x = \pm\sqrt{-2} = \pm i\sqrt{2}`]
+ ], ans:R`\begin{gathered} x = \sqrt{2},\quad x = -\sqrt{2}, \\[4pt] x = i\sqrt{2},\quad x = -i\sqrt{2} \end{gathered}`},
+
+ 12:{k:"root", gcf:null, terms:["x⁴","−4"], method:"sq", eq:R`x^4 - 4 = 0`, steps:[
+  [2,"Write each term as a square",`x⁴ = (x²)² and 4 = 2². Name a and b.`,R`(${H`x^2`})^2 - ${H`2`}^2 = 0 \qquad a = x^2,\; b = 2`],
+  [2,"Write the pattern",`Difference of two squares:`,SQ_PAT],
+  [2,"Fill in a and b",`Put a = x² and b = 2 into the pattern.`,R`(${H`x^2`} + ${H`2`})(${H`x^2`} - ${H`2`}) = 0`],
+  [2,"Check: factored enough?",`Both factors have degree 2. The degree is two or less, so <b>stop factoring</b>.`,R`(x^2 + 2)(x^2 - 2) = 0`,"no"],
+  [3,"Set each factor equal to zero",`Zero product property: if a product is 0, one of the factors is 0.`,R`x^2 + 2 = 0 \quad\text{or}\quad x^2 - 2 = 0`],
+  [4,"Solve x² + 2 = 0",`Subtract 2 from both sides. ${SQRT_NOTE} ${NEG}`,R`x^2 = ${H`-2`} \;\Longrightarrow\; x = \pm\sqrt{-2} = \pm i\sqrt{2}`],
+  [4,"Solve x² − 2 = 0",`Add 2 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`2`} \;\Longrightarrow\; x = \pm\sqrt{2}`]
+ ], ans:R`\begin{gathered} x = i\sqrt{2},\quad x = -i\sqrt{2}, \\[4pt] x = \sqrt{2},\quad x = -\sqrt{2} \end{gathered}`},
+
+ 13:{k:"root", gcf:"x", inside:{right:"yes", why:"x⁴ − 10x² + 9 has degree 4. The degree is more than 2, so look for a formula or method to factor it further."}, terms:["x⁴","−10x²","9"], method:"ac", eq:R`x^5 - 10x^3 + 9x = 0`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("x")}. Divide each term by x: x⁵ ÷ x = x⁴, −10x³ ÷ x = −10x², and 9x ÷ x = 9. <b>Do not divide both sides by x</b>; that would lose the root x = 0.`,R`${H`x`}\left(x^4 - 10x^2 + 9\right) = 0`,"inside"],
+  [2,"Rewrite with u",`x⁴ is the square of x², so the trinomial has the form <b>au² + bu + c</b>. Let ${K("u = x²")}. Then x⁴ = u². Keep the GCF x in front.`,R`x\left(${H`u`}^2 - 10${H`u`} + 9\right) = 0 \qquad u = x^2`],
+  [2,"Identify a, b and c, then multiply a · c",`Read a, b and c from the trinomial inside the parentheses.`,R`a = 1,\; b = -10,\; c = 9 \qquad a \cdot c = 1 \cdot 9 = 9`],
+  [2,"Find two numbers",`Find two numbers that <b>multiply to ${K("9")}</b> and <b>add to ${K("−10")}</b>. The product is positive and the sum is negative, so both numbers are negative. Factor pairs of 9: 1 · 9, 3 · 3. The pair −1 and −9 works.`,R`(${H`-1`})(${H`-9`}) = 9 \qquad ${H`-1`} + (${H`-9`}) = -10`],
+  [2,"Split the middle term",`Rewrite −10u as −u − 9u.`,R`x\left(u^2 ${H`- u - 9u`} + 9\right) = 0`],
+  [2,"Factor the first two terms and the last two terms",`From u² − u, factor out ${K("u")}. From −9u + 9, factor out ${K("−9")}, so the second parentheses match the first.`,R`x\left[${H`u`}(u - 1) ${H`- 9`}(u - 1)\right] = 0`],
+  [2,"Factor out the common binomial",`Both terms have the same binomial, ${K("(u − 1)")}. Factor it out. The u and the −9 go together.`,R`x(\textcolor{#D98A14}{u - 1})(u - 9) = 0`],
+  [2,"Change u back to x²",`Replace each u with x². <b>Do not leave u in your answer</b>.`,R`x(${H`x^2`} - 1)(${H`x^2`} - 9) = 0`],
+  [2,"Check: factored enough?",`x² − 1 and x² − 9 have degree 2. The degree is two or less, so you can solve with square roots. <b>Stop factoring</b>.`,R`x(x^2 - 1)(x^2 - 9) = 0`,"no"],
+  [3,"Set each factor equal to zero",`Zero product property. The factor ${K("x")} contains the variable, so it can be 0. Set all three factors equal to 0.`,R`x = 0 \quad\text{or}\quad x^2 - 1 = 0 \quad\text{or}\quad x^2 - 9 = 0`],
+  [4,"Solve x² − 1 = 0",`Add 1 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`1`} \;\Longrightarrow\; x = \pm\sqrt{1} = \pm 1`],
+  [4,"Solve x² − 9 = 0",`Add 9 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`9`} \;\Longrightarrow\; x = \pm\sqrt{9} = \pm 3`]
+ ], ans:R`\begin{gathered} x = 0, \\[4pt] x = 1,\quad x = -1, \\[4pt] x = 3,\quad x = -3 \end{gathered}`},
+
+ 14:{k:"root", gcf:"x", inside:{right:"yes", why:"x³ + 8 has degree 3. The degree is more than 2, so look for a formula or method to factor it further."}, terms:["x³","8"], method:"sc", eq:R`x^4 + 8x = 0`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("x")}. Divide each term by x: x⁴ ÷ x = x³, and 8x ÷ x = 8. <b>Do not divide both sides by x</b>; that would lose the root x = 0.`,R`${H`x`}\left(x^3 + 8\right) = 0`,"inside"],
+  [2,"Write each term as a cube",`x³ = (x)³ and 8 = 2³. Name a and b.`,R`x\left(${H`x`}^3 + ${H`2`}^3\right) = 0 \qquad a = x,\; b = 2`],
+  [2,"Write the pattern",`Sum of two cubes. ${SOAP}`,R`a^3 + b^3 = (a + b)(a^2 - ab + b^2)`],
+  [2,"Fill in a and b",`Put a = x and b = 2 into the pattern. Keep the GCF x in front.`,R`x(${H`x`} + ${H`2`})\left(${H`x`}^2 - ${H`x`}\cdot ${H`2`} + ${H`2`}^2\right) = 0`],
+  [2,"Simplify",`Multiply and square: x · 2 = 2x, and 2² = 4.`,R`x(x + 2)(x^2 - 2x + 4) = 0`],
+  [2,"Check: factored enough?",`x + 2 has degree 1. The trinomial from a cube pattern cannot be factored, and its degree is 2. The degree is two or less, so you can solve it with the quadratic formula. <b>Stop factoring</b>.`,R`x(x + 2)(x^2 - 2x + 4) = 0`,"no"],
+  [3,"Set each factor equal to zero",`Zero product property. The factor ${K("x")} contains the variable, so it can be 0. Set all three factors equal to 0.`,R`x = 0 \quad\text{or}\quad x + 2 = 0 \quad\text{or}\quad x^2 - 2x + 4 = 0`],
+  [4,"Solve the first two equations",`x = 0 is already solved. For x + 2 = 0, subtract 2 from both sides.`,R`x = ${H`0`} \qquad x = ${H`-2`}`],
+  [4,"Identify a, b and c",`The trinomial x² − 2x + 4 cannot be factored, so use the <b>quadratic formula</b>. Read a, b and c. Keep the signs.`,R`x^2 - 2x + 4 = 0 \qquad a = ${H`1`},\; b = ${H`-2`},\; c = ${H`4`}`],
+  [4,"Write the quadratic formula",`Write the formula first. Then you will substitute.`,QF],
+  [4,"Substitute a, b and c",`Use parentheses for negative numbers. −b = −(−2) = 2.`,R`x = \frac{-(${H`-2`}) \pm \sqrt{(${H`-2`})^2 - 4(${H`1`})(${H`4`})}}{2(${H`1`})}`],
+  [4,"Simplify under the square root",`(−2)² = 4 and 4(1)(4) = 16. Then 4 − 16 = −12.`,R`x = \frac{2 \pm \sqrt{${H`-12`}}}{2}`],
+  [4,"Simplify the square root",`${NEG} Then 12 = 4 · 3, and √4 = 2.`,R`\sqrt{-12} = i\sqrt{12} = i\sqrt{4}\,\sqrt{3} = ${H`2i\sqrt{3}`}`],
+  [4,"Reduce the fraction",`Every term on top (2 and 2i√3) is divisible by ${K("2")}. Divide each term by 2: 2 ÷ 2 = 1, and 2i√3 ÷ 2 = i√3.`,R`x = \frac{2 \pm 2i\sqrt{3}}{2} = \frac{2}{${H`2`}} \pm \frac{2i\sqrt{3}}{${H`2`}} = 1 \pm i\sqrt{3}`]
+ ], ans:R`\begin{gathered} x = 0,\quad x = -2, \\[4pt] x = 1 + i\sqrt{3},\quad x = 1 - i\sqrt{3} \end{gathered}`},
+
+ 15:{k:"root", gcf:null, terms:["x⁴","2x²","−24"], method:"ac", eq:R`x^4 + 2x^2 - 24 = 0`, steps:[
+  [2,"Rewrite with u",`x⁴ is the square of x², so the trinomial has the form <b>au² + bu + c</b>. Let ${K("u = x²")}. Then x⁴ = u².`,R`${H`u`}^2 + 2${H`u`} - 24 = 0 \qquad u = x^2`],
+  [2,"Identify a, b and c, then multiply a · c",`There is no number in front of u², so a = 1. Keep the sign of c.`,R`a = 1,\; b = 2,\; c = -24 \qquad a \cdot c = 1 \cdot (-24) = -24`],
+  [2,"Find two numbers",`Find two numbers that <b>multiply to ${K("−24")}</b> and <b>add to ${K("2")}</b>. The product is negative, so one number is positive and one is negative. Factor pairs of 24: 1 · 24, 2 · 12, 3 · 8, 4 · 6. The pair 6 and −4 works.`,R`(${H`6`})(${H`-4`}) = -24 \qquad ${H`6`} + (${H`-4`}) = 2`],
+  [2,"Split the middle term",`Rewrite 2u as 6u − 4u.`,R`u^2 ${H`+ 6u - 4u`} - 24 = 0`],
+  [2,"Factor the first two terms and the last two terms",`From u² + 6u, factor out ${K("u")}. From −4u − 24, factor out ${K("−4")}, so the second parentheses match the first.`,R`${H`u`}(u + 6) ${H`- 4`}(u + 6) = 0`],
+  [2,"Factor out the common binomial",`Both terms have the same binomial, ${K("(u + 6)")}. Factor it out. The u and the −4 go together.`,R`(\textcolor{#D98A14}{u + 6})(u - 4) = 0`],
+  [2,"Change u back to x²",`Replace each u with x². <b>Do not leave u in your answer</b>.`,R`(${H`x^2`} + 6)(${H`x^2`} - 4) = 0`],
+  [2,"Check: factored enough?",`x² + 6 and x² − 4 have degree 2. The degree is two or less, so you can solve with square roots. <b>Stop factoring</b>.`,R`(x^2 + 6)(x^2 - 4) = 0`,"no"],
+  [3,"Set each factor equal to zero",`Zero product property: if a product is 0, one of the factors is 0.`,R`x^2 + 6 = 0 \quad\text{or}\quad x^2 - 4 = 0`],
+  [4,"Solve x² + 6 = 0",`Subtract 6 from both sides. ${SQRT_NOTE} ${NEG}`,R`x^2 = ${H`-6`} \;\Longrightarrow\; x = \pm\sqrt{-6} = \pm i\sqrt{6}`],
+  [4,"Solve x² − 4 = 0",`Add 4 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`4`} \;\Longrightarrow\; x = \pm\sqrt{4} = \pm 2`]
+ ], ans:R`\begin{gathered} x = i\sqrt{6},\quad x = -i\sqrt{6}, \\[4pt] x = 2,\quad x = -2 \end{gathered}`},
+
+ 16:{k:"root", gcf:"x", inside:{right:"yes", why:"x⁶ − 3x⁴ − 25x² + 75 has degree 6. The degree is more than 2, so look for a formula or method to factor it further."}, terms:["x⁶","−3x⁴","−25x²","75"], method:"gr", eq:R`x^7 - 3x^5 - 25x^3 + 75x = 0`, steps:[
+  [0,"Factor out the GCF",`The GCF is ${K("x")}. Divide each term by x: x⁷ ÷ x = x⁶, −3x⁵ ÷ x = −3x⁴, −25x³ ÷ x = −25x², and 75x ÷ x = 75. <b>Do not divide both sides by x</b>; that would lose the root x = 0.`,R`${H`x`}\left(x^6 - 3x^4 - 25x^2 + 75\right) = 0`,"inside"],
+  [2,"Factor the first two terms and the last two terms",`From x⁶ − 3x⁴, factor out ${K("x⁴")}. From −25x² + 75, factor out ${K("−25")}. We factor out −25 so the second parentheses match the first.`,R`x\left[${H`x^4`}(x^2 - 3) ${H`- 25`}(x^2 - 3)\right] = 0`],
+  [2,"Factor out the common binomial",`Both terms have the same binomial, ${K("(x² − 3)")}. Factor it out. The x⁴ and the −25 go together.`,R`x(\textcolor{#D98A14}{x^2 - 3})(x^4 - 25) = 0`],
+  [2,"Check: factored enough?",`x and x² − 3 have degree two or less. But x⁴ − 25 has degree 4 (more than two), so it must be factored. <b>Not finished yet</b>.`,R`x(x^2 - 3)(\textcolor{#D98A14}{x^4 - 25}) = 0`,"yes",{name:"x⁴ − 25", terms:["x⁴","−25"], method:"sq"}],
+  [2,"Factor the difference of two squares",`x⁴ = (x²)² and 25 = 5². So x⁴ − 25 = (x² + 5)(x² − 5).`,R`x(x^2 - 3)(${H`x^2`} + ${H`5`})(${H`x^2`} - ${H`5`}) = 0`],
+  [2,"Check again",`Now every factor has degree two or less, so you can solve with square roots. <b>Stop factoring</b>.`,R`x(x^2 - 3)(x^2 + 5)(x^2 - 5) = 0`,"no"],
+  [3,"Set each factor equal to zero",`Zero product property. The factor ${K("x")} contains the variable, so it can be 0. Set all four factors equal to 0.`,R`\begin{gathered} x = 0 \quad\text{or}\quad x^2 - 3 = 0 \\[4pt] \text{or}\quad x^2 + 5 = 0 \quad\text{or}\quad x^2 - 5 = 0 \end{gathered}`],
+  [4,"Solve x² − 3 = 0",`Add 3 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`3`} \;\Longrightarrow\; x = \pm\sqrt{3}`],
+  [4,"Solve x² + 5 = 0",`Subtract 5 from both sides. ${SQRT_NOTE} ${NEG}`,R`x^2 = ${H`-5`} \;\Longrightarrow\; x = \pm\sqrt{-5} = \pm i\sqrt{5}`],
+  [4,"Solve x² − 5 = 0",`Add 5 to both sides. ${SQRT_NOTE}`,R`x^2 = ${H`5`} \;\Longrightarrow\; x = \pm\sqrt{5}`]
+ ], ans:R`\begin{gathered} x = 0,\quad x = \sqrt{3},\quad x = -\sqrt{3}, \\[4pt] x = \sqrt{5},\quad x = -\sqrt{5}, \\[4pt] x = i\sqrt{5},\quad x = -i\sqrt{5} \end{gathered}`}
+};
+const IDS = Object.keys(P).map(Number).sort((a,b)=>a-b);
+
+const KINDS = {
+  fac:{label:"Factor each completely", range:"1–10", intro:"Factor completely", phases:["First, check for a GCF","How many terms?","Factor","Factored completely?"], ansTitle:"Answer", ref:"Original expression"},
+  root:{label:"Find all roots", range:"11–16", intro:"Find all roots", phases:["First, check for a GCF","How many terms?","Factor","Zero product","Solve"], ansTitle:"All roots", ref:"Original equation"}
+};
+
+let cur = IDS[0], step = 0; // step 0 = problem page, 1..n = steps, n+1 = answer
+let done = new Set();
+try{ const s = JSON.parse(localStorage.getItem("hw66672-done")||"[]"); s.forEach(n=>done.add(n)); }catch(e){}
+function saveDone(){ try{ localStorage.setItem("hw66672-done", JSON.stringify([...done])); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const picker = $("picker"), phasesEl = $("phases");
+
+Object.entries(KINDS).forEach(([k,info])=>{
+  const g=document.createElement("div"); g.className="group";
+  g.innerHTML=`<span class="glbl">${info.label} <span class="grng">${info.range}</span></span>`;
+  const row=document.createElement("div"); row.className="chips";
+  IDS.filter(n=>P[n].k===k).forEach(n=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.type="button"; b.id="chip-"+n;
+    b.addEventListener("click",()=>go(n,0));
+    row.appendChild(b);
+  });
+  g.appendChild(row); picker.appendChild(g);
+});
+
+// Questions on the first screen. Next stays locked until the student answers all of them.
+// Every problem with a "gcf" entry asks about the GCF. When there is no GCF, the same screen
+// also asks how many terms there are, and which formula or approach to use.
+const METHODS = {
+  sq:"a² − b²", dc:"a³ − b³", sc:"a³ + b³",
+  gr:"factoring by grouping", ac:"factoring using the AC method"
+};
+const list = a => a.slice(0,-1).join(", ") + " and " + a[a.length-1];
+function methodQuestions(p, where, what="the expression"+where){
+  return [
+    {ph:1, text:`How many terms are there${where}?`, opts:[["2","2"],["3","3"],["4","4"]], right:String(p.terms.length),
+      good:"Correct.", bad:`Incorrect, the ${p.terms.length} terms are ${list(p.terms)}.`},
+    {ph:2, text:`What formula or approach should be used to factor ${what}?`, opts:Object.entries(METHODS), right:p.method,
+      good:"Correct.", bad:`Incorrect, use ${p.method==="ac" ? "the AC method" : METHODS[p.method]}.`}
+  ];
+}
+const isCheck = (n,s) => { const st=P[n].steps[s-1]; return !!st && (st[4]==="yes" || st[4]==="no"); };
+function questions(n, s){
+  const p=P[n], q=[], st=p.steps[s-1];
+  // After the GCF is taken out: ask about what is left inside the parentheses.
+  if(st && st[4]==="inside"){
+    q.push({ph:0, text:"Could the quantity inside the parentheses be factored further?", opts:[["yes","Yes"],["no","No"]],
+      right:p.inside.right, good:"Correct.", bad:"Incorrect.", why:p.inside.why});
+    if(p.inside.right==="yes") q.push(...methodQuestions(p, " inside the parentheses"));
+    return q;
+  }
+  // Check slides (steps with "yes" or "no"): the step's note is the explanation.
+  // When the answer is yes, the step also names the quantity to factor, its terms and the method.
+  if(st && st[4]) return [{ph:st[0], text:p.k==="root"
+      ? "Do you need to factor any of the quantities inside the parentheses further?"   // equations: stop at degree two or less
+      : "Could any of the quantities inside the parentheses be factored further?",
+    opts:[["yes","Yes"],["no","No"]], right:st[4], good:"Correct.", bad:"Incorrect.", why:st[2]},
+    ...(st[5] ? methodQuestions(st[5], " in "+st[5].name, st[5].name) : [])];
+  if(s!==0) return q;
+  if(!("gcf" in p)) return q;
+  q.push({ph:0, text:"Is there a GCF?", opts:[["yes","Yes"],["no","No"]], right:p.gcf ? "yes" : "no",
+    good:p.gcf ? `Correct, the GCF is ${p.gcf}.` : "Correct.",
+    bad:p.gcf ? `Incorrect, the GCF is ${p.gcf}.` : "Incorrect, there is no GCF."});
+  if(!p.gcf) q.push(...(p.k==="root" ? methodQuestions(p, " on the left side", "the left side") : methodQuestions(p, "")));
+  return q;
+}
+const answers = {};               // "problem.step" -> list of the student's choices
+const given = (n,s) => answers[n+"."+s] || (answers[n+"."+s]=[]);
+const ready = (n,s) => given(n,s).length >= questions(n,s).length;
+const locked = () => !ready(cur,step);
+const allReady = n => [0,...P[n].steps.map((_,i)=>i+1)].every(s=>ready(n,s));
+function showAsk(){
+  const box=$("asks"), qs = questions(cur,step), a=given(cur,step);
+  box.hidden = !qs.length;
+  $("next").disabled = locked();
+  // Only one question shows at a time. The message for the last answer stays above the next question.
+  const msg = i => { const q=qs[i], good=a[i]===q.right;
+    return `<p class="fb ${good ? "right" : "wrong"}">${good ? "✓ "+q.good : "✗ "+q.bad}</p>` + (q.why ? `<p class="note">${q.why}</p>` : ""); };
+  const i = Math.min(a.length, qs.length-1), q = qs[i], c = a[i];
+  box.innerHTML = !q ? "" : (!c && i>0 ? msg(i-1) : "") +
+    `<div class="ask"><p class="q" id="askq">${q.text}</p>
+      <div class="opts" role="group" aria-labelledby="askq">` + q.opts.map(([v,t])=>
+        `<button type="button" class="btn${c===v ? (c===q.right ? " right" : " wrong") : ""}" data-q="${i}" data-v="${v}" aria-pressed="${c===v}" aria-disabled="${!!c}">${t}</button>`).join("") +
+      `</div>` + (c ? msg(i) : "") + `</div>`;
+  if(qs.length) markPhase(qs[Math.min(a.length, qs.length-1)].ph);
+}
+$("asks").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-q]"), a=given(cur,step);
+  if(!b || +b.dataset.q!==a.length) return;
+  a.push(b.dataset.v); showAsk();
+  if(isCheck(cur,step)) showCheckMath();
+  (ready(cur,step) ? $("next") : $("asks").lastElementChild).scrollIntoView({block:"nearest"});
+});
+// On a check slide, the orange color would give away the answer, so it appears after the student answers.
+function showCheckMath(){
+  const tex=P[cur].steps[step-1][3];
+  $("math").innerHTML = `\\[${!given(cur,step).length ? tex.replace(/\\textcolor\{#D98A14\}/g,"") : tex}\\]`;
+  typeset([$("math")]);
+}
+function markPhase(phase){
+  KINDS[P[cur].k].phases.forEach((_,i)=>{
+    const el=$("ph"+i); el.classList.toggle("now",i===phase); el.classList.toggle("past", phase>=0 && i<phase);
+  });
+}
+
+let shownPh=null;
+function buildPhases(ph){
+  if(shownPh===ph) return; shownPh=ph;
+  phasesEl.innerHTML=""; phasesEl.style.setProperty("--cols", ph.length);
+  ph.forEach((p,i)=>{
+    const d=document.createElement("div"); d.className="phase"; d.id="ph"+i;
+    d.innerHTML=`<div class="bar"></div><span>${p}</span>`; phasesEl.appendChild(d);
+  });
+}
+
+// Make a long line of math smaller so it fits on a phone screen.
+function fit(){
+  const m=$("math"); m.style.fontSize="";
+  const x=m.querySelector("mjx-container"); if(!x) return;
+  const room=m.clientWidth-32, w=x.getBoundingClientRect().width;
+  if(w>room) m.style.fontSize=Math.max(.55, room/w*.99)*parseFloat(getComputedStyle(m).fontSize)+"px";
+}
+addEventListener("resize",fit);
+function typeset(els){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.startup.promise.then(()=>{ MathJax.typesetClear(els); return MathJax.typesetPromise(els); }).then(fit).catch(()=>{});
+  }
+}
+
+function render(){
+  const pr = P[cur], n = pr.steps.length, K = KINDS[pr.k], PH = pr.phases || K.phases;
+  buildPhases(PH);
+  IDS.forEach(k=>{
+    const b=$("chip-"+k);
+    b.setAttribute("aria-current", k===cur ? "true":"false");
+    b.innerHTML = k + (done.has(k) ? '<span class="tick" aria-label="done">✓</span>' : '');
+  });
+  const card=$("card"); card.classList.remove("enter"); void card.offsetWidth; card.classList.add("enter");
+  const math=$("math"), ref=$("ref");
+  math.className="math"; math.style.fontSize="";
+  let phase=-1;
+
+  if(step===0){
+    $("eyebrowL").textContent=`Problem ${cur}`;
+    $("eyebrowR").textContent=`${n} steps`;
+    $("title").textContent=pr.intro || K.intro;
+    $("note").innerHTML= questions(cur,0).length
+      ? `${pr.k==="root" ? "The right side is 0, so the equation is in standard form. " : ""}Look at every term, then answer ${questions(cur,0).length>1 ? "the questions" : "the question"}. After you answer, you can press <b style="color:var(--accent)">Next</b>.`
+      : `Try the first step on paper, then press <b style="color:var(--accent)">Next</b> to check it.`;
+    math.classList.add("big");
+    math.innerHTML=`\\[${pr.eq}\\]`;
+    ref.innerHTML="";
+  } else if(step<=n){
+    const [ph,t,note,tex]=pr.steps[step-1]; phase=ph;
+    $("eyebrowL").textContent=`Problem ${cur} · ${PH[ph]}`;
+    $("eyebrowR").textContent=`Step ${step} of ${n}`;
+    $("title").textContent=t;
+    const check = isCheck(cur,step);
+    $("note").innerHTML = check ? "Look at each quantity inside the parentheses, then answer the question." : note;
+    if(check) showCheckMath(); else math.innerHTML=`\\[${tex}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.eq}\\)</span>`;
+  } else {
+    phase=PH.length;
+    $("eyebrowL").textContent=`Problem ${cur} · Done`;
+    $("eyebrowR").textContent=`Done`;
+    $("title").textContent=K.ansTitle;
+    const nextId = IDS[IDS.indexOf(cur)+1];
+    $("note").innerHTML = nextId ? `Nice work. Press <b style="color:var(--accent)">Next problem</b> to go on to problem ${nextId}, or pick any problem above.` : `That was the last problem. Pick any problem above to review it.`;
+    math.classList.add("big","answer");
+    math.innerHTML=`\\[${pr.ans}\\]`;
+    ref.innerHTML=`${K.ref}: <span class="m">\\(${pr.eq}\\)</span>`;
+    done.add(cur); saveDone();
+    $("chip-"+cur).innerHTML = cur + '<span class="tick" aria-label="done">✓</span>';
+  }
+  markPhase(phase);
+
+  $("back").disabled = (step===0 && cur===IDS[0]);
+  const nb=$("next");
+  if(step<n) nb.textContent="Next →";
+  else if(step===n) nb.textContent="Show answer →";
+  else nb.textContent = IDS[IDS.indexOf(cur)+1] ? `Next problem →` : "Start over";
+  showAsk();
+  typeset([math,ref]);
+  try{ history.replaceState(null,"","#p"+cur); }catch(e){}
+}
+
+function go(n,s){ cur=n; step=s; render(); }
+function next(){
+  if(locked()) return;
+  const n=P[cur].steps.length;
+  if(step<=n){ step++; render(); return; }
+  const i=IDS.indexOf(cur);
+  go(IDS[i+1] ?? IDS[0], 0);
+}
+function back(){
+  if(step>0){ step--; render(); return; }
+  const i=IDS.indexOf(cur);
+  if(i>0){ const p=IDS[i-1]; go(p, !allReady(p) ? 0 : P[p].steps.length+1); }
+}
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",back);
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"){ next(); } else if(e.key==="ArrowLeft"){ back(); }
+});
+
+const m = /^#p(\d+)$/.exec(location.hash);
+if(m && P[+m[1]]) cur=+m[1];
+render();
+if(window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(()=>typeset([$("math"),$("ref")]));
+</script>
+</body>
+</html>
